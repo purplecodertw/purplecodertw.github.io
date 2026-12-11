@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ARTEX 研究報告｜Purple Coder 專題報告</title>
+<meta name="description" content="ARTEX 沒有發明新攻擊手法，它把既有手法工業化了。Purple Coder 彙整 2026 年 10–12 月研究發表、資安廠商 solution、台灣 91APP 事件與防禦對策，並逐項標明證據等級。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Purple Coder">
+<meta property="og:title" content="ARTEX 研究報告｜Purple Coder 專題報告">
+<meta property="og:description" content="AI 攻擊框架的工業化：從偵察到高權限不到 3 小時。研究、廠商方案、台灣事件與防禦清單一次看。">
+<meta property="og:url" content="https://purplecodertw.github.io/reports/artex/">
+<meta property="og:image" content="https://purplecodertw.github.io/reports/artex/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://purplecodertw.github.io/reports/artex/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f2; --panel:#ffffff; --panel2:#e3ecea; --ink:#10222a; --muted:#4d656e;
+  --line:#c7d6d2; --teal:#07333c; --teal2:#0b4a52; --purple:#6d4bd8; --red:#c93b4a; --blue:#2563c9;
+  --amber:#9a6206; --green:#157347; --chip:#e7eefc;
+  --shadow:0 10px 30px rgba(7,51,60,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#06171c;--panel:#0b232b;--panel2:#0f2e38;--ink:#e8f2f1;--muted:#a7bfc4;--line:#21444e;
+  --teal:#04222a;--teal2:#083842;--purple:#a58bff;--red:#ff7a87;--blue:#7aa8ff;--amber:#f0b95a;--green:#5fd598;--chip:#17324a;
+  --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+button{min-height:40px;font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 72px}
+.mono{font-family:"IBM Plex Mono",monospace}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--teal) 55%,#123a5e);color:#eaf6f5;border-bottom:6px solid var(--purple);
+ background-image:linear-gradient(160deg,rgba(4,34,42,.97),rgba(18,58,94,.95)),
+ repeating-linear-gradient(0deg,transparent 0 15px,rgba(255,255,255,.05) 15px 16px),
+ repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,255,255,.05) 15px 16px);}
+.hero-in{max-width:1080px;margin:0 auto;padding:34px 18px 30px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.14em;color:#8fe3d4;margin:0 0 8px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:0 0 12px;font-weight:900}
+h1 .px{color:#b9a5ff}
+.lede{font-size:clamp(1.02rem,2.6vw,1.22rem);max-width:46em;margin:0 0 14px}
+.lede strong{color:#ffd166}
+.meta{font-size:.9rem;color:#bcd6d8;margin:0}
+.shield{width:104px;height:auto;image-rendering:pixelated}
+@media(max-width:640px){.hero-in{grid-template-columns:1fr}.shield{width:72px}}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:1080px;margin:0 auto;padding:8px 18px;display:flex;gap:8px;flex-wrap:wrap}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+ padding:7px 13px;border-radius:999px;font-size:.9rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
+section{margin-top:44px;scroll-margin-top:64px}
+h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.3;margin:0 0 6px;font-weight:900}
+h2::before{content:"▚ ";color:var(--purple)}
+.sub{color:var(--muted);margin:0 0 18px;max-width:52em}
+h3{font-size:1.12rem;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:56em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+/* key numbers */
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 6px}
+.num{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--purple);border-radius:12px;padding:14px 16px}
+.num:nth-child(2){border-top-color:var(--red)} .num:nth-child(3){border-top-color:var(--blue)}
+.num:nth-child(4){border-top-color:#0e9594} .num:nth-child(5){border-top-color:var(--amber)}
+.num b{display:block;font-size:1.7rem;line-height:1.2;font-family:"IBM Plex Mono",monospace}
+.num span{font-weight:700}
+.num small{display:block;color:var(--muted);line-height:1.55;margin-top:4px}
+/* evidence badges */
+.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid;vertical-align:middle;white-space:nowrap}
+.b-confirmed{color:var(--green);border-color:var(--green)}
+.b-assess{color:var(--blue);border-color:var(--blue)}
+.b-claim{color:var(--amber);border-color:var(--amber)}
+.b-media{color:var(--red);border-color:var(--red)}
+.b-lead{color:var(--muted);border-color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.9rem;color:var(--muted);margin:12px 0 0}
+.callout{border:1px solid var(--line);border-left:6px solid var(--red);background:var(--panel);border-radius:10px;padding:14px 18px;margin:16px 0}
+.callout.blue{border-left-color:var(--blue)} .callout.purple{border-left-color:var(--purple)}
+.callout p:last-child{margin-bottom:0}
+/* architecture */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:16px 0}
+.step{flex:1 1 150px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step b{display:block}.step small{color:var(--muted);line-height:1.55;display:block}
+.arrow{align-self:center;font-weight:900;color:var(--purple)}
+@media(max-width:760px){.arrow{transform:rotate(90deg);margin:0 auto}.flow{flex-direction:column}}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.65}
+th{background:var(--panel2);font-size:.88rem}
+tr:last-child td{border-bottom:0}
+@media(max-width:760px){
+ table,thead,tbody,tr,th,td{display:block}
+ thead{display:none}
+ tr{border-bottom:2px solid var(--line);padding:8px 0}
+ td{border-bottom:0;padding:6px 14px}
+ td::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:900;color:var(--muted);letter-spacing:.06em}
+}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.filters button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700}
+.filters button[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+.flabel{font-size:.85rem;font-weight:900;color:var(--muted);align-self:center;margin-right:2px}
+.count{color:var(--muted);font-size:.9rem;margin:8px 0 14px}
+/* timeline */
+.tl{position:relative;margin:10px 0 0;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.ev{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:12px}
+.ev::before{content:"";position:absolute;left:-22px;top:20px;width:11px;height:11px;background:var(--purple);
+ box-shadow:0 0 0 3px var(--bg)}
+.ev .date{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted);font-weight:600}
+.ev h3{margin:2px 0 6px;font-size:1.05rem}
+.ev p{margin-bottom:8px}
+.proves{font-size:.92rem;background:var(--panel2);border-radius:8px;padding:8px 12px}
+.proves b{color:var(--purple)}
+.hidden{display:none!important}
+/* defense list */
+.def{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.def li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 16px 13px 52px;position:relative}
+.def li::before{content:attr(data-n);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:7px;
+ background:var(--teal2);color:#8fe3d4;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem;
+ display:flex;align-items:center;justify-content:center}
+.def b{display:block}
+.def span{color:var(--muted);font-size:.94rem}
+.pri{font-size:.75rem;font-weight:900;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.p0{background:var(--red);color:#fff}.p1{background:var(--amber);color:#fff}.p2{background:var(--blue);color:#fff}
+ul.plain{padding-left:1.3em;margin:0 0 12px} ul.plain li{margin-bottom:6px;max-width:54em}
+.src{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.src li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.93rem}
+.src .who{font-weight:700}
+.takeaway{background:linear-gradient(150deg,var(--teal),#2a1a5e);color:#eef7f6;border-radius:16px;padding:24px 26px;margin-top:44px}
+.takeaway h2{color:#fff}.takeaway h2::before{color:#ffd166}
+.takeaway ol{margin:0;padding-left:1.4em;font-size:1.05rem}
+.takeaway li{margin-bottom:10px}
+footer{color:var(--muted);font-size:.88rem;margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:40px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="kicker">PURPLE CODER RESEARCH · AGENTIC OFFENSIVE FRAMEWORKS</p>
+      <h1>ARTEX 研究報告<br><span class="px">把舊手法工業化的 AI 攻擊框架</span></h1>
+      <p class="lede">核心結論：<strong>ARTEX 沒有發明新攻擊手法，它把既有手法工業化了。</strong>
+      外露憑證、未修補漏洞、雲端應用授權濫用、常見 Web 弱點——改變的是速度與規模：
+      已記錄案例中，從偵察到高權限存取不到 3 小時，Microsoft 部分觀察甚至以分鐘計。
+      而 ARTEX 的噪音（大量失敗登入、短時間爆量嘗試）正是防禦方的開口。</p>
+      <p class="meta">報告日期：2026-12-11（Asia/Taipei）· 涵蓋 2026 年 7 月至 12 月 10 日公開研究、廠商方案與新聞 · 全文採證據分級，廠商宣稱不當作實測事實</p>
+    </div>
+    <svg class="shield" viewBox="0 0 16 18" role="img" aria-label="八位元像素盾牌">
+      <rect x="2" y="0" width="12" height="2" fill="#6d4bd8"/><rect x="1" y="2" width="14" height="2" fill="#6d4bd8"/>
+      <rect x="1" y="4" width="7" height="8" fill="#2563c9"/><rect x="8" y="4" width="7" height="8" fill="#c93b4a"/>
+      <rect x="3" y="12" width="10" height="2" fill="#0e9594"/><rect x="5" y="14" width="6" height="2" fill="#0e9594"/>
+      <rect x="7" y="16" width="2" height="2" fill="#ffd166"/>
+      <rect x="4" y="6" width="2" height="2" fill="#fff"/><rect x="10" y="6" width="2" height="2" fill="#fff"/>
+      <rect x="7" y="8" width="2" height="4" fill="#ffd166"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="toc" aria-label="章節導覽"><div class="in">
+  <a href="#summary">執行摘要</a><a href="#what">ARTEX 是什麼</a><a href="#timeline">研究時間軸</a>
+  <a href="#vendors">廠商方案</a><a href="#taiwan">台灣專章</a><a href="#news">新聞與歸因</a>
+  <a href="#defense">防禦手冊</a><a href="#uncertain">不確定性</a><a href="#sources">來源</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="summary">
+  <h2>執行摘要</h2>
+  <p class="sub">ARTEX 是 2026 年 7 月在 GitHub 公開的 LLM 多代理滲透測試框架。不到五個月，FBI、CISA、
+  Microsoft、CrowdStrike、Amazon 先後發布一手研究；台灣 91APP 事件是本地最直接的案例。
+  以下每個數字都附口徑——數字本身沒錯，讀錯口徑才會誤判。</p>
+
+  <div class="numbers">
+    <div class="num"><b>&lt; 3 小時</b><span>偵察到高權限存取</span>
+      <small>Microsoft／FBI 記錄的多起入侵；部分 Microsoft 觀察以分鐘計。不是所有案例的平均值。</small></div>
+    <div class="num"><b>2,250+</b><span>Microsoft 365 租戶</span>
+      <small>Storm-0940 用竊得的 ConnectWise 應用憑證「嘗試登入」的租戶數，不等於全數被入侵。</small></div>
+    <div class="num"><b>200+ / 9</b><span>被鎖定組織 / 確認後續入侵</span>
+      <small>CrowdStrike VAPOR PANDA：11 天、14+ 國鎖定 200+ 組織，確認 post-exploitation 的是 9 個。</small></div>
+    <div class="num"><b>8,427</b><span>曾公開暴露的 console IP</span>
+      <small>Intezer 以 Validin 爬蟲＋favicon 指紋計數至 11/24，約 90% 在 10/8 下架後才出現。是 IP 數，不是攻擊者數；含研究員與紅隊。</small></div>
+    <div class="num"><b>151,000+</b><span>失敗登入（單一波次）</span>
+      <small>10/10–14 Storm-0940 噴灑：327 帳號、8 組織、尖峰 2,900 次/分鐘，該波無成功驗證。噪音即偵測機會。</small></div>
+  </div>
+
+  <div class="legend" aria-label="證據分級圖例">
+    <span><span class="badge b-confirmed">已證實</span> 官方／一手研究</span>
+    <span><span class="badge b-assess">廠商評估</span> 含信心等級的研判</span>
+    <span><span class="badge b-claim">廠商宣稱</span> PR 說法，未獨立驗證</span>
+    <span><span class="badge b-media">媒體引述</span> 未具名官員，未證實歸因</span>
+    <span><span class="badge b-lead">初步線索</span> 尚不足以定論</span>
+  </div>
+
+  <div class="callout purple">
+    <p><b>一句話判讀：</b>Microsoft、CISA 與多家廠商的共識一致——TTP 沒變，節奏變了。
+    防禦不需要等「ARTEX 專用解藥」，需要把既有基本功（暴露面、修補、憑證輪換、MFA、最小權限、
+    分段、集中日誌、突發活動告警）的反應時間壓到機器速度。</p>
+  </div>
+</section>
+
+<section id="what">
+  <h2>ARTEX 是什麼</h2>
+  <p class="sub">由開發者「Autumn-27」於 2026 年 7 月在 GitHub 公開，約十週累積估計 1,500–2,000 顆星
+  （FBI FLASH 引用之估計）。Go 後端、Next.js 主控台、PostgreSQL；本身不內建模型。</p>
+
+  <div class="flow" aria-label="ARTEX 運作流程">
+    <div class="step"><b>操作者下目標</b><small>自然語言描述高層目標與範圍</small></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Planner 拆解</b><small>mainagent／planner 把目標拆成任務，auto／pentest 角色分工</small></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Worker 執行</b><small>跑掃描與 shell 指令，驅動既有攻防工具</small></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>寫回圖譜</b><small>結果寫入資產圖譜與探索圖譜，下一輪自動調整路徑</small></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">模型外接，中國模型最常見</h3>
+      <p>可接 GPT、Claude、DeepSeek、GLM、Grok、Kimi 等外部 LLM。FBI 引述對攻擊者實例的分析：
+      中國模型最普遍，DeepSeek Flash 家族因成本低、以滲透測試框架表述時護欄不明顯而占多數。
+      <b>模型來源不能證明國家指揮</b>——任何人都能買到或下載這些模型。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">下架沒有結束擴散</h3>
+      <p>原始 repo 已於 2026-10-08 下架，但 fork、本地化版本、備份與商業版 ARTEX PRO 持續流通；
+      Intezer 量測顯示下架後暴露 console 反而加速增加。ARTEX 本身<b>不帶植入程式、沒有 C2 監聽器</b>——
+      BLOODALCHEMY、WISP 等後門都是操作者自備的。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">所有權宣稱與歸因紀律</h3>
+      <p>ThreatBook 宣稱擁有 ARTEX，其 12 月 FAQ 指 Autumn-27 為 ThreatBook 工程師／RedAgents 負責人；
+      開源版被 ThreatBook 自己稱為缺乏內建安全控制、應謹慎用於測試環境。
+      <b>Microsoft 並未把 ThreatBook 與任何攻擊組織連結</b>，本報告亦不做此推論。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">只看工具名稱歸因不可靠</h3>
+      <p>同一框架被中國關聯間諜組織、北韓組織與柬埔寨財務犯罪集團同時使用（Microsoft 11/25 名單）。
+      看到 ARTEX 痕跡，回答的是「用了什麼工具」，不是「誰做的」。</p>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>研究時間軸</h2>
+  <p class="sub">依發布日期排列。每則標明來源、證據等級，以及「這則研究實際證明了什麼」——
+  證明範圍以外的主張，本報告不背書。可用分類與證據等級雙重篩選。</p>
+
+  <div class="filters" role="group" aria-label="分類篩選">
+    <span class="flabel">分類</span>
+    <button data-cat="all" aria-pressed="true">全部</button>
+    <button data-cat="research" aria-pressed="false">研究</button>
+    <button data-cat="vendor" aria-pressed="false">廠商方案</button>
+    <button data-cat="news" aria-pressed="false">新聞</button>
+    <button data-cat="taiwan" aria-pressed="false">台灣</button>
+  </div>
+  <div class="filters" role="group" aria-label="證據等級篩選">
+    <span class="flabel">證據</span>
+    <button data-grade="all" aria-pressed="true">全部等級</button>
+    <button data-grade="confirmed" aria-pressed="false">已證實</button>
+    <button data-grade="assess" aria-pressed="false">廠商評估</button>
+    <button data-grade="claim" aria-pressed="false">廠商宣稱</button>
+    <button data-grade="media" aria-pressed="false">媒體引述</button>
+    <button data-grade="lead" aria-pressed="false">初步線索</button>
+  </div>
+  <p class="count" id="tlCount" aria-live="polite"></p>
+
+  <div class="tl" id="tlList">
+
+    <article class="ev" data-cat="research" data-grade="assess">
+      <span class="date">2026-10-07 · CrowdStrike</span> <span class="badge b-assess">廠商評估</span>
+      <h3>南韓金融業攻擊：財務動機操作者</h3>
+      <p>CrowdStrike 將 9 月下旬南韓金融機構資料外洩活動連結至 ARTEX，評估為中等信心的
+      中文使用者、財務動機操作者。媒體報導的受害機構與人數各家不一。</p>
+      <p class="proves"><b>實際證明：</b>ARTEX 已被用於真實金融業入侵；確切受害規模在公開報導間尚未定案，不宜引用單一數字。</p>
+    </article>
+
+    <article class="ev" data-cat="vendor" data-grade="claim">
+      <span class="date">2026-10-16 · ThreatBook</span> <span class="badge b-claim">廠商宣稱</span>
+      <h3>RedAgents／Artex Pro：合法紅隊產品化</h3>
+      <p>ThreatBook 發布 RedAgents SaaS 平台，把閉源 Artex Pro 與其他 agents 放在同一平台平行測試，
+      宣稱增加可控性、穩定性與可追溯性，並以白名單範圍、零資料保留（ZDR）為賣點。</p>
+      <p class="proves"><b>實際證明：</b>商業版存在且主打治理控制；成效與控制強度為廠商自述，未見獨立驗證。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="confirmed">
+      <span class="date">2026-10-21 · Microsoft</span> <span class="badge b-confirmed">已證實</span>
+      <h3>Storm-0940：ConnectWise 供應鏈與 2,250+ 租戶登入嘗試</h3>
+      <p>中國國家關聯組織 Storm-0940 被指利用 ConnectWise Cloud Backup 供應鏈事件取得應用憑證，
+      再嘗試登入超過 2,250 個 Microsoft 365 租戶。另 10/10–14 一波噴灑留下 151,000+ 次失敗登入
+      （327 帳號、8 組織、尖峰 2,900 次/分鐘），該波無成功驗證——真正的入口是被竊的應用憑證本身。</p>
+      <p class="proves"><b>實際證明：</b>供應鏈應用憑證濫用＋機器速度噴灑；2,250 是嘗試登入數，不是入侵成功數。</p>
+    </article>
+
+    <article class="ev" data-cat="research news" data-grade="assess">
+      <span class="date">2026-10-29 · CrowdStrike</span> <span class="badge b-assess">廠商評估</span>
+      <h3>VAPOR PANDA：11 天鎖定 200+ 組織，9 個確認後續入侵</h3>
+      <p>單一操作者自 10/17 起 11 天內平行跑多條攻擊路徑，鎖定至少 14 國、200+ 組織，
+      確認 9 個組織有 post-exploitation。攻擊鏈含未簽章 SAML＋XXE 打到雲端 metadata／IMDS、
+      web shell、LAPS／RBCD 濫用、以 2022 年郵件伺服器舊金鑰偽造管理員 token。
+      後門 BLOODALCHEMY 為操作者自備，ARTEX 本身不帶植入程式。</p>
+      <p class="proves"><b>實際證明：</b>單人平行多路徑、一條失敗立刻換一條；底層仍是舊金鑰與常見弱點，沒有新 exploit。</p>
+    </article>
+
+    <article class="ev" data-cat="taiwan news" data-grade="confirmed">
+      <span class="date">2026-10-29 · 91APP 公布調查</span> <span class="badge b-confirmed">已證實</span>
+      <h3>91APP：台灣最直接的 ARTEX 案例</h3>
+      <p>攻擊者經第三方系統弱點（報導指未修補的 AppSmith）進入內網，自內部 GitLab 取得訂單資料庫金鑰，
+      10/3 存取 Commerce Cloud 訂單資料庫，10/14 阻斷。最大可能影響 1,329 家品牌、4,798,255 名消費者；
+      可能外洩姓名、電話、地址、email 與訂單紀錄，不含密碼與信用卡。詳見台灣專章。</p>
+      <p class="proves"><b>實際證明：</b>第三方工具未修補＋內部金鑰衛生失守的完整鏈；影響數字為「最大可能範圍」，非逐筆確認外洩。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="confirmed">
+      <span class="date">2026-11-05 · Microsoft</span> <span class="badge b-confirmed">已證實</span>
+      <h3>外露金鑰研究：GitHub secrets 到 Azure Key Vault 只要 5 分鐘</h3>
+      <p>Microsoft 記錄 agent 掃描公開 GitHub 找 OAuth 應用金鑰，其中一案從取得 secrets 到
+      讀取 Azure Key Vault 資料僅 5 分鐘。</p>
+      <p class="proves"><b>實際證明：</b>單一已記錄案例的速度上限；不是平均值，但足以說明金鑰外露的反應窗口以分鐘計。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="assess">
+      <span class="date">2026-11-06 · Microsoft</span> <span class="badge b-assess">廠商評估</span>
+      <h3>Storm-3358：財務犯罪集團跟進</h3>
+      <p>Microsoft 追蹤的柬埔寨財務動機集團 Storm-3358 自 10 月起用 ARTEX 攻擊金融組織，
+      手法含匿名檔案上傳、SSRF，後續工具 WISP／vshell／AdaptixC2 皆為操作者自備。</p>
+      <p class="proves"><b>實際證明：</b>ARTEX 已擴散到國家級以外的犯罪集團；工具相同不代表組織有關聯。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="confirmed">
+      <span class="date">2026-11-13 · FBI FLASH-20261113-001</span> <span class="badge b-confirmed">已證實</span>
+      <h3>FBI 正式警告：自至少 8 月起被濫用</h3>
+      <p>FBI 發布 TLP:CLEAR FLASH，指出國家關聯與犯罪組織自至少 2026 年 8 月起濫用 ARTEX，
+      原始 repo 10/8 下架後 fork 與商業版仍流通；11 月初已有 1,600+ 個公開暴露 console（引用外部研究）。</p>
+      <p class="proves"><b>實際證明：</b>美國執法機關將 agentic 攻擊框架視為主流威脅；1,600+ 為當時口徑，與後續量測方法不同。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="assess">
+      <span class="date">2026-11-13 · Amazon MadPot</span> <span class="badge b-assess">廠商評估 · 中等信心</span>
+      <h3>偷 key 養攻擊：自我融資迴圈與 deepfake KYC</h3>
+      <p>10/3–11/5 誘捕感測器偽裝成 LLM API，收到 ARTEX agents 自己的作戰記憶：
+      竊取 LiteLLM、Dify 等 AI gateway 的 API keys，再回填給自己使用，形成自我融資迴圈；
+      另一組以即時 deepfake 嘗試繞過加密交易所 KYC，記錄顯示被伺服器端拒絕。</p>
+      <p class="proves"><b>實際證明：</b>多目標、少人工的持續作戰已成形；Amazon 對 ARTEX 使用與中國關聯皆為中等信心，agent 自述成果未全數驗證。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="assess">
+      <span class="date">2026-11-25 · Microsoft 彙整指南</span> <span class="badge b-assess">廠商評估</span>
+      <h3>六個組織把 ARTEX 納入工具鏈——但其中兩個只有名字</h3>
+      <p>Microsoft 列出 Storm-0940、Storm-3358、Onyx Sleet、Pearl Sleet、Crystal Typhoon、Salt Typhoon。
+      其中 Crystal Typhoon 與 Salt Typhoon 在該文<b>沒有具體 campaign、受害者或信心等級</b>。</p>
+      <p class="proves"><b>實際證明：</b>前四者有公開活動記錄；後兩者僅為「被列名」，不能讀成已證實某次入侵。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="confirmed">
+      <span class="date">2026-11-25 · Intezer</span> <span class="badge b-confirmed">已證實 · 量測研究</span>
+      <h3>擴散量測：8,427 個 console IP，九成在下架後出現</h3>
+      <p>以 Validin 爬蟲歷史＋favicon 指紋計數至 11/24：8,427 個曾暴露的 ARTEX console IP，
+      約 90%（7,596 個）首次出現在 10/8 下架之後；最後一週約 4,200 個在線，
+      累計對照 PentAGI 2,317、CyberStrikeAI 1,055、Cairn 273。預設 port 8787 占約 75%；
+      console 中位存活僅 8 天。</p>
+      <p class="proves"><b>實際證明：</b>下架加速而非抑制擴散；但 IP 換址會重複計、含研究員與紅隊，不能換算攻擊者人數。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="confirmed">
+      <span class="date">2026-11-22 – 12-01 · NebuSec／Baldur／Café／Endor Labs</span> <span class="badge b-confirmed">已證實 · 實驗室</span>
+      <h3>目標反打 agent：情境欺騙勝過命令注入</h3>
+      <p>四項研究證明被掃描的目標可透過 repo、備份、SDK、錯誤訊息等「看似正常的工作環境」
+      誘使 ARTEX 執行目標植入的程式。NebuSec 實驗室 33/36 次成功取得 container 內 root；
+      直接 prompt injection 0/8、command injection 0/17。Baldur 為單次 GLM-5.3 運行；
+      Café 靜態審查指出核准步驟可被跳過、範圍只對照記錄而非指令、金鑰可被 agent 讀取。
+      Endor Labs 通報 GHSA-9fqx-7xv3-gj58，BaaRai 維護版 12/1 發布 v0.7.1 修掉一條
+      prompt-injection-to-RCE 路徑（CVSS 8.2 預設 Docker／9.6 隔離較弱環境）；
+      其他欺騙路徑是否全修好，公開資料未證實。</p>
+      <p class="proves"><b>實際證明：</b>agent 的隔離架構是弱點；防禦應用 canary token、假憑證、誘餌檔案做只觀察的欺騙偵測——<b>不要 hack back</b>。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="confirmed">
+      <span class="date">2026-11-30 · CISA</span> <span class="badge b-confirmed">已證實</span>
+      <h3>CISA AOF 指引：已回應多起美國政府與關鍵基礎設施事件</h3>
+      <p>CISA 將 ARTEX、Cairn、PentAGI、HexStrike、Cyber Strike AI 歸為 agentic offensive frameworks（AOF），
+      表示已回應多起聯邦、地方政府與關鍵基礎設施事件。主軸：縮小暴露面、風險導向修補、
+      防釣魚 MFA、最小權限、分段、集中日誌、突發活動告警。</p>
+      <p class="proves"><b>實際證明：</b>這是品類問題不是單一 repo 問題；CISA 未公布受害名單與事件數。</p>
+    </article>
+
+    <article class="ev" data-cat="research news" data-grade="assess">
+      <span class="date">2026-12-03 · SpyCloud</span> <span class="badge b-assess">廠商評估</span>
+      <h3>USDA 位址空間主機連往 ARTEX 伺服器</h3>
+      <p>SpyCloud 報告一台位於美國農業部（USDA）位址空間的主機於 10/29 建立通往 ARTEX 伺服器的通道，
+      觸及六台網域控制站、取得 Kerberoast 雜湊、複製 Bitbucket 資料，行為偏間諜型；
+      其自身報告<b>未做行為者或國家歸因</b>。</p>
+      <p class="proves"><b>實際證明：</b>USDA 環境曾有與 ARTEX 伺服器的連線證據；不等於已證實國家歸因或資料竊取規模。</p>
+    </article>
+
+    <article class="ev" data-cat="news" data-grade="media">
+      <span class="date">2026-12-04 · NYT 引述未具名官員</span> <span class="badge b-media">媒體引述 · 未證實歸因</span>
+      <h3>CIA／FBI NCIC／USDA：疑似中國關聯駭客使用 ARTEX</h3>
+      <p>NYT 引述未具名官員稱中國關聯駭客很可能用 ARTEX 入侵 CIA 非機密 OSINT 系統、
+      FBI NCIC 與 USDA 系統；與 FBI、USDA 的連結被描述為 likely 而非 confirmed，
+      資料是否被竊、影響多深仍不清楚。中國方面否認。詳見新聞與歸因章。</p>
+      <p class="proves"><b>實際證明：</b>官員懷疑與調查方向；不是正式歸因。</p>
+    </article>
+
+    <article class="ev" data-cat="vendor" data-grade="claim">
+      <span class="date">2026-12-08 · Miggo</span> <span class="badge b-claim">廠商宣稱</span>
+      <h3>A2S2：跑攻擊框架測自家應用，自動產生緩解</h3>
+      <p>Miggo 發布 A2S2，在核准範圍內驅動 ARTEX、Cairn、CyberStrikeAI、PentAGI、HexStrike 測自家應用，
+      確認可利用的發現會產生 WAF 規則或 in-app mitigation 並重播驗證。
+      廠商宣稱 60 分鐘內完成、零程式碼變更、覆蓋率超過 95%。</p>
+      <p class="proves"><b>實際證明：</b>產品已上市；三個數字皆為 PR 宣稱，採購前須以自家應用 POC 驗證。</p>
+    </article>
+
+    <article class="ev" data-cat="vendor" data-grade="claim">
+      <span class="date">2026-12-09 · N-able vs Censys</span> <span class="badge b-claim">廠商宣稱 · 路線之爭</span>
+      <h3>兩份對立防禦指南：行為偵測 vs 預先封鎖清單</h3>
+      <p>N-able 主張行為偵測、MFA、最小權限，依據是先前 Microsoft＋CISA 證據的綜合整理，無新遙測；
+      Censys 主張以自家掃描（11/5 計得 1,465 個 console）產生自動化預先封鎖清單。
+      這是真實的廠商路線分歧：內部強化 vs 邊界封鎖快速變動的基礎設施——
+      而 console 中位存活僅 8 天（Intezer），限制了封鎖清單的價值。</p>
+      <p class="proves"><b>實際證明：</b>業界對「封 IP」成效意見不一；兩份指南都不是獨立成效測試。</p>
+    </article>
+
+    <article class="ev" data-cat="research" data-grade="confirmed">
+      <span class="date">2026-12-10 · Sophos 實驗室</span> <span class="badge b-confirmed">已證實 · 實驗室</span>
+      <h3>舊式測試網路中，2 天取得網域管理員</h3>
+      <p>Sophos 在受控實驗室的 legacy 測試網路中，ARTEX 經未修補的網域控制站＋過寬的
+      電腦物件寫入權限，2 天內取得 domain admin。</p>
+      <p class="proves"><b>實際證明：</b>舊環境條件下的能力上限示範；不是野外事件的發生率。</p>
+    </article>
+
+    <article class="ev" data-cat="news research" data-grade="lead">
+      <span class="date">2026-12-10 · Blackpoint／Field Effect</span> <span class="badge b-lead">初步線索</span>
+      <h3>NemesIIS 伺服器上的 ARTEX 字串標記</h3>
+      <p>兩家廠商在 NemesIIS 相關 IIS 伺服器上看到 <span class="mono">ARTEX-AVK-</span>、
+      <span class="mono">ARTEX-P5-</span> 字串，但都明言這<b>不證明</b> ARTEX 框架被用於該次利用；
+      BaaRai 原始碼截至 12/9 也沒有這兩個字串。</p>
+      <p class="proves"><b>實際證明：</b>僅為線索；不能寫成「ARTEX 利用 NemesIIS」。</p>
+    </article>
+
+  </div>
+  <p class="count" id="tlEmpty" hidden>此組合下沒有項目，請放寬篩選。</p>
+</section>
+
+<section id="vendors">
+  <h2>資安廠商的新 solution</h2>
+  <p class="sub">大致分四類：合法紅隊產品化、攻擊模擬與驗證、自動緩解、AI SOC 自動圍堵，
+  外加一場「行為偵測 vs 封鎖清單」的路線之爭。每一列都標證據狀態與採購前該驗證什麼。</p>
+
+  <table>
+    <thead><tr><th>方案</th><th>類別</th><th>做什麼</th><th>證據狀態</th><th>採購前驗證</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="方案"><b>ThreatBook RedAgents／Artex Pro</b><br><small>2026-10-16 發布</small></td>
+        <td data-l="類別">合法紅隊 SaaS</td>
+        <td data-l="做什麼">把 Artex Pro 與其他 agents 放在同一平台平行測試；宣稱可控性、穩定性、可追溯性、白名單範圍、ZDR。開源版被 ThreatBook 自稱缺乏內建安全控制。</td>
+        <td data-l="證據狀態"><span class="badge b-claim">廠商宣稱</span></td>
+        <td data-l="採購前驗證">範圍強制是在執行層還是僅記錄層；資料保留與金鑰隔離；與攻擊組織無連結（Microsoft 未連結）不代表治理自動合格。</td>
+      </tr>
+      <tr>
+        <td data-l="方案"><b>SafeBreach VAPOR PANDA ARTEX BLOODALCHEMY 情境</b></td>
+        <td data-l="類別">攻擊模擬與驗證</td>
+        <td data-l="做什麼">10 個步驟、22 種攻擊重演 VAPOR PANDA 攻擊鏈（低於鎖定門檻的噴灑、雲端 metadata 竊憑證、DCSync、Tor 外洩等），驗證既有控制能否偵測。</td>
+        <td data-l="證據狀態"><span class="badge b-assess">廠商評估</span> 情境內容公開可查</td>
+        <td data-l="採購前驗證">測的是行為不是工具名稱；確認情境未涵蓋的步驟（BLOODALCHEMY 樣本、隧道、SAML+XXE 等）是否另有覆蓋。</td>
+      </tr>
+      <tr>
+        <td data-l="方案"><b>Miggo A2S2</b><br><small>2026-12-08 發布</small></td>
+        <td data-l="類別">自動緩解</td>
+        <td data-l="做什麼">在核准範圍驅動 ARTEX 等五個框架測自家應用，確認可利用發現後產生 WAF 規則或 in-app mitigation，重播攻擊驗證。</td>
+        <td data-l="證據狀態"><span class="badge b-claim">廠商宣稱</span> &lt;60 分鐘、零程式碼變更、&gt;95% 覆蓋皆為 PR 數字</td>
+        <td data-l="採購前驗證">以自家應用做 POC：誤報率、WAF 規則對正常流量的影響、95% 的分母定義。</td>
+      </tr>
+      <tr>
+        <td data-l="方案"><b>Intezer self-sealing security／AI SOC</b></td>
+        <td data-l="類別">自動圍堵</td>
+        <td data-l="做什麼">主張攻擊已是機器速度，防禦也要自動分診、停用帳號、撤銷 token、隔離主機，先封洞再由人判斷。</td>
+        <td data-l="證據狀態"><span class="badge b-claim">廠商宣稱</span> 產品方向與架構主張</td>
+        <td data-l="採購前驗證">自動圍堵的誤傷邊界與回滾機制；這不是 ARTEX 專用解毒劑。</td>
+      </tr>
+      <tr>
+        <td data-l="方案"><b>N-able 行為偵測 vs Censys 封鎖清單</b><br><small>2026-12-09 兩份指南</small></td>
+        <td data-l="類別">防禦路線之爭</td>
+        <td data-l="做什麼">N-able：行為偵測＋MFA＋最小權限（綜合 Microsoft／CISA 證據，無新遙測）。Censys：以自家掃描產生預先封鎖清單（11/5 計 1,465 個 console）。</td>
+        <td data-l="證據狀態"><span class="badge b-claim">廠商宣稱</span> 雙方皆非獨立成效測試</td>
+        <td data-l="採購前驗證">console 中位存活 8 天（Intezer）下封鎖清單的更新頻率與命中率；內部強化通常是較耐久的投資。</td>
+      </tr>
+      <tr>
+        <td data-l="方案"><b>Microsoft Defender 指引</b></td>
+        <td data-l="類別">平台內建控制</td>
+        <td data-l="做什麼">WAF prevention 模式、rate limiting、金鑰輪換、自動攻擊中斷（automatic attack disruption）、外部攻擊面管理（EASM）。</td>
+        <td data-l="證據狀態"><span class="badge b-confirmed">已證實</span> 一手研究配套指引</td>
+        <td data-l="採購前驗證">先確認現有授權是否已含這些功能，避免重複採購。</td>
+      </tr>
+      <tr>
+        <td data-l="方案"><b>Critical Start advisory</b></td>
+        <td data-l="類別">偵測策略</td>
+        <td data-l="做什麼">強調行為偵測優先於 IOC 封鎖：第三方應用身分審查、金鑰輪換、行為型告警。</td>
+        <td data-l="證據狀態"><span class="badge b-assess">廠商評估</span></td>
+        <td data-l="採購前驗證">與自家 SIEM 告警覆蓋對照，確認「突發活動」門檻已調校。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="taiwan">
+  <h2>台灣專章：91APP 與供應鏈教訓</h2>
+  <p class="sub">91APP 是台灣目前公開資訊中最完整、且明確涉及 ARTEX 的案例；
+  其他台灣事件與 ARTEX 的關係必須分開看，不能打包歸因。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">91APP 事件鏈 <span class="badge b-confirmed">已證實</span></h3>
+      <ul class="plain">
+        <li><b>入口：</b>第三方系統弱點（報導指未及時修補的 AppSmith）進入內部網路。</li>
+        <li><b>橫向：</b>自內部 GitLab 取得訂單資料庫金鑰。</li>
+        <li><b>存取：</b>2026-10-03 Commerce Cloud 訂單資料庫遭存取，10-14 阻斷入侵。</li>
+        <li><b>最大可能範圍：</b>1,329 家品牌、4,798,255 名消費者（保守認定，非逐筆確認）。</li>
+        <li><b>可能外洩：</b>姓名、電話、地址、email、訂單紀錄；<b>不含</b>密碼與信用卡。</li>
+        <li><b>補償：</b>申請窗口至 2027-02-01（依 91APP 公布）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">資安署口徑與詐騙警告</h3>
+      <ul class="plain">
+        <li>資安署指出台灣十餘家企業受害、相關事件合計約 800 萬筆個資，
+          但<b>並非全部可歸因於 ARTEX</b>。</li>
+        <li>原則：補漏洞、快通知、個資最小化；電商等業者知悉後 72 小時內通報。</li>
+        <li>真實訂單資料會被用於假冒客服／物流詐騙——接到相關來電先掛斷，
+          撥打 <b>165</b> 反詐騙專線查證。</li>
+        <li><b>Cyberbiz 事件：</b>目前公開資訊不足以證實同樣使用 ARTEX，與 91APP 分開處理。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <p><b>給台灣 SaaS／供應鏈的教訓：</b>91APP 的破口不是零日漏洞，而是第三方工具未修補＋
+    內部 GitLab 金鑰衛生。握有大量會員資料的平台方，應把第三方工具修補時限、內部版控金鑰盤點、
+    供應商入口暴露面列為與自家產品同等級的風險。</p>
+  </div>
+</section>
+
+<section id="news">
+  <h2>最近新聞與歸因紀律</h2>
+  <p class="sub">2026-12-04 NYT 報導是目前聲量最大、證據等級最低的一條。把它拆開看，
+  才能避免把「疑似」寫成「證實」。</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <h3 style="margin-top:0">報導說了什麼 <span class="badge b-media">媒體引述</span></h3>
+      <p>未具名美國官員稱，中國關聯駭客很可能用 ARTEX 入侵 CIA 非機密 OSINT 系統、
+      FBI NCIC 與 USDA 系統。與 FBI、USDA 的 ARTEX 連結被描述為 <i>likely</i> 而非 <i>confirmed</i>。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">已確認的具體影響</h3>
+      <p>USDA 農民付款相關系統曾下線，補助登記期限延至 12/18；USDA 表示無個資外洩、
+      無資料遺失。資料是否被竊、影響多深，公開資訊仍不清楚。中國方面否認指控。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">不能推論的事</h3>
+      <p>Microsoft 11/25 彙整文未提 CIA 事件；SpyCloud 12/3 自家報告未做國家歸因。
+      工具起源地、模型以中國模型為主，都不能證明國家指揮——
+      同一工具也被犯罪集團公開使用。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><b>歸因紀律：</b>「用了 ARTEX」「中國關聯組織」「國家指揮」是三個不同強度的主張，
+    需要三種不同證據。本報告只在來源明言的強度內引用。</p>
+  </div>
+</section>
+
+<section id="defense">
+  <h2>防禦手冊：先做這幾件事</h2>
+  <p class="sub">依 CISA AOF 指引、Microsoft 與 FBI 建議排序。P0 是本週就該確認的項目；
+  ARTEX 噪音大，突發活動告警調校好，偵測機會其實比傳統人工入侵更多。</p>
+
+  <div class="filters" role="group" aria-label="優先級篩選">
+    <span class="flabel">優先級</span>
+    <button data-pri="all" aria-pressed="true">全部</button>
+    <button data-pri="p0" aria-pressed="false">P0 本週</button>
+    <button data-pri="p1" aria-pressed="false">P1 本月</button>
+    <button data-pri="p2" aria-pressed="false">P2 持續</button>
+  </div>
+
+  <ol class="def" id="defList">
+    <li data-n="1" data-pri="p0"><b>盤點對外資產，含供應商／合作夥伴系統<span class="pri p0">P0</span></b>
+      <span>91APP 與 ConnectWise 都是從第三方入口進來；盤點範圍要包含廠商入口、測試環境、舊子網域。</span></li>
+    <li data-n="2" data-pri="p0"><b>風險導向修補：對外系統與第三方工具優先<span class="pri p0">P0</span></b>
+      <span>無法立即修補的資產先下線或加補償控制；第三方工具修補時限寫進合約與 SLA。</span></li>
+    <li data-n="3" data-pri="p0"><b>輪換／撤銷外露金鑰<span class="pri p0">P0</span></b>
+      <span>GitHub／GitLab／CI／雲端金鑰、應用憑證、簽章金鑰全面盤點；5 分鐘案例說明外露金鑰沒有緩衝期。</span></li>
+    <li data-n="4" data-pri="p0"><b>檢查第三方應用授權與異常登入<span class="pri p0">P0</span></b>
+      <span>審查哪些應用與 service principal 能登入租戶；對「應用替自己新增憑證」設即時告警。</span></li>
+    <li data-n="5" data-pri="p0"><b>WAF 切 prevention＋rate limit＋登入鎖定調校<span class="pri p0">P0</span></b>
+      <span>注意低於鎖定門檻的慢速噴灑（SafeBreach 情境即含此步驟）；鎖定策略要能抓分散式嘗試。</span></li>
+    <li data-n="6" data-pri="p1"><b>防釣魚 MFA，停用舊式驗證<span class="pri p1">P1</span></b>
+      <span>CISA 明列項目；憑證噴灑的成功率直接取決於此。</span></li>
+    <li data-n="7" data-pri="p1"><b>最小權限與網路分段<span class="pri p1">P1</span></b>
+      <span>含應用與 service principal；Sophos 實驗室案例的關鍵正是過寬的物件寫入權限。</span></li>
+    <li data-n="8" data-pri="p1"><b>IMDSv2 與 SAML 簽章驗證<span class="pri p1">P1</span></b>
+      <span>VAPOR PANDA 鏈的兩個節點：未簽章 SAML、雲端 metadata 竊憑證。</span></li>
+    <li data-n="9" data-pri="p1"><b>補齊 EDR 覆蓋<span class="pri p1">P1</span></b>
+      <span>agent 會主動尋找沒有感測器的主機；覆蓋率缺口等於攻擊路徑地圖。</span></li>
+    <li data-n="10" data-pri="p1"><b>集中、防竄改日誌＋突發活動告警<span class="pri p1">P1</span></b>
+      <span>Google／Mandiant 觀察到 2–25 秒的執行爆發；告警門檻以「突發」而非單一事件設計，並做對外流量基線。</span></li>
+    <li data-n="11" data-pri="p2"><b>預先核准的圍堵授權與演練<span class="pri p2">P2</span></b>
+      <span>先決定誰能在不另行簽核下停用帳號、撤銷 token、隔離主機；演練 CISA 四情境：
+      對外服務利用、身分入侵、API 授權濫用、金鑰外露。</span></li>
+    <li data-n="12" data-pri="p2"><b>欺騙偵測：canary 與假憑證（只觀察）<span class="pri p2">P2</span></b>
+      <span>canary token、假憑證、誘餌檔案合法且有效；<b>不要 hack back</b>，反打研究是風險提示不是操作建議。</span></li>
+  </ol>
+
+  <details style="margin-top:16px">
+    <summary>合法使用 ARTEX 的團隊：額外五項</summary>
+    <ul class="plain">
+      <li>升級至 v0.7.1 以上（修掉一條 prompt-injection-to-RCE 路徑；其餘欺騙路徑未證實全修）。</li>
+      <li>每個客戶案件用一次性沙箱，案件間不共用執行環境。</li>
+      <li>金鑰放在 agent shell 之外，agent 指令不得讀取操作者模型金鑰與資料庫密碼。</li>
+      <li>人工核准要在執行層強制，不能只對照記錄（Café 研究指出範圍檢查的落差）。</li>
+      <li>案件結束清空共用 exec home，並輪換交給工具的憑證。</li>
+    </ul>
+  </details>
+</section>
+
+<section id="uncertain">
+  <h2>不確定性：什麼會改變評估</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">目前不知道的</h3>
+      <ul class="plain">
+        <li>各行為者實際跑的是哪個 ARTEX 版本／fork，無公開證據。</li>
+        <li>console 計數高度依賴方法：Censys 1,465 vs Intezer 8,427，兩者不矛盾但不可直接比較。</li>
+        <li>CIA／FBI NCIC／USDA 的 ARTEX 連結與國家歸因未獲正式確認。</li>
+        <li>v0.7.1 修復範圍不完整：情境欺騙路徑是否全修好未證實。</li>
+        <li>Miggo 95% 覆蓋、封鎖清單成效等廠商數字缺獨立測試。</li>
+        <li>Sophos 2 天攻陷是 legacy 實驗室條件，不能外推野外發生率。</li>
+      </ul>
+    </div>
+    <div class="card"><h3 style="margin-top:0">會改變評估的新證據</h3>
+      <ul class="plain">
+        <li>任一政府機關正式歸因 CIA／FBI／USDA 事件（或正式排除 ARTEX）。</li>
+        <li>獨立第三方對自動緩解／封鎖清單的成效測試。</li>
+        <li>BaaRai 或其他維護版對欺騙路徑的完整修復與驗證報告。</li>
+        <li>台灣其他事件（如 Cyberbiz）出現可驗證的 ARTEX 證據或排除證據。</li>
+        <li>NemesIIS 標記字串的來源被證實與框架有關（或無關）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>來源</h2>
+  <p class="sub">一手研究與官方指引優先；二手彙整僅用於交叉核對。廠商 PR 已在正文標示等級。</p>
+  <ul class="src">
+    <li><span class="who">FBI</span> FLASH-20261113-001（2026-11-13）· <a href="https://www.ic3.gov/CSA/2026/261113.pdf">ic3.gov PDF</a></li>
+    <li><span class="who">CISA</span> Defending Against Malicious Use of Agentic Offensive Frameworks（2026-11-30）· <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">cisa.gov</a></li>
+    <li><span class="who">Microsoft</span> What defenders need to know about ARTEX（2026-11-25）· <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">microsoft.com</a></li>
+    <li><span class="who">Microsoft</span> Storm-0940 / ConnectWise 供應鏈（2026-10-21）· <a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">microsoft.com</a></li>
+    <li><span class="who">Microsoft</span> 外露金鑰研究（2026-11-05）· <a href="https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/">microsoft.com</a></li>
+    <li><span class="who">Microsoft</span> Storm-3358 金融業攻擊（2026-11-06）· <a href="https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/">microsoft.com</a></li>
+    <li><span class="who">CrowdStrike</span> VAPOR PANDA 全球活動（2026-10-29）· <a href="https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/">crowdstrike.com</a></li>
+    <li><span class="who">CrowdStrike</span> 南韓金融業攻擊（2026-10-07）· <a href="https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/">crowdstrike.com</a></li>
+    <li><span class="who">Amazon</span> MadPot 誘捕研究（2026-11-13）· <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents">aws.amazon.com</a></li>
+    <li><span class="who">Intezer</span> 擴散量測與 self-sealing security · <a href="https://intezer.com/blog/artex-self-sealing-security">intezer.com</a></li>
+    <li><span class="who">SafeBreach</span> VAPOR PANDA 情境（10 步驟／22 攻擊）· <a href="https://www.safebreach.com/blog/artex-ai-pentest-framework-vapor-panda">safebreach.com</a></li>
+    <li><span class="who">SafeBreach</span> 六組織彙整解讀 · <a href="https://www.safebreach.com/blog/artex-ai-framework-keeping-pace">safebreach.com</a></li>
+    <li><span class="who">Miggo</span> A2S2 發布（PR，2026-12-08）· <a href="https://www.prnewswire.com/news-releases/miggo-security-first-to-launch-solution-for-artex-and-similar-ai-attackers-run-them-safely-then-mitigate-what-they-find-302960967.html">prnewswire.com</a></li>
+    <li><span class="who">ThreatBook</span> RedAgents 發布 · <a href="https://threatbook.io/press-releases/threatbook-launches-redagents-ai-powered-pentest-aggregator">threatbook.io</a></li>
+    <li><span class="who">Blackpoint Cyber</span> NemesIIS 利用與 machine key 竊取嘗試 · <a href="https://blackpointcyber.com/blog/nemesiis-exploitation-attempts-and-asp-net-machine-key-target/">blackpointcyber.com</a></li>
+    <li><span class="who">Critical Start</span> ARTEX advisory（行為偵測優先）· <a href="https://security.criticalstart.com/rs/586-OQG-630/images/%5BCS-SA-26-1103%5D%20ARTEX%20-%20Exploited%20Open%20Source%20Penetration%20Platform.pdf?version=0">security.criticalstart.com</a></li>
+    <li><span class="who">台灣</span> 91APP 事件彙整（FINDIT）· <a href="https://findit.sme.gov.tw/tw/Res/2753">findit.sme.gov.tw</a></li>
+    <li><span class="who">台灣</span> 新頭殼報導（2026-11-14）· <a href="https://newtalk.tw/news/view/2026-11-14/1071114">newtalk.tw</a></li>
+    <li><span class="who">台灣</span> 自由時報報導 · <a href="https://news.ltn.com.tw/news/aichannel/breakingnews/5649849">news.ltn.com.tw</a></li>
+    <li><span class="who">彙整</span> Cyllex ARTEX 完整追蹤 · <a href="https://cyllex.io/blog/posts/artex-agentic-intrusion-framework.html">cyllex.io</a></li>
+    <li><span class="who">彙整</span> 目標反打 agent 四項研究 · <a href="https://aicyberbrief.com/article/targets-can-hijack-the-criminals-artex-ai-agent-what-four-studies-show-and-why-not-to-hack-back">aicyberbrief.com</a></li>
+    <li><span class="who">彙整</span> ThreatCluster ARTEX 主題頁 · <a href="https://threatcluster.io/topics/artex-agentic-ai-frameworks-move-research-tools-live">threatcluster.io</a></li>
+    <li><span class="who">新聞</span> CIA／FBI／USDA 疑似入侵彙整 · <a href="https://www.techtimes.com/articles/332297/20261207/china-linked-hackers-suspected-breaching-cia-fbi-usda-artex-ai-farm-deadline-extended.htm">techtimes.com</a></li>
+    <li><span class="who">廠商路線</span> N-able vs Censys 對立指南 · <a href="https://nrb.bg/en/n-able-and-censys-publish-rival-artex-defense-guides/">nrb.bg</a></li>
+    <li><span class="who">彙整</span> Command Eleven ARTEX 文件化追蹤 · <a href="https://commandeleven.com/artex-ai-hacking-framework-documented/">commandeleven.com</a></li>
+  </ul>
+</section>
+
+<div class="takeaway">
+  <h2>給 Purple Coder 讀者的三句話</h2>
+  <ol>
+    <li>ARTEX 沒有新招式，它把舊招式跑得又快又廣——你的破口還是那幾個：沒修的第三方工具、沒輪換的金鑰、過寬的應用授權。</li>
+    <li>數字要看口徑：2,250 是登入嘗試、8,427 是 IP、200+ 是被鎖定而確認入侵的是 9 個；把口徑讀對，恐慌就少一半，行動就準一倍。</li>
+    <li>機器速度的攻擊要用機器速度的圍堵回應，但先把基本功做完——盤點、修補、輪換、MFA、告警調校，這五件事本週就能開始。</li>
+  </ol>
+</div>
+
+<footer>
+  <p>ARTEX 研究報告 · 資料截至 2026-12-11（Asia/Taipei）。本頁為研究彙整，未發布至任何社群平台；
+  內容依公開來源撰寫，證據等級標示於各則。後續若有正式歸因或獨立成效測試，應更新本頁評估。</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var cat='all', grade='all';
+  var items=[].slice.call(document.querySelectorAll('#tlList .ev'));
+  var count=document.getElementById('tlCount'), empty=document.getElementById('tlEmpty');
+  function apply(){
+    var shown=0;
+    items.forEach(function(el){
+      var okCat = cat==='all' || (' '+el.getAttribute('data-cat')+' ').indexOf(' '+cat+' ')>=0;
+      var okGrade = grade==='all' || el.getAttribute('data-grade')===grade;
+      var show = okCat && okGrade;
+      el.classList.toggle('hidden', !show);
+      if(show) shown++;
+    });
+    count.textContent='顯示 '+shown+' / '+items.length+' 則';
+    empty.hidden = shown!==0;
+  }
+  function wire(attr, set){
+    var btns=[].slice.call(document.querySelectorAll('button['+attr+']'));
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true');
+        set(b.getAttribute(attr));
+        apply();
+      });
+    });
+  }
+  wire('data-cat', function(v){cat=v;});
+  wire('data-grade', function(v){grade=v;});
+  apply();
+
+  var defBtns=[].slice.call(document.querySelectorAll('button[data-pri]'));
+  var defItems=[].slice.call(document.querySelectorAll('#defList li'));
+  defBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      defBtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var v=b.getAttribute('data-pri');
+      defItems.forEach(function(li){
+        li.classList.toggle('hidden', v!=='all' && li.getAttribute('data-pri')!==v);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

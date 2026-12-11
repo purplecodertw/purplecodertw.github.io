@@ -7,6 +7,8 @@ Static site for Purple Coder daily cybersecurity briefings and special reports. 
 - `daily/index.html` — daily briefing / alert list, grouped by month with category filters (資安日報 / 資安速報 / 台灣焦點 / AI 資安)
 - `daily/YYYY-MM-DD/index.html` — one full daily briefing per day
 - `daily/2026-12-10-mitre-enterprise-2026/index.html` — MITRE Enterprise 2026 alert (2026-12-10)
+- `reports/artex/index.html` — ARTEX research report (2026-12-11)
+- `reports/artex/og.png` — 1200x630 link-preview image
 - `reports/clickfix-installfix/index.html` — ClickFix & InstallFix research report (2026-12-11)
 - `reports/clickfix-installfix/og.png` — 1200x630 link-preview image
 - `reports/patch-to-exploit-race/index.html` — Patch-to-Exploit race report (2026-12-11)
@@ -28,7 +30,7 @@ Private staging repository. The site is stored here but NOT published: GitHub Pa
 1. Add the `og.png` files (report covers, plus a daily-section cover if wanted) to the repo (upload via GitHub web UI or a normal git push; verify the files render).
 2. Change repository visibility to Public (GitHub Free publishes Pages from public repositories only).
 3. Settings → Pages → Source: Deploy from a branch → `main` / (root). Site appears at https://purplecodertw.github.io/ within a few minutes.
-4. Verify https://purplecodertw.github.io/, https://purplecodertw.github.io/daily/, the latest daily page, and both report pages load, source links work, and link previews (OG title/description/image) render correctly.
+4. Verify https://purplecodertw.github.io/, https://purplecodertw.github.io/daily/, the latest daily page, and all three report pages load, source links work, and link previews (OG title/description/image) render correctly.
 5. Publish the approved Facebook essence post with the site link and sources in the first Page comment.
 6. Later, add custom domain `purplecoder.tw` in Settings → Pages → Custom domain, then set DNS at the registrar. Paths stay the same; update canonical/OG URLs then.
 
