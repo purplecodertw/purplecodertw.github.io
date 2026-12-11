@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ClickFix 與 InstallFix 研究分析報告｜Purple Coder 專題報告</title>
+    <meta name="description" content="InstallFix 是 ClickFix 的子類別：假安裝頁換掉合法指令，讓受害者親手執行。Purple Coder 拆解 *Fix 家族演進、2026 年 AI 工具冒充活動、台灣流量占比與防禦對策。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Purple Coder" />
+    <meta property="og:title" content="ClickFix 與 InstallFix 研究分析報告｜Purple Coder 專題報告" />
+    <meta property="og:description" content="假 CAPTCHA 之後，假安裝頁來了：InstallFix 利用你預期貼上安裝指令的流程，把合法指令換成惡意指令。" />
+    <meta property="og:url" content="https://purplecodertw.github.io/reports/clickfix-installfix/" />
+    <meta property="og:image" content="https://purplecodertw.github.io/reports/clickfix-installfix/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://purplecodertw.github.io/reports/clickfix-installfix/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f4f5f8;
+        --surface: #ffffff;
+        --surface-2: #eceef3;
+        --ink: #171a21;
+        --ink-2: #454c5c;
+        --ink-3: #6d7484;
+        --line: #d8dce4;
+        --violet: #5b21b6;
+        --violet-soft: #ede9fe;
+        --red: #b91c1c;
+        --red-soft: #fdecec;
+        --blue: #1d4ed8;
+        --blue-soft: #e3ecfd;
+        --amber: #92400e;
+        --amber-soft: #fdf3e0;
+        --green: #166534;
+        --green-soft: #e6f4ea;
+        --code-bg: #171a21;
+        --code-ink: #d6e4ff;
+        --shadow: 0 1px 2px rgba(23,26,33,.06), 0 8px 24px -12px rgba(23,26,33,.18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0e13;
+          --surface: #15181f;
+          --surface-2: #1d212b;
+          --ink: #e8eaf0;
+          --ink-2: #b3b9c6;
+          --ink-3: #828a99;
+          --line: #2a2f3c;
+          --violet: #a78bfa;
+          --violet-soft: #2a2145;
+          --red: #f87171;
+          --red-soft: #3d1d1d;
+          --blue: #7aa5f8;
+          --blue-soft: #1d2c4d;
+          --amber: #f0b35e;
+          --amber-soft: #3a2c14;
+          --green: #6fce8b;
+          --green-soft: #173324;
+          --code-bg: #05070a;
+          --code-ink: #c9dcff;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -12px rgba(0,0,0,.6);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      a { color: var(--violet); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      a:hover { text-decoration-thickness: 2px; }
+
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(720px 300px at 85% -60px, rgba(91,33,182,.28), transparent 60%),
+          radial-gradient(560px 260px at 8% -40px, rgba(185,28,28,.20), transparent 60%),
+          linear-gradient(160deg, #14101f 0%, #0c0e13 70%);
+        color: #eef0f6;
+        padding: 52px 0 44px;
+        border-bottom: 4px solid var(--violet);
+      }
+      .hero .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px; letter-spacing: .14em;
+        color: #c4b5fd; text-transform: uppercase;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .hero .kicker::before { content: ""; width: 26px; height: 2px; background: #f87171; display: inline-block; }
+      .hero h1 {
+        font-family: "Noto Serif TC", serif; font-weight: 900;
+        font-size: clamp(30px, 6vw, 46px); line-height: 1.25;
+        margin: 16px 0 6px; letter-spacing: .01em;
+      }
+      .hero h1 .accent { color: #c4b5fd; }
+      .hero .sub { font-size: clamp(15px, 2.6vw, 18px); color: #b9c0d0; max-width: 42em; margin: 8px 0 0; }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px;
+        font-size: 13.5px; color: #9aa3b5;
+      }
+      .hero-meta b { color: #eef0f6; font-weight: 700; }
+      .hero-meta .mono { font-size: 12.5px; }
+
+      /* ---------- Sticky nav ---------- */
+      nav.toc {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav.toc .wrap { display: flex; flex-wrap: wrap; gap: 4px 6px; padding-top: 10px; padding-bottom: 10px; }
+      nav.toc a {
+        color: var(--ink-2); text-decoration: none; font-size: 13.5px; font-weight: 500;
+        padding: 7px 11px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      nav.toc a:hover { background: var(--surface-2); color: var(--ink); }
+      nav.toc a.active { background: var(--violet); color: #fff; }
+      @media (prefers-color-scheme: dark) { nav.toc a.active { color: #14101f; } }
+
+      main { padding: 8px 0 30px; }
+      section { padding: 34px 0 6px; scroll-margin-top: 112px; }
+      @media (max-width: 720px) { section { scroll-margin-top: 196px; } }
+      section + section { border-top: 1px solid var(--line); margin-top: 30px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+      .sec-num {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 13px;
+        color: var(--violet); border: 1.5px solid var(--violet); border-radius: 6px;
+        padding: 2px 8px; white-space: nowrap; transform: translateY(-2px);
+      }
+      h2 { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(23px, 4.4vw, 30px); line-height: 1.35; margin: 0; }
+      h3 { font-size: 18px; font-weight: 900; margin: 26px 0 8px; line-height: 1.5; }
+      h3 .tag { vertical-align: 2px; margin-left: 8px; }
+      p { margin: 10px 0; color: var(--ink); }
+      p.lede { font-size: 16.5px; color: var(--ink-2); }
+      ul, ol { margin: 8px 0 8px; padding-left: 1.4em; }
+      li { margin: 5px 0; }
+      li::marker { color: var(--violet); font-weight: 700; }
+      strong { font-weight: 700; }
+      .src { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+      .src a { color: var(--ink-3); }
+      sup.ref { font-size: 11px; color: var(--violet); font-weight: 700; }
+
+      .tag {
+        display: inline-block; font-size: 11.5px; font-weight: 700; line-height: 1;
+        padding: 4px 8px; border-radius: 999px; letter-spacing: .03em; white-space: nowrap;
+      }
+      .tag.red { background: var(--red-soft); color: var(--red); }
+      .tag.blue { background: var(--blue-soft); color: var(--blue); }
+      .tag.violet { background: var(--violet-soft); color: var(--violet); }
+      .tag.amber { background: var(--amber-soft); color: var(--amber); }
+      .tag.green { background: var(--green-soft); color: var(--green); }
+
+      .callout {
+        border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+        padding: 16px 18px; margin: 16px 0; box-shadow: var(--shadow);
+      }
+      .callout.warn { border-color: var(--amber); background: var(--amber-soft); }
+      .callout p { margin: 4px 0; }
+      .callout .c-title { font-weight: 900; font-size: 14.5px; margin-bottom: 4px; }
+
+      /* ---------- Summary ---------- */
+      .findings { display: grid; gap: 12px; margin-top: 18px; }
+      .finding {
+        display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 18px 14px; box-shadow: var(--shadow);
+      }
+      .finding .n {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 20px;
+        color: var(--violet); line-height: 1.2; padding-top: 2px;
+      }
+      .finding p { margin: 0; font-size: 15.5px; }
+      .finding p b { font-weight: 900; }
+
+      /* ---------- Stat band ---------- */
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 4px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 14px 16px; box-shadow: var(--shadow);
+      }
+      .stat .v { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: clamp(22px, 4.6vw, 30px); line-height: 1.15; color: var(--ink); }
+      .stat .v em { font-style: normal; color: var(--red); }
+      .stat .l { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; line-height: 1.5; }
+      @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+      /* ---------- Attack chain stepper ---------- */
+      .chain { margin: 18px 0 6px; }
+      .chain-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chain-steps button {
+        font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+        background: var(--surface); color: var(--ink-2);
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 40px;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .chain-steps button .mono { font-size: 12px; color: var(--ink-3); }
+      .chain-steps button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
+      .chain-steps button[aria-pressed="true"] .mono { color: rgba(255,255,255,.75); }
+      @media (prefers-color-scheme: dark) { .chain-steps button[aria-pressed="true"] { color: #14101f; } .chain-steps button[aria-pressed="true"] .mono { color: rgba(20,16,31,.7); } }
+      .chain-panel {
+        margin-top: 12px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 18px; box-shadow: var(--shadow);
+      }
+      .chain-panel h4 { margin: 0 0 6px; font-size: 16.5px; font-weight: 900; }
+      .chain-panel p { margin: 6px 0; font-size: 15px; }
+      .chain-panel .defense {
+        margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+        background: var(--green-soft); font-size: 14px;
+      }
+      .chain-panel .defense b { color: var(--green); }
+
+      /* ---------- Variant explorer ---------- */
+      .variant-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+      .variant-chips button {
+        font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+        background: var(--surface-2); color: var(--ink); border: 1.5px solid transparent;
+        border-radius: 10px; padding: 8px 13px; min-height: 40px;
+        font-family: "JetBrains Mono", monospace; font-size: 13px;
+      }
+      .variant-chips button[aria-pressed="true"] { background: var(--violet-soft); border-color: var(--violet); color: var(--violet); }
+      .variant-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; box-shadow: var(--shadow);
+      }
+      .variant-card h4 { margin: 0; font-size: 19px; font-weight: 900; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .variant-card .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0; font-size: 13.5px; color: var(--ink-2); }
+      .variant-card .meta b { color: var(--ink); }
+      .variant-card p { font-size: 15px; margin: 6px 0; }
+
+      /* ---------- Timeline ---------- */
+      .timeline { position: relative; margin: 20px 0 4px; padding-left: 26px; }
+      .timeline::before {
+        content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+        background: linear-gradient(var(--violet), var(--red)); opacity: .45;
+      }
+      .tl-item { position: relative; padding: 0 0 20px; }
+      .tl-item::before {
+        content: ""; position: absolute; left: -25px; top: 7px; width: 12px; height: 12px;
+        border-radius: 50%; background: var(--surface); border: 3px solid var(--violet);
+      }
+      .tl-item.hot::before { border-color: var(--red); }
+      .tl-date { font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700; color: var(--violet); letter-spacing: .04em; }
+      .tl-item.hot .tl-date { color: var(--red); }
+      .tl-item h4 { margin: 2px 0 4px; font-size: 16px; font-weight: 900; }
+      .tl-item p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+      /* ---------- Campaign cards ---------- */
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; box-shadow: var(--shadow);
+      }
+      .card h4 { margin: 0 0 4px; font-size: 16.5px; font-weight: 900; line-height: 1.45; }
+      .card .when { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-3); }
+      .card p { font-size: 14.5px; margin: 8px 0 0; color: var(--ink-2); }
+      .card p b { color: var(--ink); }
+
+      /* ---------- Tables ---------- */
+      .table-scroll { margin: 16px 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      thead th {
+        font-size: 12.5px; letter-spacing: .05em; color: var(--ink-2);
+        border-bottom: 2px solid var(--violet); background: var(--surface-2);
+      }
+      tbody tr:last-child td { border-bottom: none; }
+      td .num { font-family: "JetBrains Mono", monospace; font-weight: 700; white-space: nowrap; }
+      .table-frame { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      @media (max-width: 720px) {
+        table, thead, tbody, tr, td { display: block; width: 100%; }
+        thead { position: absolute; left: -9999px; top: -9999px; }
+        tbody tr { padding: 10px 4px; border-bottom: 2px solid var(--line); }
+        tbody tr:last-child { border-bottom: none; }
+        td { border-bottom: none; padding: 4px 12px; }
+        td::before {
+          content: attr(data-label); display: block;
+          font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3);
+          margin-bottom: 1px;
+        }
+        td.head-cell { font-weight: 900; font-size: 15px; }
+        td.head-cell::before { display: none; }
+      }
+
+      /* ---------- Bar chart ---------- */
+      .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); margin: 16px 0; }
+      .chart-box .c-title { font-weight: 900; font-size: 15px; margin-bottom: 2px; }
+      .chart-box .c-sub { font-size: 12.5px; color: var(--ink-3); margin-bottom: 12px; }
+      .bar-row { display: grid; grid-template-columns: 92px 1fr 64px; align-items: center; gap: 10px; margin: 8px 0; font-size: 13.5px; }
+      .bar-track { background: var(--surface-2); border-radius: 6px; height: 20px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 6px; background: var(--violet); }
+      .bar-fill.red { background: var(--red); }
+      .bar-val { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 13px; text-align: right; }
+
+      /* ---------- Defense layers ---------- */
+      .layers { display: grid; gap: 12px; margin-top: 16px; }
+      .layer {
+        display: grid; grid-template-columns: 150px 1fr; gap: 16px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .layer .l-name { font-weight: 900; font-size: 15px; }
+      .layer .l-name .mono { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-top: 3px; letter-spacing: .05em; }
+      .layer p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+      .layer p b { color: var(--ink); }
+      @media (max-width: 640px) { .layer { grid-template-columns: 1fr; gap: 6px; } }
+
+      .mitre { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+      .mitre span {
+        font-family: "JetBrains Mono", monospace; font-size: 12px;
+        background: var(--code-bg); color: var(--code-ink);
+        padding: 6px 10px; border-radius: 8px;
+      }
+
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+      @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+      .mini {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .mini h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 900; }
+      .mini p, .mini li { font-size: 14.5px; color: var(--ink-2); }
+      .mini p b, .mini li b { color: var(--ink); }
+      .mini ul { padding-left: 1.2em; margin: 4px 0; }
+
+      /* ---------- Sources ---------- */
+      .sources { font-size: 13.5px; }
+      .sources li { margin: 7px 0; color: var(--ink-2); overflow-wrap: anywhere; }
+      .sources li b { color: var(--ink); }
+      .sources .d { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-3); }
+
+      footer {
+        margin-top: 44px; border-top: 1px solid var(--line); padding: 22px 0 10px;
+        font-size: 13px; color: var(--ink-3);
+      }
+      footer p { color: var(--ink-3); margin: 4px 0; font-size: 13px; }
+
+      .kbd {
+        font-family: "JetBrains Mono", monospace; font-size: .86em;
+        background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 6px; padding: 1px 6px; white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="kicker">Threat Research · 社交工程手法分析</div>
+        <h1>ClickFix 與 <span class="accent">InstallFix</span><br />研究分析報告</h1>
+        <p class="sub">「惡意複製貼上」如何從假 CAPTCHA 演進到假 AI 工具安裝頁——命名關係、2024–2026 演進時間軸、代表性活動、技術手法、規模數據、防禦現況與台灣受害證據。</p>
+        <div class="hero-meta">
+          <span>研究截止 <b>2026 年 12 月 11 日</b></span>
+          <span>引用來源 <b>28 項</b>（廠商研究、官方警報、ATT&amp;CK）</span>
+          <span>核心技術編號 <b class="mono">MITRE ATT&amp;CK T1204.004</b></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="報告章節">
+      <div class="wrap">
+        <a href="#summary">執行摘要</a>
+        <a href="#definitions">定義與家族</a>
+        <a href="#chain">攻擊鏈</a>
+        <a href="#timeline">演進時間軸</a>
+        <a href="#installfix">InstallFix 進展</a>
+        <a href="#techniques">技術手法</a>
+        <a href="#actors">載荷與行為者</a>
+        <a href="#data">規模與數據</a>
+        <a href="#defense">防禦與偵測</a>
+        <a href="#taiwan">台灣相關性</a>
+        <a href="#uncertainty">不確定性</a>
+        <a href="#sources">來源清單</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- ============ 執行摘要 ============ -->
+      <section id="summary">
+        <div class="sec-head"><span class="sec-num">摘要</span><h2>執行摘要：八個核心結論</h2></div>
+        <p class="lede">ClickFix 與 InstallFix 不是兩種獨立攻擊，而是同一手法的家族與子類別：受害者親手把攻擊者的指令貼進系統執行面並執行。2026 年的關鍵變化，是誘餌從「製造問題要你修復」轉向「利用你本來就要貼上安裝指令的工作流程」，且信任來源從假網站轉移到搜尋廣告與真實 AI 平台。</p>
+
+        <div class="stats">
+          <div class="stat"><div class="v"><em>12.8%</em></div><div class="l">惡意複製貼上占 Microsoft 觀察入侵的比例（MDDR 2026，統計期 2025 年中至 2026-06）</div></div>
+          <div class="stat"><div class="v"><em>≈23×</em></div><div class="l">Microsoft 口徑下 2025 年 12 月至 2026 年 5 月的成長倍數；2026 年 2 月至 5 月初在逾 110 萬台裝置上執行</div></div>
+          <div class="stat"><div class="v"><em>30.5%</em></div><div class="l">Trend Micro 單一 AI 工具 malvertising 活動中台灣的確認流量占比（772 次互動），各國第一</div></div>
+          <div class="stat"><div class="v"><em>96.3%</em></div><div class="l">Microsoft 數據中 ClickFix 入侵最終導致惡意程式投放的比例；竊取憑證平均 8 分鐘內被濫用（Elastic）</div></div>
+        </div>
+
+        <div class="findings">
+          <div class="finding"><div class="n">01</div><p><b>InstallFix 是 ClickFix 的子類別，不是新手法。</b>ClickFix 誘餌製造「需要修復的問題」（假 CAPTCHA、假錯誤）；InstallFix 不需製造問題，而是利用受害者本來就預期貼上安裝指令的流程，把合法安裝指令換成惡意指令。核心使用者動作完全相同。<sup class="ref">[9][10]</sup></p></div>
+          <div class="finding"><div class="n">02</div><p><b>命名時間軸明確。</b>ClickFix 由 Proofpoint 研究人員於 2024 年 4 月中命名（原指一個活動群集，後擴大為手法總稱）；InstallFix 由 Push Security 於 2026 年 3 月命名。MITRE ATT&amp;CK 已於 2025-03-18 將此行為編列為 T1204.004，涵蓋 Windows、macOS、Linux。<sup class="ref">[1][9][16]</sup></p></div>
+          <div class="finding"><div class="n">03</div><p><b>2025–2026 的演進主軸是「執行面多樣化＋信任面轉移」。</b>執行面從 Windows Run 擴展到檔案總管（FileFix）、Windows Terminal（TerminalFix）、真實瀏覽器崩潰後的修復流程（CrashFix）、安裝頁面（InstallFix），再到完全不執行指令的 OAuth 授權碼竊取（ConsentFix）；信任面則從假網站轉移到搜尋廣告、被入侵網站與 claude.ai／chatgpt.com 的分享功能。<sup class="ref">[5][6][10][11][13]</sup></p></div>
+          <div class="finding"><div class="n">04</div><p><b>InstallFix 在 2026 年 3–10 月快速擴散。</b>主要冒充 Claude Code，其次 Codex、NotebookLM、GitHub Copilot CLI、Ollama、OpenClaw 等 AI／開發工具，經 Google Ads malvertising、SEO poisoning、GitLab Pages／Cloudflare Pages／Google Sites 等可信託管與 AI 平台分享連結散布，目標是開發者與「vibe coder」，載荷以資訊竊取程式為主。<sup class="ref">[9][10][11][13]</sup></p></div>
+          <div class="finding"><div class="n">05</div><p><b>規模數字口徑差異極大，不可直接比較。</b>ESET、CrowdStrike、Proofpoint、Push、Expel 各自以不同分母（封鎖攻擊、事件、活動、瀏覽器偵測、惡意程式事件）報告 400%–631% 不等的成長。共同結論僅是「2024–2026 大幅成長、2026 年春季再加速」，精確排名取決於口徑（詳見<a href="#data">規模與數據</a>）。<sup class="ref">[14][15][17][18][19]</sup></p></div>
+          <div class="finding"><div class="n">06</div><p><b>台灣有直接受害證據，且在單一大型活動中屬重災區。</b>Trend Micro 追蹤 2026-04-08 至 06-14 的 AI 工具 malvertising ClickFix 活動，確認流量中台灣占 30.5%（772 次互動）居各國之首，亞太區占約 67%。此為單一廠商、單一活動的流量口徑，不等同台灣整體受害率；亦未發現該活動使用繁體中文誘餌的直接證據。<sup class="ref">[13]</sup></p></div>
+          <div class="finding"><div class="n">07</div><p><b>2026 年出現第一波原生防禦，但都有覆蓋缺口。</b>macOS Tahoe 26.4 的 Terminal 貼上警告（2026 年 3 月）、Chrome Enhanced Protection 的複製指令警告（2026-10-20）、Microsoft Defender 剪貼簿監控（2026 年 11 月 Ignite 發布、年底前推送）。Chrome 僅限 Enhanced Protection 使用者、macOS 警告對開發者族群效果有限、Defender 監控在研究截止日尚未完成全面推送。<sup class="ref">[12][20][21]</sup></p></div>
+          <div class="finding"><div class="n">08</div><p><b>最大防禦缺口已從「使用者不小心」轉為「工作流程本身不安全」。</b>當合法工具的官方安裝方式就是「貼上遠端腳本執行」時，「不要貼指令」的訓練與實際工作需求衝突；再加上頁面顯示真指令、剪貼簿卻被換成惡意指令的欺騙手法，以及 ConsentFix／device code phishing 這類不需執行指令的「自願授權」路徑，單靠端點指令攔截已不足。<sup class="ref">[10][11][12]</sup></p></div>
+        </div>
+      </section>
+
+      <!-- ============ 定義與家族 ============ -->
+      <section id="definitions">
+        <div class="sec-head"><span class="sec-num">01</span><h2>定義與關係：一個家族，兩種誘餌邏輯</h2></div>
+        <p><strong>ClickFix</strong> 是社交工程手法：攻擊者以假錯誤訊息、假 CAPTCHA／人機驗證、假文件或瀏覽器問題製造「需要修復」的情境，指示受害者把攻擊者預先放入剪貼簿的指令貼進 Windows Run 對話框、PowerShell、Windows Terminal 或 macOS Terminal 並執行，藉此下載並執行惡意程式。它不是惡意程式本身，而是初始存取／執行手法；MITRE ATT&amp;CK 將其行為編列為 <span class="mono">T1204.004（User Execution: Malicious Copy and Paste）</span>，並在技術描述中直接以 ClickFix 為例。<sup class="ref">[1][3][16]</sup></p>
+        <p><strong>命名來源</strong>：Proofpoint 於 2024 年 6 月的報告記載，研究人員在 2024 年 4 月中發現被入侵網站上的 iframe 覆蓋層宣稱「瀏覽器更新故障需修復」，並將該活動群集命名為 ClickFix；其後此名稱擴大為整類手法的通稱。Proofpoint 觀察到的最早同類活動為 TA571 於 2024-03-01 的郵件活動（逾 100,000 封訊息）與 ClearFake 群集於 2024 年 4 月初的假更新活動，兩者當時尚未以 ClickFix 統稱。<sup class="ref">[1]</sup></p>
+        <p><strong>InstallFix</strong> 是 Push Security 於 2026 年 3 月命名的新變體：攻擊者複製合法 CLI／開發工具的安裝頁面（版面、品牌、文件側欄幾乎像素級相同），把頁面上的安裝指令換成指向攻擊者伺服器的惡意指令，經搜尋廣告散布。Push 明確指出兩者的使用者動作本質相同（複製、貼上、執行），差別在誘餌情境：傳統 ClickFix 需製造假 CAPTCHA 或假錯誤來合理化「執行指令」；InstallFix 不需要——受害者本來就是來安裝軟體、預期要執行指令。Expel 亦將 InstallFix 定義為 ClickFix 的 watering-hole 變體。<sup class="ref">[9][12]</sup></p>
+
+        <div class="callout">
+          <div class="c-title">關係判定</div>
+          <p>InstallFix 是 ClickFix 家族（*Fix family）下的<strong>子類別／變體</strong>，共享同一核心機制（惡意複製貼上 → 使用者自願執行），差異在誘餌主題與信任來源。Push 自述命名動機即是標示其為同一手法家族。<sup class="ref">[9][10]</sup></p>
+        </div>
+
+        <h3>*Fix 家族變體圖鑑</h3>
+        <p class="lede">點選變體查看其執行面、命名來源與和基準型 ClickFix 的差異。家族名稱多由單一廠商或研究員命名，部分指涉範圍仍在演變（見<a href="#uncertainty">不確定性</a>）。</p>
+        <div class="variant-chips" id="variantChips" role="group" aria-label="變體選擇"></div>
+        <div class="variant-card" id="variantCard" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ 攻擊鏈 ============ -->
+      <section id="chain">
+        <div class="sec-head"><span class="sec-num">02</span><h2>攻擊鏈：從誘餌到憑證被竊的六步</h2></div>
+        <p class="lede">各變體共享同一條鏈，差異只在第一步的誘餌與第三步的執行面。逐步點選，查看每一步的手法與對應的防禦切點。</p>
+        <div class="chain">
+          <div class="chain-steps" id="chainSteps" role="group" aria-label="攻擊鏈步驟"></div>
+          <div class="chain-panel" id="chainPanel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============ 時間軸 ============ -->
+      <section id="timeline">
+        <div class="sec-head"><span class="sec-num">03</span><h2>演進時間軸：2024 – 2026</h2></div>
+        <p class="lede">誘餌主題可歸納為四代：(1) 假文件／瀏覽器錯誤（2024）；(2) 假 CAPTCHA／Turnstile 人機驗證（2024 末–2025 成為主流）；(3) 假會議／協作與品牌冒充（2025）；(4) 假 AI 工具安裝與 AI 平台原生內容（2026）。<sup class="ref">[1][3][4][9][13]</sup></p>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-date">2024-03-01</div><h4>最早同類活動：TA571 郵件活動</h4><p>逾 100,000 封訊息、假 Word／OneDrive 錯誤，為 Proofpoint 觀察到的最早同類活動；載荷含 DarkGate、Matanbuchus、NetSupport 與資訊竊取程式。<span class="src">Proofpoint, 2024-06 [1]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2024-04</div><h4>ClearFake 採用同手法；「ClickFix」命名誕生</h4><p>ClearFake 假瀏覽器更新群集採用同手法；Proofpoint 研究人員將另一活動群集（被入侵網站 iframe 覆蓋層宣稱瀏覽器更新故障）命名為 ClickFix。<span class="src">Proofpoint [1]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2024 下半年</div><h4>手法商品化：ClickFix builder 上架地下論壇</h4><p>手法「淹沒威脅版圖」；地下論壇自 2024 年底起販售 ClickFix builder（俗稱 Win+R 套件），訂閱每月 200–1,500 美元，含 Cloudflare／Google CAPTCHA／Google Meet 等視覺模板與多語系選項。<span class="src">Microsoft, 2025-08-21 [3]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2024-10 – 2025-01</div><h4>國家級行為者首次試用</h4><p>北韓 TA427（Kimsuky／Emerald Sleet，假會議邀請→PowerShell→QuasarRAT）、伊朗 TA450（MuddyWater，假 Microsoft 安全更新→安裝 RMM 工具 Level）、疑似俄羅斯 UNK_RemoteRogue 與 TA422。<span class="src">Proofpoint, 2025-04-17 [2]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2024-12 起</div><h4>Storm-1865 冒充 Booking.com 鎖定旅宿業</h4><p>Microsoft 追蹤該群集以假 CAPTCHA 散布多種竊密惡意程式（XWorm、Lumma、VenomRAT、AsyncRAT、Danabot、NetSupport）。<span class="src">Microsoft, 2025-03-13 [4]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-03-18</div><h4>MITRE ATT&amp;CK 新增 T1204.004</h4><p>「User Execution: Malicious Copy and Paste」正式編列，涵蓋 Windows、macOS、Linux。<span class="src">MITRE／CISA 鏡像 [16]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-03 起</div><h4>Storm-0249 轉向入侵合法網站</h4><p>從郵件改為入侵合法網站（疑似 WordPress 漏洞）投放仿 Cloudflare Turnstile 的 ClickFix 誘餌。<span class="src">Microsoft, 2025-08-21 [3]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-05 – 06</div><h4>macOS 活動出現：Atomic Stealer</h4><p>假 CAPTCHA 對 macOS 投放 AMOS，剪貼簿指令依作業系統分流；macOS 指令會反覆提示輸入系統密碼，驗證後下載並移除隔離屬性執行。<span class="src">Microsoft, 2025-08-21 [3]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-06-23</div><h4>FileFix POC 公開</h4><p>研究員 mr.d0x 公開以 File Explorer 位址列執行指令的概念驗證。<span class="src">Huntress 引述 [5]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-06-26</div><h4>ESET：偵測成長逾 500%</h4><p>ESET H1 2025 報告：ClickFix 偵測較 H2 2024 成長逾 500%，占封鎖攻擊近 8%、僅次於 phishing。<span class="src">ESET [15]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-07-22</div><h4>CISA 聯合警報：Interlock 勒索軟體</h4><p>FBI／CISA／HHS／MS-ISAC 警報 AA25-203A 確認 Interlock 行為者使用 ClickFix 取得初始存取。<span class="src">CISA [17]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-08-21</div><h4>Microsoft 發布 ClickFix 深度分析</h4><p>涵蓋假 reCAPTCHA／Turnstile／Discord 驗證、Lampion 活動與 kit 商品化。<span class="src">Microsoft [3]</span></p></div>
+          <div class="tl-item"><div class="tl-date">2025-12-11</div><h4>ConsentFix 出現：「自願授權」路徑</h4><p>Push 發布：假 Cloudflare 檢查→真實 Microsoft 登入（Azure CLI）→受害者把含授權碼的 localhost 網址貼回釣魚頁，全程不執行任何指令。<span class="src">Push（二手彙整核對日期）[22]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-01</div><h4>CrashFix：先弄壞瀏覽器，再假裝修復</h4><p>Huntress 發現惡意擴充功能 NexShield 故意耗盡資源使瀏覽器當機，再以假安全警告誘導修復；載荷 ModeloRAT 僅投放給網域加入（domain-joined）主機；歸因 KongTuke。<span class="src">Huntress [6]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-02</div><h4>TerminalFix：改用 Windows Terminal</h4><p>Microsoft Defender Experts 觀察到改用 Windows Terminal 的 ClickFix 活動，避開聚焦 Win+R 的偵測。<span class="src">Microsoft（經 Sophos 引述）[19]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-03</div><h4>InstallFix 命名；macOS 原生警告上線</h4><p>Push 命名 InstallFix（Claude Code 假安裝頁、Google Ads 散布、Amatera Stealer）；Apple 於 macOS Tahoe 26.4 加入 Terminal 貼上警告。<span class="src">Push [9]；Expel [12]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-04-08 – 06-14</div><h4>Trend Micro 六波 AI 工具 malvertising 活動</h4><p>GitLab Pages 假頁面→5 月 6 日起轉移到 claude.ai 分享對話；台灣流量占比各國第一（詳見<a href="#taiwan">台灣相關性</a>）。<span class="src">Trend Micro [13]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-04-15</div><h4>Expel：InstallFix 占 3 月惡意程式事件 13%</h4><p>並揭露 MSIX bundle 內藏 HTML、經 mshta 執行的抗分析變體。<span class="src">Expel [12]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-07-16</div><h4>ACR Stealer 兩條 ClickFix 感染鏈</h4><p>Microsoft 報告：WebDAV＋Python loader＋區塊鏈 dead-drop C2；以及 MSHTA＋隱寫術記憶體執行。<span class="src">Microsoft [8]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-08-05</div><h4>macOS 基礎設施演進：指紋門 cloaking</h4><p>Microsoft 報告 macOS ClickFix 基礎設施演進為伺服器端瀏覽器指紋門（TDS cloaking），逾 250 個仿冒網域，僅對真實 macOS 環境顯示誘餌。<span class="src">Microsoft [7]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-08-28 / 09-30</div><h4>TerminalFix 活動 STAC4924</h4><p>Microsoft 與 Sophos 先後報告：假 Turnstile→Terminal 貼上→DLL sideloading→映像隱寫→Python 反向隧道。<span class="src">Microsoft／Sophos [19]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-09</div><h4>ChatGPT Custom GPT 被濫用</h4><p>Huntress 發現假 GPT「Plus 5.6」→Google Sites 假 Cloudflare 頁→ClickFix→惡意 MSI→DLL sideloading→RAT，至少 40 起事件。<span class="src">Huntress [24]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-10-01</div><h4>Microsoft Digital Defense Report 2026 發布</h4><p>統計期 2025 年 7 月至 2026 年 6 月；惡意複製貼上占觀察入侵 12.8%。<span class="src">Microsoft [14]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-10-20</div><h4>Chrome 新增複製指令警告</h4><p>Google 宣布 Chrome Enhanced Protection 新增 ClickFix 複製指令警告。<span class="src">Google [20]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-11</div><h4>Elastic 入侵分析；Defender 剪貼簿監控發布</h4><p>Elastic 發布 2026 年 4–9 月真實入侵分析；Microsoft 於 Ignite 發布 Defender 剪貼簿監控。<span class="src">Elastic [18]；Microsoft [21]</span></p></div>
+        </div>
+      </section>
+
+      <!-- ============ InstallFix 進展 ============ -->
+      <section id="installfix">
+        <div class="sec-head"><span class="sec-num">04</span><h2>InstallFix 最新進展（2026）</h2></div>
+        <p class="lede">2026 年 3 月命名後，InstallFix 在半年內從單一 Claude Code 假頁擴散為多品牌、多管道的活動生態。以下是研究期間可查證的代表性活動。</p>
+        <div class="cards">
+          <div class="card">
+            <div class="when">2026-03 · Push Security 首揭</div>
+            <h4>Claude Code 假安裝頁（Google Ads 散布）</h4>
+            <p>複製 Claude Code 安裝頁於仿冒網域，<b>僅經 Google Ads 贊助結果散布</b>（搜尋「Claude Code」「Claude Code install」「Claude Code CLI」）；頁面其他連結導回真實網站降低疑心。Windows 鏈經 cmd 啟動 mshta 取得遠端內容，載荷與 <b>Amatera Stealer</b> 的 YARA 特徵相符；macOS 鏈以 base64 編碼的遠端腳本分段執行。託管濫用 Cloudflare Pages、Squarespace、Tencent EdgeOne。3 月 16 日更新新增 Claude Code docs 頁與 NotebookLM 假頁。<sup class="ref">[9]</sup></p>
+          </div>
+          <div class="card">
+            <div class="when">2026-03 – 04 · Expel</div>
+            <h4>46 個假 Anthropic 安裝頁；MSIX polyglot 變體</h4>
+            <p>一個月內觀察到 <b>46 個獨特假 Anthropic 安裝頁</b>；InstallFix 占其 2026 年 3 月惡意程式事件 13%。揭露 GitLab.io 假頁彈出視窗指示以 mshta 執行名為 MSIX bundle 的 polyglot 檔案——HTML 惡意內容藏於合法 MSIX 檔案之間以抗沙箱分析（亦見 MP3 格式變體討論）。<sup class="ref">[12]</sup></p>
+          </div>
+          <div class="card">
+            <div class="when">2026-04-08 – 06-14 · Trend Micro</div>
+            <h4>六波活動：從 GitLab Pages 轉進 claude.ai 分享對話</h4>
+            <p><b>106 個獨特惡意主機名</b>，冒充至少六個品牌（Claude AI／Code、ChatGPT Codex、Perplexity、Cursor IDE、JetBrains、claude.ai），並行 Mac 工具詐騙誘餌。前四波用 GitLab Pages（92 個主機名），第 5 波（5 月 6 日起）轉至 claude.ai 分享對話（至少 45 個分享 ID），第 6 波全數在 claude.ai 上（至少 61 個分享 ID、33 個新 Google Ads 活動 ID）。假「Apple Support」分享對話指示在 Terminal 貼上 base64 編碼的遠端腳本，載入 <b>MacSync</b> 竊取程式（瀏覽器憑證、cookie、SSH 金鑰、加密貨幣錢包檔案）；loader 會檢查俄語鍵盤配置，符合 CIS 條件即停止（地理圍欄）。Anthropic 經通知後封禁帳號並停用惡意分享對話。<sup class="ref">[13]</sup></p>
+          </div>
+          <div class="card">
+            <div class="when">2026-10 · Push Security 新群集</div>
+            <h4>「Adception」轉址與視覺真／剪貼簿假</h4>
+            <p>搜尋「claude mac」出現顯示 bing.com 的贊助結果，經 Bing 點擊追蹤轉址→被入侵的南美零售網站→假 Claude 下載頁（Push 稱此轉址手法為 "Adception"）。頁面<b>視覺顯示 Anthropic 真實安裝指令，但複製按鈕放入剪貼簿的是另一條惡意指令</b>（先印出真實 claude.ai 網址假裝正常，再以 base64 解碼出隱藏的下載網址並直接串流進 shell 執行，不落地）。Push 將多個網域歸入其內部追蹤的 AcSig 工具包群集。同期 Custom GPT 群集經 sites.google.com 假頁投放 ClickFix，Huntress 鏈終點為自製 RAT、Island 鏈終點為藏於 MP4 的 NetSupport RAT。<sup class="ref">[11]</sup></p>
+          </div>
+        </div>
+
+        <h3>沙箱統計側寫（ANY.RUN，2026-04-15 至 10-05）</h3>
+        <p>ANY.RUN 彙整 1,258 次假 AI 工具公開沙箱分析：Claude 冒充占 48%、ChatGPT／Codex 合計 33%；至少 45% 屬「貼上指令」型（341 次假 CLI 安裝頁＋220 次假下載頁 ClickFix），另有約四分之一始於 AI 分享對話／artifact。假 Ollama 頁面甚至會安裝真實 Ollama 程式作掩護、同時執行竊取程式。<strong>注意：此為沙箱提交統計，非受害者計數。</strong><sup class="ref">[23]</sup></p>
+
+        <h3>散布管道與目標</h3>
+        <ul>
+          <li><strong>散布管道</strong>：搜尋廣告 malvertising（Google Ads 為主）、SEO poisoning、被入侵網站、合法託管平台（GitLab Pages、Cloudflare Pages、Google Sites、Squarespace、GitHub）、AI 平台分享功能（claude.ai share、chatgpt.com/s/、Custom GPT、GPT Store），以及冒充 npm 套件與 GitHub 假 OpenClaw 安裝庫等開發者生態管道。Push 數據稱其攔截的 ClickFix 頁面有 4/5 經搜尋引擎抵達。<sup class="ref">[9][10][11][13]</sup></li>
+          <li><strong>目標對象</strong>：開發者、DevOps 與 AI 工具使用者（含非技術背景的「vibe coder」），因其工作站常持有 GitHub token、雲端金鑰、SSH 金鑰與瀏覽器工作階段；Trend 活動的廣告投放呈現明確亞太地理集中。<sup class="ref">[9][13]</sup></li>
+        </ul>
+      </section>
+
+      <!-- ============ 技術手法 ============ -->
+      <section id="techniques">
+        <div class="sec-head"><span class="sec-num">05</span><h2>技術手法</h2></div>
+
+        <h3>受害者被誘導執行的指令類型</h3>
+        <p>Windows 以 <strong>PowerShell 下載並執行遠端腳本</strong>最常見（以 Invoke-WebRequest／Invoke-RestMethod 取得內容後 Invoke-Expression 執行），其次為 mshta 執行遠端 HTML 應用程式內容、cmd 串接、rundll32 載入遠端 WebDAV DLL、finger.exe 等 LOLBin 把遠端回應直接串進命令列；macOS／Linux 以 curl 或 wget 取得遠端腳本後直接串進 bash／zsh 執行，或 base64 解碼後執行。Microsoft 指出 PowerShell 是最常被濫用的原生二進位檔，RunMRU 中常見 powershell、mshta、rundll32、wscript、curl、wget 等痕跡。<sup class="ref">[3][6][8]</sup>（本報告僅以描述方式呈現指令類型，不提供可複製執行的指令全文。）</p>
+
+        <h3>剪貼簿劫持</h3>
+        <p>誘餌頁以 JavaScript Clipboard API（<span class="mono">navigator.clipboard.writeText</span>，舊型用已棄用的 <span class="mono">document.execCommand</span>）在使用者點擊驗證按鈕或「複製」按鈕時把惡意指令寫入剪貼簿。進階型如 Push 2026 年 10 月群集，<strong>頁面顯示真實指令、剪貼簿卻是惡意指令</strong>，使「肉眼檢查頁面文字」的防禦失效。部分指令以大量空白填充使惡意段落捲出 Run 對話框可視範圍，或在結尾加上「我不是機器人」驗證編號等良性文字。<sup class="ref">[3][11]</sup></p>
+
+        <h3>混淆與分段載入</h3>
+        <p>Base64（單層／雙層／反轉）、字串拼接與字元索引重組、巢狀 PowerShell、逸出字元、ROT／XOR 編碼、映像隱寫（PNG／JPG 藏載荷）、把腳本改名為媒體副檔名（.mp3／.mp4／.png）或雙副檔名、polyglot 檔案（MSIX bundle 內藏 HTML、MP3 藏內容）、多段 loader（首段看似正常甚至安裝真實工具，後段才投放竊取程式）、DLL sideloading 合法簽章程式、記憶體內執行不落地。<sup class="ref">[3][8][12][19]</sup></p>
+
+        <h3>規避偵測的六種手法</h3>
+        <ol>
+          <li><strong>執行由使用者親手完成</strong>，繞過郵件附件掃描、瀏覽器下載信譽與 Mark-of-the-Web 檢查；</li>
+          <li><strong>伺服器端指紋門／TDS cloaking</strong>，僅對符合真實目標環境（作業系統、瀏覽器、WebGL GPU、時區、反自動化探針）的訪客顯示誘餌，掃描器看到良性頁面；</li>
+          <li><strong>濫用可信網域與平台</strong>（claude.ai、chatgpt.com、gitlab.io、sites.google.com、Bing 轉址）；</li>
+          <li><strong>延遲執行</strong>（如 CrashFix 擴充功能安裝後 60 分鐘才發作，削弱因果聯想）；</li>
+          <li><strong>反分析檢查</strong>（沙箱／VM／分析工具偵測、鍵盤語言地理圍欄、僅網域加入主機投放完整載荷）；</li>
+          <li><strong>快速輪換</strong>網域與廣告活動 ID。<sup class="ref">[3][6][7][11][13]</sup></li>
+        </ol>
+
+        <div class="two-col">
+          <div class="mini">
+            <h4>Windows vs macOS</h4>
+            <p>Windows 主戰場為 Run 對話框與 PowerShell，取證痕跡在 <b>RunMRU</b>（Run）與 <b>TypedPaths</b>（File Explorer）；macOS 指示開啟 Terminal 貼上 curl 型指令，可繞過 Gatekeeper／公證等下載應用程式信任路徑，進階鏈會誘騙輸入系統密碼以移除隔離屬性。兩平台誘餌頁常以 User-Agent／navigator.platform 分流不同指令。Linux 亦在 MITRE 涵蓋範圍，實務報告較少。<sup class="ref">[3][5][7][16]</sup></p>
+          </div>
+          <div class="mini">
+            <h4>「自願執行」以外的路徑：自願授權</h4>
+            <p><b>ConsentFix</b>（貼回 OAuth 授權碼網址）與 <b>device code phishing</b>（在真實登入頁輸入攻擊者裝置碼）把「自願」從執行指令擴展到授權身分：前者利用 Azure CLI 等 Microsoft 第一方公開用戶端預先同意、無需用戶端密鑰即可兌換權杖，登入常因既有工作階段而無密碼／MFA 提示；後者在 Microsoft 2026 年 CaptiveCrunch 報告中與 ClickFix 並列為 Storm-2945（Midnight Blizzard 子群集）的身分竊取路徑，Elastic 亦在真實入侵中觀察到 device code phishing 後註冊虛擬裝置維持存取。此類攻擊在端點上<b>沒有惡意執行事件，傳統 EDR 幾乎無訊號可抓</b>。<sup class="ref">[18][21][22]</sup></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 載荷與行為者 ============ -->
+      <section id="actors">
+        <div class="sec-head"><span class="sec-num">06</span><h2>載荷與威脅行為者</h2></div>
+        <h3>常見後續載荷</h3>
+        <p>資訊竊取程式為主流：<strong>Lumma Stealer</strong> 為 Microsoft 觀察中最常見的 ClickFix 最終載荷，其次 Amatera／ACR Stealer、MacSync、Atomic Stealer、StealC、Vidar、Remus 等；RAT 包括 AsyncRAT、XWorm、NetSupport、QuasarRAT、SectopRAT、ModeloRAT 與自製 Python RAT；loader 包括 DarkGate、Matanbuchus、Latrodectus、MintsLoader、HijackLoader、Lorem Ipsum Loader；另有合法遠端管理工具濫用（ScreenConnect、Level 等 RMM）、修改版 r77 rootkit，以及勒索軟體前置活動（初始存取後橫向移動）。Microsoft 2026 年數據稱 ClickFix 入侵有 96.3% 最終導致惡意程式投放；Elastic 觀察到竊取憑證平均在感染後 <strong>8 分鐘</strong>即被用於登入。<sup class="ref">[3][8][14][18]</sup></p>
+
+        <div class="two-col">
+          <div class="mini">
+            <h4>已證實歸因 <span class="tag green">多源或官方文件</span></h4>
+            <ul>
+              <li><b>TA571 與 ClearFake</b>——Proofpoint，2024 年最早同類活動</li>
+              <li><b>Storm-1607、Storm-0426、Storm-0249、Storm-1865</b>——Microsoft 追蹤群集</li>
+              <li><b>Interlock 勒索軟體行為者</b>——FBI 調查，CISA 警報 AA25-203A</li>
+              <li><b>KongTuke</b>——Huntress 自 2025 年初追蹤，CrashFix／ModeloRAT</li>
+              <li><b>TA427／Kimsuky、TA450／MuddyWater</b>——Proofpoint 以基礎設施重疊、TTP 與惡意程式歸因</li>
+              <li><b>Storm-2945／Midnight Blizzard 子群集</b>——Microsoft，CaptiveCrunch 報告</li>
+            </ul>
+            <p><sup class="ref">[1][2][3][4][6][17][21]</sup></p>
+          </div>
+          <div class="mini">
+            <h4>廠商評估 <span class="tag amber">中度信心或單一來源</span></h4>
+            <ul>
+              <li><b>STAC4924 ↔ GOLD VICTOR</b>——Sophos 以中度信心連結 TerminalFix 兩階段活動，並引述 BlueVoyant 將 Lorem Ipsum Loader 歸因 GOLD VICTOR（Vanilla Tempest／Vice Society 相關）；Sophos 未在該活動觀察到加密行為</li>
+              <li><b>UNK_RemoteRogue</b>——Proofpoint 追蹤的疑似俄羅斯群組</li>
+              <li><b>ConsentFix ↔ APT29</b>——Push 於 2026 年 1 月回顧稱活動「似乎與 APT29 有關」，屬推測，未經獨立證實</li>
+              <li><b>InstallFix 主要活動至今未歸因</b>——Push 僅以相同二進位檔推測為單一活動；ANY.RUN 呈現多品牌多波次，未指名行為者</li>
+            </ul>
+            <p><sup class="ref">[2][9][19][22][23]</sup></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 規模與數據 ============ -->
+      <section id="data">
+        <div class="sec-head"><span class="sec-num">07</span><h2>規模與數據：口徑並列，不可直接相加或排名</h2></div>
+        <p class="lede">各廠商分母（通知案件、觀察入侵、封鎖攻擊、事件、偵測、沙箱提交、確認流量）互不相同，百分比與成長率不可跨源相加或直接排名；「47% → 12.8%」亦非單純衰退，而是分母與威脅版圖改變下占比下降、絕對量在 2026 年春季暴增。<sup class="ref">[14]</sup></p>
+
+        <div class="chart-box">
+          <div class="c-title">Microsoft 口徑：每週受影響裝置數</div>
+          <div class="c-sub">Microsoft Digital Defense Report 2026——2026 年 2 月至 5 月初期間，週裝置數由 38,000 增至 310,000，累計逾 110 萬台獨特裝置。此為單一廠商單一口徑，勿與下表其他數字混合解讀。</div>
+          <div class="bar-row"><span>2026 年 2 月</span><div class="bar-track"><div class="bar-fill" style="width:12.3%"></div></div><span class="bar-val">38,000</span></div>
+          <div class="bar-row"><span>2026 年 5 月初</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bar-val">310,000</span></div>
+        </div>
+
+        <div class="table-frame table-scroll">
+          <table>
+            <thead><tr><th>來源（發布日期）</th><th>指標</th><th>數值</th><th>統計期間／分母</th></tr></thead>
+            <tbody>
+              <tr><td class="head-cell">Microsoft MDDR 2025（2025-10）</td><td data-label="指標">ClickFix 占初始存取</td><td data-label="數值"><span class="num">47%</span>（phishing 35%）</td><td data-label="期間／分母">2024-07 至 2025-06，Defender Experts 通知案件 [14]</td></tr>
+              <tr><td class="head-cell">Microsoft MDDR 2026（2026-10-01）</td><td data-label="指標">惡意複製貼上占觀察入侵</td><td data-label="數值"><span class="num">12.8%</span></td><td data-label="期間／分母">2025 年中至 2026-06，Microsoft Defender 觀察入侵（Ignite 頁面寫 2025-06 起、報告寫 2025-07 起）[14][21]</td></tr>
+              <tr><td class="head-cell">Microsoft MDDR 2026</td><td data-label="指標">成長倍數與裝置數</td><td data-label="數值"><span class="num">約 23 倍</span>；逾 110 萬台獨特裝置；96.3% 導致惡意程式</td><td data-label="期間／分母">23 倍為 2025-12 至 2026-05；裝置數為 2026-02 至 5 月初 [14]</td></tr>
+              <tr><td class="head-cell">ESET Threat Report H1 2025（2025-06-26）</td><td data-label="指標">偵測成長與占比</td><td data-label="數值"><span class="num">成長逾 500%</span>（部分報導作 517%）；占封鎖攻擊近 8%</td><td data-label="期間／分母">2024-12 至 2025-05 vs H2 2024，ESET 遙測 [15]</td></tr>
+              <tr><td class="head-cell">CrowdStrike 2026 Global Threat Report（2026-02）</td><td data-label="指標">假 CAPTCHA 誘餌事件成長</td><td data-label="數值"><span class="num">+563%</span></td><td data-label="期間／分母">2025 vs 2024，CrowdStrike Intelligence 事件（經二手摘錄核對）[25]</td></tr>
+              <tr><td class="head-cell">Proofpoint Human Factor 2025</td><td data-label="指標">ClickFix URL 型惡意活動成長</td><td data-label="數值"><span class="num">近 +400%</span>（年增）</td><td data-label="期間／分母">Proofpoint Nexus 資料，報告期 2024-05 至 2025-05 [26]</td></tr>
+              <tr><td class="head-cell">Huntress（2025）</td><td data-label="指標">ClickFix 相關事件成長</td><td data-label="數值"><span class="num">六個月 +631%</span></td><td data-label="期間／分母">至 2025-08，Huntress 客戶事件 [5]</td></tr>
+              <tr><td class="head-cell">Huntress 2026 Cyber Threat Report</td><td data-label="指標">ClickFix 占惡意 loader 活動</td><td data-label="數值"><span class="num">逾 53%</span></td><td data-label="期間／分母">2025 年，逾 400 萬受監控端點（Huntress 主題頁引述）[27]</td></tr>
+              <tr><td class="head-cell">Push Security（2026）</td><td data-label="指標">ClickFix 占其偵測</td><td data-label="數值">每月逾半數；2026 Q2 平均 <span class="num">52%</span>、8 月 <span class="num">67%</span>（經 BleepingComputer 轉述）；AI 主題 InstallFix／LLMShare 約占 5%（季度快照）；4/5 經搜尋引擎抵達</td><td data-label="期間／分母">Push 瀏覽器層遙測，自家客戶分母 [10][11]</td></tr>
+              <tr><td class="head-cell">Expel（2026-04-15）</td><td data-label="指標">InstallFix 占惡意程式事件</td><td data-label="數值"><span class="num">13%</span>（季度報告另作 3 月事件 14.3%，分母不同）</td><td data-label="期間／分母">2026-03，Expel SOC [12]</td></tr>
+              <tr><td class="head-cell">ANY.RUN（2026-10-14）</td><td data-label="指標">假 AI 工具沙箱分析</td><td data-label="數值"><span class="num">1,258 次</span>；貼指令型至少 45%</td><td data-label="期間／分母">2026-04-15 至 10-05，公開沙箱提交，非受害數 [23]</td></tr>
+              <tr><td class="head-cell">Trend Micro（2026-06-17）</td><td data-label="指標">單一活動地理分布</td><td data-label="數值">台灣 <span class="num">772 次</span>互動＝<span class="num">30.5%</span>；亞太約 67%</td><td data-label="期間／分母">2026-04-08 至 06-14，確認受害流量 [13]</td></tr>
+              <tr><td class="head-cell">Elastic（2026-11）</td><td data-label="指標">真實入侵中 ClickFix 入口占比</td><td data-label="數值">27 起竊密案中 <span class="num">12 起（44%）</span>；憑證平均 8 分鐘被濫用</td><td data-label="期間／分母">2026-04 至 09，確認入侵案件 [18]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 防禦與偵測 ============ -->
+      <section id="defense">
+        <div class="sec-head"><span class="sec-num">08</span><h2>防禦與偵測</h2></div>
+        <h3>MITRE ATT&amp;CK 對應</h3>
+        <p>核心為 T1204.004（Execution）；鏈上常見下列技術。ConsentFix／device code 路徑另涉 T1528、T1078.004、T1550.001 等身分技術。<sup class="ref">[16][22]</sup></p>
+        <div class="mitre">
+          <span>T1204.004 Malicious Copy and Paste</span>
+          <span>T1566 Phishing</span>
+          <span>T1189 Drive-by Compromise</span>
+          <span>T1059.001 PowerShell</span>
+          <span>T1218.005 Mshta</span>
+          <span>T1105 Ingress Tool Transfer</span>
+          <span>T1219 Remote Access Tools</span>
+          <span>T1574.001 DLL Sideloading</span>
+          <span>T1528 Steal App Access Token</span>
+          <span>T1078.004 Valid Accounts: Cloud</span>
+          <span>T1550.001 Alternate Auth Material</span>
+        </div>
+
+        <h3>依攻擊鏈的防禦措施</h3>
+        <div class="layers">
+          <div class="layer"><div class="l-name">瀏覽器層攔截<span class="mono">最前線</span></div><p>在誘餌頁載入與剪貼簿寫入事件當下偵測 ClickFix 頁面行為與惡意複製貼上（如 Push 的瀏覽器層偵測、Chrome Enhanced Protection 的複製指令檢查、Defender 剪貼簿監控清除惡意剪貼簿內容），在指令抵達執行面前阻斷。<b>此層對 InstallFix／LLMShare 的可信網域誘餌尤其關鍵。</b><sup class="ref">[10][20][21]</sup></p></div>
+          <div class="layer"><div class="l-name">執行面硬化<span class="mono">Endpoint policy</span></div><p>以群組原則停用不需要的 Run 對話框（並注意 Win+X 等替代路徑）；以 WDAC／AppLocker 限制 mshta、PowerShell、wscript 等 LOLBin 對一般使用者的可用性；PowerShell 啟用 Constrained Language Mode、Script Block Logging 與 AMSI；封鎖瀏覽器／Explorer 衍生 shell 程序；DNS／安全網關封鎖新註冊網域（NRD）；瀏覽器擴充功能允許清單（CrashFix 對策）。<sup class="ref">[3][5][12]</sup></p></div>
+          <div class="layer"><div class="l-name">身分層<span class="mono">Identity</span></div><p>以 Conditional Access 封鎖或限制 device code flow；監控 OAuth 授權碼異常兌換、第一方公開用戶端異常登入與權杖濫用；啟用 token protection／持續存取評估；事件後撤銷工作階段與 refresh token（僅改密碼不足）。<sup class="ref">[18][22]</sup></p></div>
+          <div class="layer"><div class="l-name">偵測工程<span class="mono">Chokepoint 思維</span></div><p>Huntress 指出各變體共享「腳本直譯器執行＋遠端第二段＋對外連線」的瓶頸，應<b>偵測行為而非追逐變體名稱</b>：explorer.exe 衍生 conhost（headless）／powershell／mshta、RunMRU 與 TypedPaths 中的 LOLBin 痕跡、瀏覽器程序衍生 shell、剪貼簿事件後短時間內的直譯器啟動與對外連線、Terminal 貼上後 curl 串流執行等。<sup class="ref">[5]</sup></p></div>
+          <div class="layer"><div class="l-name">使用者教育<span class="mono">單一明確規則</span></div><p>「<b>任何網頁／文件／對話要求你把指令貼進 Run、PowerShell 或 Terminal，都是攻擊；合法 CAPTCHA 與合法支援流程永遠不會這樣要求。</b>」對開發者另需「安裝指令只從官方文件與套件管理員（winget／Homebrew／npm 官方來源）取得，並核對指令中的網域」的工作流程規範。<sup class="ref">[3][12]</sup></p></div>
+        </div>
+
+        <h3>2026 年三項原生緩解與其缺口</h3>
+        <div class="cards">
+          <div class="card"><div class="when">2026-03 · Apple</div><h4>macOS Tahoe 26.4 Terminal 貼上警告</h4><p>Expel 指出其主要警告<b>非開發者</b>使用者，而 InstallFix 的目標恰是開發者，保護有限。<sup class="ref">[12]</sup></p></div>
+          <div class="card"><div class="when">2026-10-20 · Google</div><h4>Chrome Enhanced Protection 複製指令警告</h4><p>僅 <b>Enhanced Protection</b> 使用者複製可疑指令時，剪貼簿內容經去識別化後送 Safe Browsing 判定並警告；Standard Protection 與非 Chrome 環境不在覆蓋內。<sup class="ref">[20]</sup></p></div>
+          <div class="card"><div class="when">2026-11 · Microsoft</div><h4>Defender 剪貼簿監控</h4><p>DefenderSessionHelper 在指令抵達 Windows 執行面前偵測並清除剪貼簿；官方稱 2026 年底前完成推送——<b>截止日（2026-12-11）尚未確認全面完成</b>。<sup class="ref">[21]</sup></p></div>
+          <div class="card"><div class="when">結構性缺口</div><h4>仍未解的七個問題</h4><p>(1) InstallFix 利用「預期中的執行」，教育與工作需求衝突；(2) 視覺真指令／剪貼簿假指令使文字型檢查失效；(3) 指紋門 cloaking 使自動掃描與沙箱看不到誘餌；(4) 可信網域承載使網域信譽控制失效；(5) ConsentFix／device code 無端點執行事件；(6) BYOD、承包商與未受管裝置缺乏控制；(7) 開發者必須使用 Terminal 與遠端安裝腳本，只能以官方來源允許清單與簽章驗證治理。<sup class="ref">[7][10][11][12]</sup></p></div>
+        </div>
+      </section>
+
+      <!-- ============ 台灣相關性 ============ -->
+      <section id="taiwan">
+        <div class="sec-head"><span class="sec-num">09</span><h2>台灣相關性：有直接證據，單一活動口徑下居首</h2></div>
+        <p>Trend Micro（TrendAI Research）2026-06-17 發布的活動分析顯示，2026-04-08 至 06-14 的 AI 工具 malvertising ClickFix 活動確認受害流量中，亞太區占約 67%，<strong>台灣 772 次互動、占 30.5%，為各國第一</strong>，遠高於日本（201）與新加坡（188）；第一波活動即以台灣為主要投放目標（194 次流量）。Trend 將此集中度評估為<strong>蓄意的地理廣告投放</strong>而非機會性擴散。該活動冒充 Claude／Codex／Cursor／JetBrains／Perplexity 等工具，經 Google Ads 導向 GitLab Pages 假頁與 claude.ai 分享對話，投放 MacSync 竊取程式。<sup class="ref">[13]</sup></p>
+
+        <div class="chart-box">
+          <div class="c-title">Trend Micro 單一活動：確認互動次數（前三名國家）</div>
+          <div class="c-sub">統計期 2026-04-08 至 06-14，單一廠商、單一活動的「確認流量」口徑——非台灣整體受害率或感染數。</div>
+          <div class="bar-row"><span>台灣</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bar-val">772</span></div>
+          <div class="bar-row"><span>日本</span><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div><span class="bar-val">201</span></div>
+          <div class="bar-row"><span>新加坡</span><div class="bar-track"><div class="bar-fill" style="width:24.4%"></div></div><span class="bar-val">188</span></div>
+        </div>
+
+        <div class="callout warn">
+          <div class="c-title">引用台灣數據時的邊界</div>
+          <p><strong>台灣機構警示</strong>：二手來源（台灣資安業者網站與社群文章）記載 TWCERT/CC 於 2026-07-30 發布「駭客結合惡意廣告與 AI 平台發動 ClickFix 攻擊」通報，內容援引上述 Trend 數據。本次研究以站內檢索未取得該通報的直接頁面，故 TWCERT 通報本身列為「二手記載、未直接核實原文」，台灣受害數據以 Trend Micro 原始報告為準。<sup class="ref">[13][28]</sup></p>
+          <p><strong>繁體中文誘餌</strong>：未查得該活動或其餘主要活動使用繁體中文誘餌文案的直接證據；Trend 報告呈現的誘餌為英文 AI 品牌頁面與英文「Apple Support」分享對話。台灣高占比應理解為廣告地理投放與 AI 工具搜尋行為的結果，不宜推論為繁中在地化誘餌；惟 ClickFix kit 本身支援多語系模板（含中文在內的可能性未被排除），Microsoft 列舉的 kit 語言選項為英、德、西、法、義、葡，未提中文。<sup class="ref">[3][13]</sup></p>
+        </div>
+      </section>
+
+      <!-- ============ 不確定性 ============ -->
+      <section id="uncertainty">
+        <div class="sec-head"><span class="sec-num">10</span><h2>不確定性與未能核實事項</h2></div>
+        <ol>
+          <li><strong>命名仍在增生且部分重疊</strong>：*Fix 家族名稱多由單一廠商或研究員命名（FileFix 為研究員 POC 命名後被野外採用；TerminalFix 在 Huntress 2025 年報告與 Microsoft 2026 年活動報告中指涉範圍不完全一致；DownloadFix 在 Huntress 撰文時仍屬 POC）。「DeviceCodeFix」未查得權威廠商以此為正式技術命名，權威來源一律稱 device code phishing；將其列為 ClickFix 變體屬二手評論的歸類。<sup class="ref">[5][19]</sup></li>
+          <li><strong>單一廠商說法待獨立核實</strong>：Push 的偵測占比（逾半數、Q2 52%、8 月 67%）來自其自家瀏覽器遙測與客戶分母，且 Push 為瀏覽器防禦產品廠商；ConsentFix 與 APT29 的關聯為 Push 回顧推測；InstallFix 首揭活動「單一行為者」的判斷基於相同二進位檔，屬推論。上述均應標示為廠商主張。<sup class="ref">[10][11][22]</sup></li>
+          <li><strong>數字內部不一致</strong>：Trend 報告亞太占比摘要作 67.2%、地理章節作 67.4%；Expel 3 月 InstallFix 占比在專文作「惡意程式事件 13%」、季度報告作「事件 14.3%」；Microsoft 12.8% 的統計起始月在 Ignite 頁面作 2025 年 6 月、MDDR 報告期作 2025 年 7 月。引用時須註明口徑與出處頁面。<sup class="ref">[12][13][14][21]</sup></li>
+          <li><strong>ESET 2026 年數據僅二手</strong>：ESET H1 2026「ClickFix 偵測再成長 108%」本次僅查得二手轉述，未取得 ESET 原始報告核對，引用時應標示二手。<sup class="ref">[15]</sup></li>
+          <li><strong>歸因強度不一</strong>：TA571、Storm 系列、Interlock、KongTuke、TA427／TA450 有多源或官方文件支持；STAC4924 與 GOLD VICTOR 的連結為 Sophos 中度信心評估且未觀察到加密；UNK_RemoteRogue 為「疑似俄羅斯」；InstallFix 與多數 2026 年 AI 主題活動未歸因。本報告已區分「已證實歸因」與「廠商評估」。<sup class="ref">[2][17][19]</sup></li>
+          <li><strong>防禦成效未經獨立量測</strong>：Chrome、macOS、Defender 三項 2026 年原生緩解的實際攔截率與誤報率，截至截止日未見獨立第三方量測；Defender 剪貼簿監控的全面推送完成狀態亦未確認。<sup class="ref">[12][20][21]</sup></li>
+          <li><strong>台灣數據邊界</strong>：台灣 30.5% 為單一活動、單一廠商的「確認流量」口徑（772 次互動），非台灣全國受害率或感染數；TWCERT/CC 通報原文未直接取得。<sup class="ref">[13][28]</sup></li>
+        </ol>
+        <h3>本次研究未能核實</h3>
+        <ul>
+          <li>TWCERT/CC 2026-07-30 通報原文：以站內檢索未取得直接頁面，僅有二手記載；台灣數據改以 Trend Micro 原始報告佐證。</li>
+          <li>ESET H1 2026 ClickFix +108% 的原始報告：僅二手轉述。</li>
+          <li>「DeviceCodeFix」作為正式命名：未查得第一手命名來源，權威來源稱 device code phishing。</li>
+          <li>Microsoft Defender 剪貼簿監控截至 2026-12-11 的實際推送完成比例。</li>
+          <li>是否有繁體中文 ClickFix 誘餌在野外流通：未查得直接證據（kit 多語系能力不構成證據）。</li>
+        </ul>
+      </section>
+
+      <!-- ============ 來源清單 ============ -->
+      <section id="sources">
+        <div class="sec-head"><span class="sec-num">11</span><h2>來源清單</h2></div>
+        <p class="lede">優先第一手／權威來源。文中編號與下列清單對應；所有來源於 2026-12-11 以 web index 讀取，未做 live browser 驗證者不標示 verified live。</p>
+        <ol class="sources">
+          <li><b>Proofpoint</b>, "Clipboard to Compromise: PowerShell Script Self-Pwn," <span class="d">2024-06</span>. <a href="https://www.proofpoint.com/us/blog/threat-insight/clipboard-compromise-powershell-self-pwn" target="_blank" rel="noopener">proofpoint.com</a></li>
+          <li><b>Proofpoint</b>, "Around the World in 90 Days: State-Sponsored Actors Try ClickFix," <span class="d">2025-04-17</span>. <a href="https://www.proofpoint.com/us/blog/threat-insight/around-world-90-days-state-sponsored-actors-try-clickfix" target="_blank" rel="noopener">proofpoint.com</a></li>
+          <li><b>Microsoft Threat Intelligence</b>, "Think before you Click(Fix): Analyzing the ClickFix social engineering technique," <span class="d">2025-08-21</span>. <a href="https://www.microsoft.com/en-us/security/blog/?p=141805" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Microsoft</b>, "Phishing campaign impersonates Booking.com, delivers a suite of credential-stealing malware," <span class="d">2025-03-13</span>. <a href="https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/?msockid=304b0e202ece653723e31af92f096485" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Huntress</b>, "ClickFix Attack: Variants, Detection &amp; How It Works," <span class="d">2025</span>. <a href="https://www.huntress.com/blog/dont-sweat-clickfix-techniques" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>Huntress</b>, "Dissecting CrashFix: KongTuke's New Toy," <span class="d">2026-01</span>. <a href="https://www.huntress.com/blog/malicious-browser-extention-crashfix-kongtuke" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>Microsoft Threat Intelligence</b>, "From open lures to cloaked gates: How a macOS ClickFix campaign learned to hide," <span class="d">2026-08-05</span>. <a href="https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Microsoft Defender Experts</b>, "ACR Stealer: Two observed intrusion chains amid increased threat activity," <span class="d">2026-07-16</span>. <a href="https://www.microsoft.com/en-us/security/blog/2026/07/16/acr-stealer-two-observed-intrusion-chains-amid-increased-threat-activity/" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Push Security</b>, "InstallFix: Weaponizing malvertised install guides," <span class="d">2026-03（2026-03-16 更新）</span>. <a href="http://push.security/blog/installfix" target="_blank" rel="noopener">push.security</a></li>
+          <li><b>Push Security</b>, "LLMShare: using shared chatbot pages to distribute malware," <span class="d">2026</span>. <a href="https://pushsecurity.com/blog/llmshare-malvertising-campaign" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>Push Security</b>, "Analyzing AI-themed ClickFix, InstallFix &amp; LLMshare attacks," <span class="d">2026-10</span>. <a href="https://pushsecurity.com/blog/analyzing-the-latest-ai-themed-malware-delivery-attacks" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>Expel</b>, "InstallFix: Not the application you were looking for," <span class="d">2026-04-15</span>. <a href="https://expel.com/blog/installfix-not-the-application-you-were-looking-for/" target="_blank" rel="noopener">expel.com</a></li>
+          <li><b>Trend Micro (TrendAI Research)</b>, "Threat Actors Abuse claude.ai Shared Chat for ClickFix Malvertising Campaign," <span class="d">2026-06-17</span>. <a href="https://www.trendmicro.com/en_gb/research/26/f/claudeai-shared-chat-abused-in-malvertising.html" target="_blank" rel="noopener">trendmicro.com</a></li>
+          <li><b>Microsoft</b>, "Microsoft Digital Defense Report 2026," <span class="d">2026-10-01</span>（統計期 2025-07 至 2026-06）；47% 數字出自 2025 年版。數字經 [21] 與 MDDR 2026 二手報導彙整。</li>
+          <li><b>ESET</b>, "ESET Threat Report H1 2025" 新聞稿, <span class="d">2025-06-26</span>. <a href="https://sciencepressreleases.com/article/825835186-eset-threat-report-clickfix-fake-error-surges-spreads-ransomware-and-other-malware" target="_blank" rel="noopener">sciencepressreleases.com</a></li>
+          <li><b>MITRE ATT&amp;CK T1204.004</b>（建立 2025-03-18、修訂 2026-05-12），經 CISA 鏡像. <a href="https://www.cisa.gov/eviction-strategies-tool/info-attack/T1204.004" target="_blank" rel="noopener">cisa.gov</a></li>
+          <li><b>FBI/CISA/HHS/MS-ISAC</b>, "#StopRansomware: Interlock" AA25-203A, <span class="d">2025-07-22</span>. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a" target="_blank" rel="noopener">cisa.gov</a></li>
+          <li><b>Elastic Security Threat Command</b>, "threats, etc" 季度報告, <span class="d">2026-11</span>（2026-04 至 09 入侵分析）. <a href="https://ir.elastic.co/News--Events/news/news-details/2026/Elastics-Threat-Report-Reveals-Attackers-Are-Turning-Trusted-AI-and-IT-Tools-Against-the-Enterprises-That-Deploy-Them/default.aspx" target="_blank" rel="noopener">ir.elastic.co</a></li>
+          <li><b>Sophos</b>, "TerminalFix and Lorem Ipsum Loader enable covert tunneling," <span class="d">2026-09-30</span>. <a href="https://www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling" target="_blank" rel="noopener">sophos.com</a></li>
+          <li><b>Google Chrome Security</b>, "Our latest defenses against evolving web scams," <span class="d">2026-10-20</span>. <a href="https://blog.google/security/our-latest-defenses-against-evolving-web-scams/" target="_blank" rel="noopener">blog.google</a></li>
+          <li><b>Microsoft</b>, "Ignite 2026: What's new in endpoint security," <span class="d">2026-11</span>. <a href="https://techcommunity.microsoft.com/blog/MicrosoftThreatProtectionBlog/ignite-2026-what%E2%80%99s-new-in-endpoint-security/4573835" target="_blank" rel="noopener">techcommunity.microsoft.com</a></li>
+          <li><b>Push Security</b>, "ConsentFix: Analyzing a browser-native ClickFix-style attack that hijacks OAuth consent grants," <span class="d">2025-12-11</span>（日期與機制經二手分析核對）. <a href="https://pushsecurity.com/solution/stop-browser-based-attacks/clickfix-fix-variants" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>ANY.RUN</b>, "Fake AI Tools Put US Companies at Risk," <span class="d">2026-10-14</span>（數字經二手彙整；沙箱分析期 2026-04-15 至 10-05）。</li>
+          <li><b>Huntress</b>, "Attackers Abuse ChatGPT Custom GPTs to Deliver RAT via ClickFix," <span class="d">2026-09（2026-10-14 更新）</span>. <a href="https://www.huntress.com/blog/chatgpt-custom-gpts-clickfix-rat" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>CrowdStrike</b>, "2026 Global Threat Report," <span class="d">2026-02</span>（假 CAPTCHA 事件 +563%，經報告摘錄核對）。</li>
+          <li><b>Proofpoint</b>, "Human Factor 2025 Vol. 2: Phishing and URL-based threats," <span class="d">2025</span>. <a href="https://www.proofpoint.com/sites/default/files/threat-reports/pfpt-au-tr-2025-human-factor-phishing.pdf" target="_blank" rel="noopener">proofpoint.com (PDF)</a></li>
+          <li><b>Huntress</b>, "ClickFix Attacks Explained"（引述 Huntress 2026 Cyber Threat Report）, <span class="d">2026</span>. <a href="https://www.huntress.com/cybersecurity-101/topic/what-is-clickfix" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>TWCERT/CC 通報二手記載</b>, <span class="d">2026-07-30</span>（未直接核實原文）. <a href="https://www.tssecurity.com.tw/en/news/hacker-malware-ai-clickfix-attack-1785549769907" target="_blank" rel="noopener">tssecurity.com.tw</a></li>
+        </ol>
+      </section>
+
+      <footer>
+        <p>本報告彙整公開威脅研究，截止 2026 年 12 月 11 日。文中所有量化數據均標示來源廠商與統計口徑；單一廠商主張與未核實事項已於「不確定性」章節明列。報告不提供可直接複製執行的惡意指令全文，指令類型僅以描述方式呈現。</p>
+        <p>研究口徑：Proofpoint、Microsoft、Huntress、Push Security、Expel、Trend Micro、ESET、CISA、MITRE、Sophos、Elastic、Google 等第一手或權威來源。</p>
+      </footer>
+    </main>
+
+    <script>
+      /* ---------- Variant explorer ---------- */
+      var VARIANTS = [
+        { id: "clickfix", name: "ClickFix（基準型）", by: "Proofpoint", when: "2024 年 4 月中命名群集、6 月公開報告", surface: "Windows Run（Win+R）、PowerShell、Terminal",
+          body: "假 CAPTCHA／假錯誤製造修復需求，指示受害者把剪貼簿中的指令貼進執行面。Proofpoint 觀察到的最早同類活動為 TA571 於 2024-03-01 的郵件活動與 ClearFake 於 2024 年 4 月初的假更新活動，兩者當時尚未以 ClickFix 統稱。", refs: "[1][3]" },
+        { id: "filefix", name: "FileFix", by: "研究員 mr.d0x", when: "2025-06-23 公開 POC", surface: "Windows File Explorer 位址列（經瀏覽器檔案上傳對話框開啟）",
+          body: "繞開「不要在 Run 貼指令」的訓練：改在檔案總管位址列貼上執行。指令前綴為惡意內容，後段以註解藏入假檔案路徑，使受害者在位址列看到的像是正常路徑。", refs: "[5]" },
+        { id: "terminalfix", name: "TerminalFix", by: "Huntress／Microsoft", when: "Huntress 2025 年報告已用此名；Microsoft 2026-08-28 報告指 Windows Terminal 變體活動", surface: "Windows Terminal／PowerShell（Win+X 再按 I 等路徑）",
+          body: "可執行多行複雜腳本，不受 Run 對話框單行限制，並避開聚焦 Win+R 的偵測。注意：名稱在不同廠商間指涉範圍略有重疊——Huntress 用以指「直接開 PowerShell 貼上」，Microsoft 用以指其觀察的 Terminal 活動群集（STAC4924）。", refs: "[5][19]" },
+        { id: "crashfix", name: "CrashFix", by: "Huntress", when: "2026 年 1 月觀察並命名", surface: "Run 對話框（前置條件為真實瀏覽器崩潰）",
+          body: "惡意擴充功能 NexShield 先故意耗盡資源使瀏覽器當機（安裝後延遲 60 分鐘才發作），再以假安全警告誘導「修復」；與基準型的差別在於崩潰是真的。載荷 ModeloRAT 僅投放給網域加入主機；屬 KongTuke 活動。", refs: "[6]" },
+        { id: "installfix", name: "InstallFix", by: "Push Security", when: "2026 年 3 月命名", surface: "Terminal／PowerShell／mshta（依平台）",
+          body: "假安裝頁面換掉合法安裝指令；受害者本來就預期執行指令，不需製造任何「問題」。主要冒充 Claude Code 等 AI／開發工具，經搜尋廣告散布。Expel 亦將其定義為 ClickFix 的 watering-hole 變體。", refs: "[9][12]" },
+        { id: "llmshare", name: "LLMShare", by: "Push Security", when: "2026 年", surface: "Terminal（經分享對話指示）或假下載頁",
+          body: "濫用 ChatGPT／Claude 的分享對話與程式碼渲染功能，在真實 chatgpt.com／claude.ai 網域上承載誘餌，使網域信譽型防禦失效。Trend Micro 的六波活動後段亦轉進 claude.ai 分享對話。", refs: "[10][13]" },
+        { id: "consentfix", name: "ConsentFix", by: "Push Security", when: "2025-12-11 發布", surface: "無指令執行；瀏覽器 OAuth 流程",
+          body: "受害者在真實 Microsoft 登入頁完成登入後，把含授權碼的 localhost 網址貼回釣魚頁，攻擊者以公開用戶端（Azure CLI 等第一方應用）兌換權杖；不需密碼、MFA 或端點執行，端點上沒有惡意執行事件可供 EDR 偵測。", refs: "[22]" },
+        { id: "devicecode", name: "Device code phishing", by: "無單一命名者", when: "Microsoft、Elastic 等以 device code phishing 稱之", surface: "真實 Microsoft／Google 裝置碼登入頁",
+          body: "受害者輸入攻擊者產生的裝置碼，等同授權攻擊者的工作階段；屬「自願授權」而非「自願執行」，與 ConsentFix 機制不同（裝置碼輸入 vs 授權碼貼回）。常被二手評論稱為「DeviceCodeFix」，但未查得權威廠商以此為正式命名。", refs: "[18][21]" },
+        { id: "downloadfix", name: "DownloadFix", by: "研究員 Jean-Francois Maes 提出", when: "Huntress 2025 年報告時仍為 POC", surface: "下載「修復工具」檔案執行",
+          body: "不操縱剪貼簿，改以假下載失敗誘導執行修復檔；Huntress 撰文時未見野外利用，屬概念驗證階段。", refs: "[5]" }
+      ];
+
+      var chipsEl = document.getElementById("variantChips");
+      var cardEl = document.getElementById("variantCard");
+      function renderVariant(v) {
+        cardEl.innerHTML =
+          "<h4>" + v.name + "</h4>" +
+          '<div class="meta"><span>命名者 <b>' + v.by + "</b></span><span>時間 <b>" + v.when + "</b></span></div>" +
+          '<div class="meta"><span>執行／授權面 <b>' + v.surface + "</b></span></div>" +
+          "<p>" + v.body + '</p><p><span class="src">來源 ' + v.refs + "</span></p>";
+        var btns = chipsEl.querySelectorAll("button");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-id") === v.id ? "true" : "false");
+        }
+      }
+      VARIANTS.forEach(function (v) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = v.name.replace(/（基準型）/, "");
+        b.setAttribute("data-id", v.id);
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { renderVariant(v); });
+        chipsEl.appendChild(b);
+      });
+      renderVariant(VARIANTS[4]); /* default: InstallFix */
+
+      /* ---------- Attack chain stepper ---------- */
+      var CHAIN = [
+        { title: "誘餌曝光", body: "受害者經搜尋廣告、SEO poisoning、被入侵網站、郵件或 AI 平台分享連結抵達誘餌頁：假 CAPTCHA、假錯誤、假安裝頁，或真實 AI 平台上的分享對話。Push 數據稱其攔截的 ClickFix 頁面有 4/5 經搜尋引擎抵達。", defense: "瀏覽器層偵測誘餌頁行為；廣告與搜尋結果的品牌核對；封鎖新註冊網域（NRD）。", refs: "[9][11]" },
+        { title: "剪貼簿寫入", body: "頁面以 JavaScript Clipboard API 在點擊驗證／複製按鈕的瞬間把惡意指令寫入剪貼簿。進階型頁面顯示真實指令、剪貼簿卻是惡意指令；部分指令以大量空白把惡意段落捲出 Run 對話框可視範圍。", defense: "Chrome Enhanced Protection 複製指令檢查、Defender 剪貼簿監控、瀏覽器層剪貼簿事件偵測——在指令抵達執行面前清除或警告。", refs: "[3][11][20][21]" },
+        { title: "使用者貼上執行", body: "受害者依頁面指示開啟 Run 對話框、檔案總管位址列、Windows Terminal、PowerShell 或 macOS Terminal，貼上並按下 Enter。執行由使用者親手完成，繞過郵件附件掃描、瀏覽器下載信譽與 Mark-of-the-Web。", defense: "單一明確規則教育：任何網頁要求貼指令到 Run／Terminal 都是攻擊；停用不需要的 Run 對話框；限制 LOLBin 可用性。", refs: "[3][5]" },
+        { title: "分段載入與混淆", body: "第一段指令多半只是下載器：自遠端取得經 Base64／字串重組／映像隱寫混淆的第二段，經 DLL sideloading 或記憶體內執行不落地；伺服器端指紋門確保只有真實目標環境拿到真載荷。", defense: "PowerShell Script Block Logging 與 AMSI、Constrained Language Mode；偵測直譯器啟動後短時間內的對外連線。", refs: "[3][7][8][19]" },
+        { title: "載荷投放", body: "以資訊竊取程式為主（Lumma、Amatera、ACR、MacSync、Atomic 等），其次 RAT、loader 與 RMM 濫用；Microsoft 數據稱 96.3% 的 ClickFix 入侵最終導致惡意程式投放。部分鏈僅對網域加入主機投放完整載荷。", defense: "行為型 EDR 偵測（chokepoint：直譯器＋遠端第二段＋對外連線）；瀏覽器程序衍生 shell 的程序鏈監控。", refs: "[5][6][14]" },
+        { title: "憑證濫用與橫向移動", body: "竊得的瀏覽器憑證、cookie、SSH 金鑰、雲端 token 被快速變現：Elastic 觀察到憑證平均在感染後 8 分鐘即被用於登入；後續可發展為勒索軟體前置活動（如 Interlock 以 ClickFix 取得初始存取）。", defense: "事件後撤銷工作階段與 refresh token（僅改密碼不足）；token protection 與持續存取評估；異常登入監控。", refs: "[17][18]" }
+      ];
+      var stepsEl = document.getElementById("chainSteps");
+      var panelEl = document.getElementById("chainPanel");
+      function renderChain(idx) {
+        var s = CHAIN[idx];
+        panelEl.innerHTML =
+          "<h4>步驟 " + (idx + 1) + "：" + s.title + "</h4>" +
+          "<p>" + s.body + "</p>" +
+          '<div class="defense"><b>防禦切點：</b>' + s.defense + '</div><p><span class="src">來源 ' + s.refs + "</span></p>";
+        var btns = stepsEl.querySelectorAll("button");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute("aria-pressed", i === idx ? "true" : "false");
+        }
+      }
+      CHAIN.forEach(function (s, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.innerHTML = '<span class="mono">' + (i + 1) + "</span>" + s.title;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { renderChain(i); });
+        stepsEl.appendChild(b);
+      });
+      renderChain(0);
+
+      /* ---------- Scrollspy ---------- */
+      var navLinks = document.querySelectorAll("nav.toc a");
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ a: a, el: el });
+      });
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              sections.forEach(function (s) { s.a.classList.toggle("active", s.el === en.target); });
+            }
+          });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        sections.forEach(function (s) { spy.observe(s.el); });
+      }
+    </script>
+  </body>
+</html>
