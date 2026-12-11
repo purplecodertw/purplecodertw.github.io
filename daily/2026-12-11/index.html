@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-11</title>
+<meta name="description" content="2026-12-11 資安日報：CISA 新增 4 項已遭利用漏洞，IIS、Fortinet、PAN-OS 與 TeamCity 告急；台灣供應鏈聲稱需查證。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-11"/>
+<meta property="og:description" content="今日必修：IIS CVE-2026-105519、Fortinet CVE-2026-147577、PAN-OS CVE-2026-0342、TeamCity CVE-2026-136858。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-11/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-11（星期五）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div class="lead">今日主軸：CISA 在 12月10日新增 4 項已遭利用漏洞，IIS、Fortinet、PAN-OS 與 TeamCity 同日告急，其中三項期限都在 12月13日。最急的一件是對外 IIS 的 CVE-2026-105519，微軟已釋出緊急更新，安裝後必須重啟並檢查 machine keys 是否遭竊。Exchange 仍無永久修補。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Microsoft IIS CVE-2026-105519（CVSS 3.1 8.1，已遭利用）</strong>：微軟 12月10日緊急更新，Server 2025 為 KB5143580、2022 為 KB5143584，KEV 期限 12月13日。安裝後須重啟，並檢查 ASP.NET machine keys 是否遭竊。來源：<a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">Microsoft MSRC</a></li>
+<li><strong>Fortinet FortiManager／FortiAnalyzer CVE-2026-147577（CVSS 3.1 9.6，已遭利用）</strong>：免登入即可執行管理指令，KEV 期限 12月13日。請升級至 8.0.3 或 7.6.9；未升級前先限縮管理介面來源 IP。來源：<a href="https://www.fortiguard.com/psirt/FG-IR-26-290">Fortinet PSIRT FG-IR-26-290</a></li>
+<li><strong>Palo Alto PAN-OS CVE-2026-0342（CVSS 4.0 8.3，已有利用嘗試）</strong>：SAML 簽章驗證缺陷，KEV 期限 12月24日。請升級至 12.2.4-h5、12.1.11-h1、11.2.16-h4 等修復版；未修前改用非 SAML 驗證。來源：<a href="https://security.paloaltonetworks.com/CVE-2026-0342">Palo Alto Networks</a></li>
+<li><strong>TeamCity CVE-2026-136858（CVSS 3.1 9.1）</strong>：KEV 期限 12月13日，請升級至 2026.1.7／2026.2.3／2026.3。</li>
+<li><strong>更新｜NemesIIS CVE-2026-142748 利用擴大</strong>：Huntress 截至 12月10日觀察到 2,261 台主機、2,064 個組織受影響，FBI 與 CrowdStrike 警告攻擊者竊取 machine keys。KEV 期限 12月12日，修補後務必輪替金鑰並查入侵跡象。</li>
+<li><strong>更新｜Exchange CVE-2026-145693 仍無永久修補</strong>：KB5133455 不含此漏洞。Shadowserver 顯示全球逾 3.4 萬台暴露、台灣 559 台。請確認緊急緩解已套用，並留意 7 月曾移除緩解的伺服器需以 Health Checker 確認。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>The Gentlemen <span class="claim">聲稱</span>掌握 NVIDIA 與台灣散熱廠健策資料（未經獨立驗證）</strong>：健策未回應，NVIDIA 先前稱未發現自家系統遭入侵跡象。請勿把聲稱當事實，建議盤點供應商持有的圖面與製造資料，監控 VPN 與大量檔案存取。來源：<a href="https://www.ftvnews.com.tw/news/detail/2026C10W0757">民視新聞</a></li>
+<li><strong>TWCERT/CC 警訊</strong>：TRENDnet TEW-751DR／733GR CVE-2026-138004（CVSS 10.0，PoC 已公開）；傑印電子公布欄 CVE-2026-146462／463（CVSS 3.1 9.8）已有修補。來源：<a href="https://www.twcert.org.tw/tw/cp-169-11548-f6d79-1.html">TWCERT/CC TRENDnet 警訊</a>、<a href="https://www.twcert.org.tw/tw/cp-132-11515-6de3d-1.html">TWCERT/CC 傑印電子公布欄</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Nestlé 更新</strong>：雀巢 12月10日確認未授權存取員工、消費者與夥伴資料；攻擊者聲稱的 987,909 筆等數字仍未經雀巢證實。</li>
+<li><strong>PAL CLOSET</strong>：約 960 萬筆會員資料外洩（12月8日公告，iThome 12月10日彙整）。</li>
+<li><strong>238 台 FortiGate 遭駭 staging server 曝光</strong>（BleepingComputer／SOCRadar 12月10日報導，與 Contracon／The Gentlemen 關聯）。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>MCP 參考伺服器 2.7.0</strong> 修補 32 個漏洞（5 重大、11 高風險，Git 伺服器占 20 個），使用 MCP 工具鏈的團隊請升級。</li>
+<li><strong>Hermes Agent CVE-2026-144411（CVSS 7.2）</strong>：請升級至 0.21.1。</li>
+<li><strong>ClickFix 濫用 OpenCode</strong>：12月10日有細節更新，屬前一日事件的後續，不列為新事件。深入分析見<a href="../../reports/clickfix-installfix/">ClickFix 與 InstallFix 研究分析報告</a>。</li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><a href="https://www.ithome.com.tw/news/181205">iThome 資安日報 12月10日彙整</a>：本日 iThome 當日日報尚未見到，以 12月10日彙整交叉核對。Krebs、Dark Reading、The Record 本次未見需增列的 24 小時內新重大事件。</li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>修補對外 IIS（CVE-2026-105519）並重啟，檢查 machine keys。</li>
+<li>升級 FortiManager／FortiAnalyzer 與 TeamCity，期限同為 12月13日。</li>
+<li>PAN-OS 未修前先改用非 SAML 驗證，再排升級。</li>
+<li>清倉 12月12日到期的 KEV（NemesIIS 等），Exchange 確認緩解已套用。</li>
+<li>盤點供應商持有的圖面與製造資料，監控 VPN 與大量檔案存取。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02yPxopng9d3ddmZL1Ta7nAqTEpe7HquZpDqaasznsfs3NgtJMragdwb9doX4ZsUvWl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02yPxopng9d3ddmZL1Ta7nAqTEpe7HquZpDqaasznsfs3NgtJMragdwb9doX4ZsUvWl/?comment_id=4603063983308652">相關連結留言</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+</ul>
+
+<footer>Purple Coder © 2026｜本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。引用前請查核各來源原文。</footer>
+</div></body></html>

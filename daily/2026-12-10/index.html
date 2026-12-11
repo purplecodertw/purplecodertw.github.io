@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-10</title>
+<meta name="description" content="2026-12-10 資安日報：AI 加速漏洞挖掘，NemesIIS、Ivanti ITSM 與 Cisco 郵件閘道高危漏洞已遭利用；台灣好樂迪遭入侵。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-10"/>
+<meta property="og:description" content="今日必修：NemesIIS CVE-2026-142748、Ivanti ITSM CVE-2026-126124、Cisco Secure Email Gateway CVE-2026-131530。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-10/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-10（星期四）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div class="lead">今日主軸：AI 加速漏洞挖掘，多個高危漏洞已遭實際利用，修補窗口正在縮短。CISA 於 12月9日新增 6 項已遭利用漏洞，最急的是 Microsoft NemesIIS，未登入即可在 IIS／ASP.NET 執行程式碼，修補後還須輪替 machine keys。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Microsoft NemesIIS CVE-2026-142748（CVSS 9.8，已遭利用）</strong>：未登入攻擊者可於 IIS／ASP.NET .NET Framework 執行程式碼，已列 CISA KEV，期限 12月12日。請更新並重啟，檢查入侵跡象並輪替 machine keys。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">CISA 12月9日警訊（新增 6 項 KEV）</a></li>
+<li><strong>Ivanti ITSM CVE-2026-126124（CVSS 10）</strong>：免驗證遠端程式碼執行，揭露隔天即出現疑似探測。請升級至修補版本。</li>
+<li><strong>Cisco Secure Email Gateway CVE-2026-131530（已遭利用）</strong>：特製郵件可取得 root 權限。請更新 Anti-Spam engine。</li>
+<li><strong>IIS2Bleed CVE-2026-145705</strong>：與 NemesIIS 不同漏洞，可竊取 ASP.NET 金鑰並可能導致遠端程式碼執行，請一併更新並輪替金鑰。</li>
+<li><strong>CISA 12月9日新增 6 項 KEV</strong>：CVE-2026-23871（WhatsApp）、CVE-2026-52910（Linux Kernel BPF）、CVE-2026-131530（Cisco Secure Email Gateway）、CVE-2026-142748（.NET Framework）、CVE-2026-144435（F5 AI Guardrails）、CVE-2026-145717（F5 BIG-IP APM）。</li>
+<li><strong>Patch Tuesday 其他高危</strong>：SAP／WatchGuard／Ivanti 含 3 個 CVSS 10.0 免登入漏洞，SAP 共 61 個漏洞；Chrome 159 與 Firefox 162 合計修補 387 個漏洞；另有 26 年 glibc 提權漏洞、gVisor 四漏洞串連容器逃逸、WordPress ExtendThemes 外掛供應鏈攻擊。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>好樂迪部分內部資訊系統遭入侵</strong>：12月9日公告，全台門市營運、訂位及收銀正常，初步未發現會員個資外洩，鑑識進行中。來源：<a href="https://udn.com/news/story/12806/9930671?from=udn-catelistnews_ch2">聯合新聞網</a></li>
+<li><strong>資安署 NemesIIS 警訊</strong>：推動風險分級修補時限，高風險 3 天、中風險 14 天、低風險 60 天。來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5668316">自由財經</a></li>
+<li><strong>金管會金融資安措施</strong>：非約定轉帳簡訊 OTP 將於明年第 1 季底前退場。來源：<a href="https://www.ithome.com.tw/news/181094">iThome</a></li>
+<li><strong>TWCERT/CC 12月8日預警</strong>：HPE Central On-Premises CVE-2026-137285／137286（CVSS 10.0）、Synology MailPlus Server CVE-2026-13136（CVSS 10.0）、Synology CMS 六個漏洞、RealVNC CVE-2026-137738、VMware ESX CVE-2026-123910／123911。</li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>雀巢（Nestlé）</strong>：勒索組織 Emperador <span class="claim">聲稱</span>掌握 987,909 筆員工資料，雀巢當時僅證實調查中（12月11日日報已更新：雀巢確認未授權存取）。</li>
+<li><strong>澳洲郵政</strong>：約 530 萬人受個資外洩影響；<strong>Hargreaves Lansdown</strong> 客戶資料外洩。</li>
+<li><strong>HashiCorp HCP Terraform</strong> 遭駭並暫停服務；<strong>Latitude.sh</strong> 遭駭波及客戶伺服器；<strong>International Bank of Commerce</strong> 客戶資料遭竊勒索；<strong>Woolworths</strong> 四天內第二次遭駭。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Kong MCP CVE-2026-13341</strong>：經日誌／User-Agent 間接提示注入，導致憑證外洩。</li>
+<li><strong>ClickFix 濫用 OpenCode AI 代理</strong>竊資；<strong>Dolos</strong> 圖片隱寫提示注入；<strong>Claude Cowork</strong> 沙箱逃逸。深入分析見<a href="../../reports/clickfix-installfix/">ClickFix 與 InstallFix 研究分析報告</a>。</li>
+<li><strong>Caspian Raven</strong> 間諜行動鎖定 36 個能源／國防／政府實體；<strong>TURNTAG</strong> ICS 惡意程式攻擊 Rockwell PLC；<strong>StormStealer</strong> 藏於 MP4 竊密；Fortra Cobalt Strike 事故。</li>
+<li><strong>防禦面</strong>：AWS 提出 AI 代理縱深信任框架；Method Security 完成 1.4 億美元 B 輪融資（估值 14 億美元）。來源：<a href="https://www.ithome.com.tw/news/181112">iThome</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>盤點對外 IIS、Ivanti、郵件閘道與邊界設備，先修已遭利用漏洞。</li>
+<li>檢查異常登入、PowerShell 執行與對外連線，修補不等於清除入侵。</li>
+<li>邊界與管理介面全面啟用 MFA，移除閒置與共用帳號。</li>
+<li>依資安署分級時限排修補：高風險 3 天內完成。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0gx1j4UKquYGu1BPamosYNWpDkpfYNrJcYtNGW9s34RtoPh3rw47FWqEWvLMq3ZeEl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0gx1j4UKquYGu1BPamosYNWpDkpfYNrJcYtNGW9s34RtoPh3rw47FWqEWvLMq3ZeEl/?comment_id=2437339610135486">相關連結留言</a></li>
+<li><a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261210/">ICSDA 資安日報 2026-12-10</a></li>
+<li><a href="https://www.cna.com.tw/tag/33413/">中央社資安新聞</a></li>
+</ul>
+
+<footer>Purple Coder © 2026｜本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。引用前請查核各來源原文。</footer>
+</div></body></html>

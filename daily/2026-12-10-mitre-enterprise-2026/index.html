@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安速報｜MITRE Enterprise 2026</title>
+<meta name="description" content="MITRE ATT&CK Evaluations Enterprise 2026（ER8）彙總結果：Windows 端點防得不錯，身分、雲端、Linux 與虛擬化管理層仍是盲點。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安速報｜MITRE Enterprise 2026"/>
+<meta property="og:description" content="端點情境阻擋率 86.7%、企業情境 57.1%；MITRE 只公布彙總、不排名廠商。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-10-mitre-enterprise-2026/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安速報</div>
+<h1>資安速報｜MITRE Enterprise 2026</h1>
+<div class="meta">2026-12-10 發布｜MITRE ATT&CK Evaluations Enterprise 2026（ER8）於 2026-12-09 公布彙總結果。</div>
+<div class="lead">一句話結論：Windows 端點防得不錯，但身分、雲端、Linux 與虛擬化管理層仍是明顯盲點。參賽者在 Windows 端點情境的彙總偵測與防護表現，優於橫跨身分、雲端、Linux 與虛擬化的企業情境。</div>
+
+<h2>這輪測了什麼</h2>
+<ul>
+<li><strong>端點情境：ClickFix → Lumma → Qilin。</strong>假驗證頁面誘騙使用者執行指令、植入 Lumma 竊取網域憑證與備份 MFA token，再把存取權賣給 Qilin 勒索集團，最後竊取資料、部署勒索軟體並建立持久化。彙總阻擋率 86.7%。</li>
+<li><strong>企業情境：ARMORY CASTLE。</strong>模擬中國關聯間諜活動，從邊界設備網頁應用入侵、植入 webshell，進到 vCenter 虛擬化管理環境，竊取 vSphere 特權憑證、複製網域控制站、外洩 Active Directory 資料，最後以 BRICKSTORM 持久化並清除痕跡。彙總阻擋率 57.1%。</li>
+</ul>
+
+<h2>怎麼讀這份結果</h2>
+<ul>
+<li>本輪首次導入 TES 指標；MITRE 只公布彙總結果、<strong>不排名廠商</strong>。</li>
+<li>廠商自 12月9日起陸續自行公布個別成績，屬<span class="claim">廠商自揭</span>，受測組合與情境範圍各異（例如含真人分析師的 MDR 組合、僅參加單一情境），不可直接橫向排名；未查到某廠商揭露，不代表它未參賽。</li>
+<li>防禦啟示：把身分、雲端、Linux 與虛擬化管理層的偵測與權限控管列為優先補強，與端點防護分開驗收。</li>
+</ul>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02JdetbEJoSJp2o9jSAX6yGt3u9QZPZzsaf62Evs8j2giGVxHZzQzroChWhSpvfGJfl/">Facebook 粉專速報貼文</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02JdetbEJoSJp2o9jSAX6yGt3u9QZPZzsaf62Evs8j2giGVxHZzQzroChWhSpvfGJfl/?comment_id=1598311342060948">官方連結留言</a></li>
+<li><a href="https://www.mitre.org/news-insights/news-release/mitre-releases-2026-attck-evaluations-results">MITRE 官方新聞稿</a></li>
+<li><a href="https://evals.mitre.org/enterprise/er8/">Enterprise 2026 彙總結果</a></li>
+<li><a href="https://github.com/attackevals/ael">對抗模擬素材庫（AEL）</a></li>
+</ul>
+
+<footer>Purple Coder © 2026｜本頁為公開資訊彙整，廠商自揭數字請以各廠商原文與受測範圍為準。</footer>
+</div></body></html>
