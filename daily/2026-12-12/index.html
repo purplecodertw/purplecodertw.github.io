@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-12</title>
+<meta name="description" content="2026-12-12 資安日報：KEV 期限連環到期，Vite 新入列期限 12/14，今日清倉 NemesIIS、F5 與 Cisco；台灣兩家上市櫃通報資安事件。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-12"/>
+<meta property="og:description" content="今日必修：Vite CVE-2026-140097、今日到期的 NemesIIS／F5／Cisco、Citrix NetScaler 六個重大漏洞。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-12/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-12（星期六）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div class="lead">今日主軸：KEV 期限連環到期。最急的一件是今日（12月12日）到期的三項已遭利用漏洞——NemesIIS、F5 BIG-IP APM 與 Cisco Secure Email Gateway，須今日清倉並做鑑識檢查；Vite 漏洞昨日新列 KEV，期限只有三天到 12月14日。台灣方面，康和證券與睿禾金碳兩家上市櫃公司通報資安事件。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Vite CVE-2026-140097（CVSS 4.0 9.1，已遭利用）</strong>：CISA 12月11日列入 KEV，聯邦期限 12月14日並要求鑑識分流。Unit 42 觀察到攻擊者利用對外開放的 Vite dev server 植入 Havoc C2。僅以 --host 或 server.host 對外開放的 dev server 受影響，正式版建置產物不受影響。請升級至 6.4.6、7.3.8、8.1.7、8.2.5 或 8.3.7（vite-plus 1.5.1），並檢查 cellbudget.exe 與 verify.windows-upgrade.app 等指標。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a>、<a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">Vite 安全公告 GHSA-p4f5-76q4-ffq7</a></li>
+<li><strong>今日到期｜NemesIIS CVE-2026-142748（CVSS 9.8）</strong>：KEV 期限今日。Huntress 截至 12月10日 21:16 UTC 觀察 3,247 台伺服器、約 2,945 個組織受影響，較前一日數字再擴大。修補後務必輪替 ASP.NET machine keys 並查 webshell 與憑證竊取跡象，光打補丁不足以排除已竊金鑰者。</li>
+<li><strong>今日到期｜F5 BIG-IP APM CVE-2026-145717（CVSS 3.1 9.8，已遭利用）</strong>：APM 已啟用且設定 VDI profile 時，免驗證攻擊者可讓 TMM 執行任意程式碼，KEV 期限今日。請依分支安裝工程 hotfix（21.1.0.4.0.48.3、17.5.1.11.0.177.12 或 17.5.1.10.0.104.35、17.1.3.7.0.57.4 或 17.1.3.6.0.17.20），並依 F5 公告 K000163963 檢查入侵指標。來源：<a href="https://www.ithome.com.tw/news/181227">iThome</a></li>
+<li><strong>今日到期｜Cisco Secure Email Gateway CVE-2026-131530（Cisco 評級 Critical，已遭利用）</strong>：Anti-Spam 引擎標頭解析缺陷，特製郵件即可取得 root 指令執行，KEV 期限今日。請確認 Anti-Spam 引擎為 3.13.3-118 或更新（不需升級 AsyncOS 或重啟），並在每台叢集成員執行 Cisco 的 system_logs 入侵指標檢查。</li>
+<li><strong>Citrix NetScaler 六個重大漏洞（CVE-2026-141110 至 141113、141122、141123，CVSS 9.3–9.4）</strong>：含 SVM 免驗證繞過、Gateway／AAA 與 LB／CS 記憶體溢位及 Console 提權至 root。Citrix 稱未發現利用證據且無替代緩解。請升級 ADC／Gateway 14.1-73.64 或 13.1-64.43、Console 14.1-74.36，SDX 的 SVM 須另行升級。來源：<a href="http://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html">The Hacker News</a></li>
+<li><strong>FortiAuthenticator CVE-2026-149138（CVSS 3.1 9.1）</strong>：忘記密碼復原機制弱點，免驗證可接管使用者帳號；TACERT 12月11日發布漏洞預警，Fortinet 稱無利用紀錄、無替代緩解。請升級至 8.0.5 或 6.6.12。FortiWeb CVE-2026-142383（9.8）同批修補，升級至 8.0.6、7.6.10、7.4.14 或 7.2.13。來源：<a href="https://cert.tanet.edu.tw/prog/showrpt.php?id=4385">TACERT</a></li>
+<li><strong>更新｜IIS2Bleed CVE-2026-145705（CVSS 7.5）開始被探測</strong>：Previdian 蜜罐記錄 61 次利用嘗試、來自 7 個 IP，尚未確認成功利用，未列 KEV。此漏洞可外洩 web.config 內的 machineKey，請確保 12月 Patch Tuesday 更新已套用到對外 IIS。來源：<a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html">The Hacker News</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>康和證券（6016）遭未經授權存取</strong>：12月10日於公開資訊觀測站發布重大訊息，部分客戶反映收到詐騙郵件，經分析發現系統遭未經授權存取；已啟動防禦、向主管機關初步通報並展開鑑識，初步評估對財務或業務無重大影響。建議客戶勿點交易通知郵件連結、勿加入假客服，經官方管道查證。來源：<a href="https://www.ithome.com.tw/news/181246">iThome</a></li>
+<li><strong>睿禾金碳（7944）ERP 系統遭攻擊</strong>：12月10日發布重大訊息，委外 MDR 廠商通報針對 ERP 應用系統的攻擊活動；已阻斷連線、隔離主機並暫停 ERP 相關服務，日誌交外部廠商分析，初步評估無重大影響。來源：<a href="https://www.ithome.com.tw/news/181245">iThome</a></li>
+<li><strong>AI 代理攻擊鎖定台灣：Power BI Report Server 零日</strong>：Zscaler ThreatLabz 12月9日報告揭露，中文語系攻擊者以 Cairn AI 代理框架於 9–11 月鎖定台灣與東南亞逾 50 個組織；在 Power BI Report Server 案例中，攻擊者先以其他途徑取得管理員憑證，再利用零日外洩 ASP.NET machine key 偽造 VIEWSTATE 取得 RCE。Zscaler 未公布 CVE 或受影響版本，微軟未確認修補。請限縮 Power BI Report Server 暴露、輪替 machine keys，並依 Zscaler 指標獵捕。來源：<a href="https://venturebeat.com/ai/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix">VentureBeat</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>GitHub 確認企業客戶資料外洩</strong>：5 月供應鏈入侵共複製約 4,300 個 GitHub 內部 repo（較初估多約 500 個），其中含企業客戶提供的營運與管理資訊（帳號設定、支援摘錄、設定資料，部分含姓名與商務聯絡方式）；GitHub 稱客戶自有組織與 repo 資料未受影響，12月10日已通知受影響組織的安全聯絡人。被複製內容含 GitHub Enterprise Server 更新簽章私鑰，GitHub 稱未發現濫用、5 月已換鑰；尚未完成換鑰的自架管理員應立即處理。TeamPCP <span class="claim">聲稱</span>犯案，GitHub 未指名攻擊者。來源：<a href="http://thehackernews.com/2026/12/github-confirms-enterprise-customer.html">The Hacker News</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Plume Castle：SharePoint 零日與 NetScaler bootkit</strong>：Google GTIG 與 Mandiant 12月11日報告指出，疑似中國背景間諜組織 Plume Castle 在 2026 年 5 月將 SharePoint CVE-2026-56164（CVSS 5.3）當零日利用，比微軟 7 月修補早約兩個月，並在 NetScaler 植入可抵抗韌體升級的 bootkit FLASHHILL 與 SMOKEHILL，Windows 端以全記憶體 COLDSTART 框架活動。請確認 SharePoint 已套用 7 月更新、執行 Citrix 更新版 IoC 掃描器，並稽核 NetScaler 設定。來源：<a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html">The Hacker News</a></li>
+<li><strong>簡訊</strong>：OpenSSL ECH 憑證驗證繞過 CVE-2026-120665（Moderate，僅啟用 ECH 的 4.0／4.1 用戶端）TACERT 12月11日轉發預警，升級至 4.1.1 或 4.0.4。</li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>一次 git push 打穿 GitHub（CVE-2026-3854）</strong>：Wiz 研究員在 Black Hat Europe 揭露 GitHub 內部推送管線命令注入漏洞，特製 git push 選項可覆寫安全設定並在後端執行任意指令；GitHub 已於通報後約六小時修補 GitHub.com 並釋出企業版修補。自架 GitHub Enterprise Server 者請確認已更新。</li>
+<li><strong>誘使攻擊型 AI 玩遊戲</strong>：研究人員測試以遊戲誘餌分散攻擊型 AI 代理注意力，替防禦爭取偵測時間（Dark Reading，12月10日）。</li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>清倉今日到期 KEV：NemesIIS（修補＋輪替金鑰）、F5 APM（裝 hotfix）、Cisco 郵件閘道（引擎 3.13.3-118＋查日誌）。</li>
+<li>確認明日到期項目已排修：IIS CVE-2026-105519、Fortinet CVE-2026-147577、TeamCity CVE-2026-136858。</li>
+<li>盤點對外 Vite dev server，12月14日前升級並做鑑識檢查。</li>
+<li>升級 NetScaler（SVM 另行處理）並執行 Citrix 更新版 IoC 掃描器；FortiAuthenticator 升級至 8.0.5 或 6.6.12。</li>
+<li>提醒員工與客戶慎防冒名交易通知郵件；限縮 Power BI Report Server 暴露並輪替 machine keys。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0ey8DDjd8wdmHESJyZSnZRPxMJhNw82LLb5Mq6Ja9HHpeQvRk2tCrYNyt71xjCWysl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0ey8DDjd8wdmHESJyZSnZRPxMJhNw82LLb5Mq6Ja9HHpeQvRk2tCrYNyt71xjCWysl/?comment_id=1513865757266073">相關連結留言</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+</ul>
+
+<footer>Purple Coder © 2026｜本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。引用前請查核各來源原文。</footer>
+</div></body></html>
