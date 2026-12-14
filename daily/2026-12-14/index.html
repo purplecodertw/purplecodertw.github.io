@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-14</title>
+<meta name="description" content="2026-12-14 資安日報：Vite 與 TYPO3 KEV 今日到期，NemesIIS 擴散至多個勒索組織，台灣至少 60 個政府網站遭 AI 工具攻擊。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-14"/>
+<meta property="og:description" content="今日必修：Vite、TYPO3 今日到期 KEV，PAN-OS SAML 已遭利用；台灣 60 個政府網站遭 AI 攻擊，72 小時通知將上路。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-14/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-14/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-14（星期一）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div class="lead">今日主軸：週末 CISA 未新增 KEV，但 NemesIIS 已擴散到多個勒索組織，台灣至少 60 個政府網站遭 AI 工具攻擊。最急的一件是今天（12月14日）到期的 Vite 與 TYPO3 已遭利用漏洞，先清倉、再談其他。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Vite CVE-2026-140097（CVSS 4.0 9.1，已遭利用，KEV 期限今天 12/14）</strong>：對外暴露的 dev server（--host／server.host）可被未驗證攻擊者讀檔並執行程式碼，Unit 42 觀察到 Havoc 植入。升級 vite 6.4.6／7.3.8／8.1.7／8.2.5／8.3.7、vite-plus 1.5.1，dev server 只綁 localhost，並依 KEV 要求做鑑識分流。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">The Hacker News</a></li>
+<li><strong>TYPO3 CVE-2026-125160（CVSS 6.3，已遭利用，KEV 期限今天 12/14）</strong>：Form Framework 錯誤訊息外洩上傳儲存路徑，可推知上傳檔案公開 URL 並在特定設定下促成 XSS。升級 14.3.12／13.4.40，舊版 ELTS 12.4.52／11.5.57／10.4.63；上傳目錄以限制性 CSP 提供檔案。來源：<a href="https://cve-security.com/cve/cve-2026-125160">CVE Security（彙整 TYPO3 公告與 KEV）</a></li>
+<li><strong>PAN-OS CVE-2026-0342（CVSS 8.3，已遭利用，KEV 期限 12/24）</strong>：SAML 簽章驗證缺陷，未驗證攻擊者送特製 SAML 回應可造成 DoS、反覆觸發使防火牆重開機進維護模式，或讓防火牆向內部服務發未授權請求；僅啟用 SAML Authentication Profile 的 PA／VM-Series 與 Panorama 受影響。升級各分支 hotfix（如 12.2.4-h5、11.2.16-h4、11.1.16-h8、10.2.18-h16），部分舊維護線 hotfix 預計 12/16；未升級先限縮管理介面與 Captive Portal 來源。來源：<a href="https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/amp/">SecurityWeek</a></li>
+<li><strong>orjson 五項無修補漏洞</strong>：Trail of Bits 與 OpenAI 12月10日公開，dumps() 三項堆積溢位可致程式碼執行，loads() 快取污染可偽造管理員權杖（如 PyJWT admin claim），另有 use-after-free；3.10.6 至 3.13.0 受影響（個別缺陷回溯至 2.0.10），維護者逾四個月未修補、無官方修復版。處理不可信 JSON 或權杖者遷移至標準 json／jiter，或暫用 Trail of Bits fork meteorjson；勿降版。來源：<a href="https://www.infoworld.com/article/4259703/unpatched-orjson-flaws-expose-python-apps-to-code-execution-and-forged-tokens-2.html">InfoWorld</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>至少 60 個政府網站遭 AI 工具攻擊；72 小時通知將上路</strong>：數發部長林宜敬 12月13日透露，微軟 12月8日公布 ASP.NET 重大漏洞（CVE-2026-142748，CVSS 9.8）後 48 小時內，台灣發現駭客以 ARTEX 等代理式 AI 工具攻擊至少 60 個政府網站。資安院截至 12月6日以四大 AI 模型完成 64 次實測、發現 290 個嚴重與 1,884 個高風險漏洞，計畫再掃至少 600 個政府與關鍵基礎設施系統。數發部將要求遭入侵、個資被竊企業在 72 小時內通知當事人，防範勒索不成轉賣個資給詐騙集團。來源：<a href="https://ai.ltn.com.tw/article/breakingnews/5671744">自由時報</a></li>
+<li><strong>安碁推出 AI 紅隊雙服務</strong>：AI 紅隊安全評估共 20 項測試（應用層 14、基礎架構 6，參考 OWASP LLM 十大風險與 MITRE ATLAS），檢視提示注入、權限濫用與機敏資料外洩；AI 輔助進階紅隊演練由 AI 代理做情資蒐集與攻擊面盤點，高風險弱點驗證與利用仍由顧問把關。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261214/">ICSDA 彙整 iThome 12月13日報導</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>更新｜NemesIIS 擴散至多個勒索組織</strong>：Sophos 12月13日報告，其 MDR 於 12月8日至13日調查逾 1,600 台 IIS 伺服器、逾 1,200 家客戶（其客戶範圍），多個互不相關的勒索操作已以此入侵，約 22 小時內從利用到加密（Weaxor／Mallox 變體與 .sorry 兩條鏈）。只修補未清理者，攻擊者可能以竊得的 machine keys 與後門回訪。來源：<a href="https://neononsecurity.com/article/sophos-nemesiis-multiple-ransomware-strains-1600-servers">Neon on Security（彙整 Sophos）</a></li>
+<li><strong>更新｜雀巢事件，Emperador<span class="claim">聲稱</span>索討 8,000 萬美元</strong>：雀巢已證實未授權存取員工、消費者與夥伴資料；Emperador<span class="claim">聲稱</span>持有約 36 萬檔、51GB 與近百萬筆員工紀錄，索討 8,000 萬美元加密貨幣並設 12月26日公布期限，數字未經雀巢證實。該組織自 2026 年 8 月起<span class="claim">聲稱</span>攻陷逾 60 家。來源：<a href="https://www.cnbctv18.com/business/nestle-confirms-cyberattack-exposing-employee-consumer-data-as-hackers-reportedly-demand-80-million-ransom-20053274.htm">CNBC TV18</a></li>
+<li><strong>肯亞航空：Everest<span class="claim">聲稱</span>竊 244GB，倒數約至 12/13</strong>：Everest<span class="claim">聲稱</span>持有 116,116 檔（含飛安稽核、維修與醫療紀錄）；肯亞航空 12月11日證實偵測並控制一內部平台未授權活動，稱尚未發現客戶資訊受影響。資料量與內容未經證實。來源：<a href="https://breachnews.com/ransomware/kenya-airways-everest-ransomware-claim/">BreachNews</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>AI 工具數小時入侵美國逾 80 個政府網站（研究評估）</strong>：Infrawatch 研究經 CNN 報導，中文駭客本週以 AI 工具在數小時內入侵美國 7 個聯邦機構、多座聯邦法院、10 個州政府機構與 45 個市鎮單位並植入 web shell；工具被評估為 ARTEX，屬研究機構研判、未經官方證實，CISA 已接獲通報。來源：<a href="https://www.cna.com.tw/news/aopl/202612130133.aspx">中央社</a></li>
+<li><strong>StormBamboo 洪水誘餌魚叉釣魚</strong>：Volexity 揭露與中國有關的 StormBamboo（Evasive Panda 等叢集重疊）以 2026 年 8 月尼泊爾—西藏洪災為誘餌，向逾 200 個藏人與尼泊爾組織寄送釣魚信（冒用遭入侵的尼泊爾省政府帳號），經 TAR.GZ 內嵌 ZIP 投放 HEADACHE 載入器與 Sliver 植入；2026 年 3月26日至9月2日至少五波類似行動，並曾濫用遭入侵的台灣政府信箱。來源：<a href="http://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html">The Hacker News</a></li>
+<li><strong>Salesforce 再停用第三方 Connected App</strong>：Salesforce 因 Cloudworx 環境遭未授權存取，預防性停用其 Connected Apps 連接，稱非 Salesforce 平台漏洞；這是一週內第五組被停用的第三方應用。使用 Salesforce 者盤點 Connected Apps 與 OAuth 權限、查登入紀錄。來源：<a href="https://www.thedailyorg.com/bulletin/">The Daily Org（彙整 Salesforce Trust 公告）</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>MCP 重塑身分治理</strong>：MCP 讓身分管理對話化，也讓 AI 代理成為必須治理的新身分與高權限攻擊路徑——代理的權限盤點與最小授權應比照人類帳號辦理。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261214/">ICSDA</a></li>
+<li><strong>ISC2 調查：AI 與資安裁員</strong>：25% 組織去年裁減資安人力、AI 為因素之一，71% 受訪者認為裁員增加遭駭風險。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261214/">ICSDA</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>清查對外 Vite dev server 與 TYPO3，今天（KEV 期限日）完成升級並做鑑識檢查。</li>
+<li>IIS／ASP.NET 曾暴露主機：修補、重啟、輪替 machine keys、查後門與勒索前兆，勿只打補丁。</li>
+<li>盤點 PAN-OS SAML 設定與版本，排程升級 hotfix；管理介面先限縮來源。</li>
+<li>盤點 orjson 相依（直接與間接），權杖與不可信 JSON 處理先遷移或換 fork。</li>
+<li>盤點 Salesforce Connected Apps 與 OAuth 授權，移除不用或權限過大的整合。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid02oTZ583k53cE6wSfmoB3kMxkxty2mKbey4LH3XgsrbNAvpfzaihmGNhtzCKor5ce2l/">Purple Coder 資安日報｜2026-12-14</a></li>
+<li>連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid02oTZ583k53cE6wSfmoB3kMxkxty2mKbey4LH3XgsrbNAvpfzaihmGNhtzCKor5ce2l/?comment_id=1187359027176428">相關連結｜2026-12-14 資安日報</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準；攻擊者聲稱已標明，未經證實者請勿視為事實。</footer>
+</div></body></html>

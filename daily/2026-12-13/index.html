@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-13</title>
+<meta name="description" content="2026-12-13 資安日報：三項 KEV 今日到期，NemesIIS 修補後還要輪替金鑰；Ledger 簽章缺陷要求先更新、再移轉資產。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-13"/>
+<meta property="og:description" content="今日必修：IIS、Fortinet、TeamCity 今日到期 KEV；NemesIIS 與 ARTEX 竊金鑰更新；Ledger 先更新再移轉。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-13/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-13/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-13（星期日）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div class="lead">今日主軸：三項 KEV 今日到期，NemesIIS 修補後還要輪替金鑰。最急的一件是清倉今日（12月13日）到期的 IIS、Fortinet 與 TeamCity 已遭利用漏洞；Ledger 簽章缺陷則要求受影響用戶先更新、再移轉資產，只更新並不夠。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>今日到期 KEV 三項</strong>：Microsoft IIS CVE-2026-105519（CVSS 8.1，已遭利用，裝 12月10日緊急更新並重啟）；FortiManager／FortiAnalyzer CVE-2026-147577（CVSS 9.6，免登入執行管理指令，升級 8.0.3 或 7.6.9，未升級先限縮管理介面來源）；JetBrains TeamCity CVE-2026-136858（CVSS 9.1，升級 2026.1.7、2026.2.3 或 2026.3，並輪替 CI/CD 機密）。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+<li><strong>更新｜NemesIIS CVE-2026-142748（CVSS 9.8）</strong>：微軟 12月11日分析證實，ARTEX AI 代理在多起入侵中搜尋 ASP.NET machine keys、資料庫憑證與其他機密；一台伺服器在注入程式碼編譯後約 1 秒即開始活動，搜尋持續 21 分鐘，微軟未說明竊取是否成功。Huntress 計至 12月11日晚間 UTC 共 3,374 台伺服器、約 3,051 個組織受影響（其客戶範圍，非全球總數）。曾暴露未修補者視同遭入侵：裝兩項 IIS／.NET 更新、重啟、輪替 machine keys 並鑑識。來源：<a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">The Hacker News</a></li>
+<li><strong>Ledger 簽章缺陷（無 CVE）</strong>：SDK 隨機數轉換偏差使攻擊者收集足夠簽章後可推導私鑰。Bitcoin Taproot（bc1p）帳戶曾以 Bitcoin app 2.6.0 前版本送出交易者，先更新至 2.6.0，再移轉至新助記詞（優先）或 bc1q／不同帳戶；同一 Taproot 帳戶的下一個地址不夠。Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi、Solar 等 7 款 app 亦受影響，須更新 OS、重裝 app，多次簽章者移轉資產。Ledger 稱發現約 1 BTC 相關交易、助記詞未受影響；是否已確認竊取仍未定論。只透過 Ledger Wallet 更新，勿信私訊連結。來源：<a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">The Hacker News</a></li>
+<li><strong>明日到期提醒｜Vite CVE-2026-140097（CVSS 4.0 9.1）</strong>：KEV 期限 12月14日，對外 dev server 升級 6.4.6、7.3.8、8.1.7、8.2.5 或 8.3.7 並做鑑識檢查（昨日已報，今日僅提醒期限）。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>國科會專題研究計畫系統遭攻擊（補報）</strong>：國科會證實 11月28日偵測到對外服務應用系統遭外部攻擊，受影響主要為專題研究計畫管理系統；資料庫與檔案未發現損壞，12月3日學術研發服務網恢復。使用者看見他人資料，國科會稱屬網路設定問題、測試期間已修正；部分資料未顯示是系統仍檢測中，非資料遺失。目前限制境外 IP，跡證已送司法機關。來源：<a href="https://www.cna.com.tw/news/afe/202612110039.aspx">中央社</a>、<a href="https://udn.com/news/story/6885/9933501?from=udn_ch2cate11195sub6885_pulldownmenu_v2">聯合新聞網</a></li>
+<li><strong>更新｜健策（3653）證實遭攻擊</strong>：12月11日重大訊息證實部分資訊系統遭受攻擊，其後駭客組織於暗網<span class="claim">聲稱</span>取得部分資料；受影響系統已隔離、復原並強化防護，外部機構鑑識中，公司稱資訊服務正常、財務業務無影響。攻擊者<span class="claim">聲稱</span>的檔案數量與內容未經健策證實，資料範圍未公布。來源：<a href="https://www.ctee.com.tw/news/20261211700810-430502">工商時報</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>更新｜HashiCorp HCP Terraform 客戶受影響</strong>：HashiCorp 12月11日更新公告 HCSEC-2026-64，確認一小部分 HCP Terraform 客戶受未經授權存取影響並已直接通知；服務自 12月9日暫停、至 12月12日仍全面中斷且無恢復日期。自架 Vault、Terraform 等產品稱未受影響，已發布版本未發現遭竄改證據。客戶應查收通知，預備輪替 state、變數與 token 相關憑證。來源：<a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844">HashiCorp 公告</a></li>
+<li><strong>Ryanair／Jet2 支付供應商外洩</strong>：第三方支付平台 APEXX 遭入侵，Ryanair 約 50 萬名乘客姓名、聯絡資料與訂位代號外洩，公司稱不含支付資訊、自身系統未受影響，APEXX 暫停處理其付款；Jet2 另有約 7.5 萬人受影響。乘客應慎防冒名訂位通知與釣魚。來源：<a href="https://www.aljazeera.com/amp/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers">Al Jazeera</a></li>
+<li><strong>EVE Online 帳號資料外洩</strong>：Fenris Creations 稱攻擊者 12月5日取得登入服務內部憑證並大量收集帳號資料，12月9日發現後撤銷憑證。外洩含 email、帳號與角色名稱，部分（多為 2019 年 6 月前建立）帳號含全名與生日；公司稱密碼與支付資訊未外洩、未發現角色或資產遭存取，受影響人數未公布。請啟用雙重驗證並慎防以角色名為餌的釣魚。來源：<a href="https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/">BleepingComputer</a></li>
+<li><strong>Chaos 勒索軟體遭查封</strong>：德國與烏克蘭等國際執法行動查封 Chaos 基礎設施，烏克蘭逮捕 4 名嫌疑人，至少 3 人仍在逃；當局指該集團與 Royal／BlackSuit 有關、涉及逾 670 名受害者。查封不代表已竊資料消失，冒充 IT 支援的社交工程仍須防範。來源：<a href="https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4">Dark Reading</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>ShadowWraith 後門</strong>：微軟 12月11日分析疑似 Turla（Secret Blizzard）子群 Storm-2453 使用的 Windows 後門 ShadowWraith，可在記憶體編譯執行操作者送來的 C# 程式碼；目標以亞洲與中東網路為主。微軟未說明初始入侵方式，請以其雜湊與 Defender 偵測名稱獵捕。來源：<a href="https://thehackernews.com/search/label/cyber%20espionage">The Hacker News</a></li>
+<li><strong>FL Studio 程式碼執行缺陷</strong>：Image-Line 寄信促請用戶升級 2026.2，修補 FruityLoops 2.7 至 FL Studio 2026.1 共用點陣圖解析器缺陷，開啟特製 .flp／.zip 專案可執行任意程式碼；廠商稱以 AI 輔助分析發現，實際利用未確認。來源：<a href="https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/">BleepingComputer</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>以遊戲分散攻擊型 AI</strong>：Tracebit 測試在脆弱 AWS 環境放置 Tetris、Breakout 等遊戲誘餌，部分 AI 代理被分散注意力，不可能關卡的 NetHack 中位耗費 57.5 分鐘；此類陷阱可望延遲攻擊並作為入侵偵測訊號，但並非所有模型都上當。</li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>清倉今日到期三項 KEV（IIS、Fortinet、TeamCity），Vite 明日到期一併排修。</li>
+<li>曾暴露的 IIS／ASP.NET 伺服器：修補、重啟、輪替 machine keys 並鑑識，勿只打補丁。</li>
+<li>Ledger 受影響帳戶先更新、再移轉資產；FL Studio 升 2026.2，勿開不明專案檔。</li>
+<li>HCP Terraform 客戶查收 HashiCorp 通知，預備輪替憑證並盤點 state 存取。</li>
+<li>提醒員工與客戶慎防冒名訂位、交易與客服通知，經官方管道查證。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02UFAz7Z9aHRTLMGeSBinSc6hyiePJQLRdwZDfXG28VWcjmLtVWRmJ1bH1D2tdxmykl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+<li><a href="https://www.cna.com.tw/news/afe/202612110039.aspx">中央社：國科會系統遭攻擊</a></li>
+</ul>
+<p class="meta">查核缺口：TWCERT/CC 與資安署今日未查得新的重大警訊（最近為 12月11日 IIS 三漏洞提醒）；CISA KEV 12月12日未查得新增項目。連結留言因發布工具中斷未完成，待補。</p>
+
+<footer>Purple Coder © 2026｜本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。引用前請查核各來源原文。</footer>
+</div></body></html>
