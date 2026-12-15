@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-15</title>
+<meta name="description" content="2026-12-15 資安日報：NemesIIS 波及台灣售票系統與約 80 個美國政府機關，Popup Maker 與 Mailbird 供應鏈攻擊，M365 SoftSeal 冒充 101 品牌。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-15"/>
+<meta property="og:description" content="今日必修：IIS NemesIIS 清理、Popup Maker 不要開 wp-admin 更新、Mailbird 升 4.39.1；台灣三家上市櫃同日通報。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-15/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-15/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-15（星期二）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div class="lead">今日主軸：NemesIIS 災情從台灣售票系統擴到美國約 80 個政府機關；CISA 週一無新增 KEV（目錄版 2026.12.11），但供應鏈攻擊同時打中 WordPress 外掛與郵件用戶端。最急的一件：對外 IIS／ASP.NET 主機修補後還要輪替 machine keys 並鑑識，只打補丁不算清理完成。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>更新｜IIS NemesIIS CVE-2026-142748（CVSS 9.8，已遭利用）</strong>：路透 12月14日查閱兩名攻擊者外露的資料，NASA、能源部、專利商標局、國家公園署、橡樹嶺國家實驗室、內華達國家安全場址等約 80 個美國聯邦、州與地方機關受波及，兩名攻擊者的潛在受害者逾 300；專利商標局證實偵測到蓄意入侵、影響非常有限，NASA 不評論個別漏洞通報，整體損害程度未明。Etherscan 12月14日亦證實部分伺服器遭 NemesIIS 與 IIS2Bleed（CVE-2026-145705，CVSS 7.5）利用，已修補、輪替金鑰與憑證，範圍調查中。處置：裝 12月8日 .NET Framework 與 Windows 更新並重啟（12月10日頻外更新不能取代），輪替 machine keys、查 web shell 與後門。來源：<a href="https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991">Reuters（Channel News Asia 轉載）</a>、<a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">The Hacker News</a></li>
+<li><strong>WordPress Popup Maker 供應鏈攻擊（Core 1.17.1–1.24.0）</strong>：廠商控制的官方通知 feed 被下毒，惡意全域通知在管理員開啟 wp-admin 時執行 JavaScript，藉管理員工作階段安裝假外掛「WP Uploads Manager」、植入隱藏管理員與無密碼登入；外掛逾 60 萬次啟用安裝，約半數版本低於 1.25.0。處置：不要開 wp-admin 更新，關閉已開分頁，從主機控制台或 WP-CLI（wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0）升級，清快取通知並掃描隱藏管理員與陌生外掛；升級不會移除已植入後門。來源：<a href="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/">Wordfence</a></li>
+<li><strong>Mailbird Next Windows 4.38.2 官方安裝包遭竄改</strong>：Windows x64 安裝與應用程式內更新包被植入廣泛存取惡意程式，Mac 與行動版不受影響；廠商稱受影響用戶有限、無法確認存取是否被濫用。處置：升 4.39.1（內建偵測移除）、全機掃描、以可信裝置改密碼、撤銷工作階段並啟用 MFA；無警示不保證未感染。來源：<a href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/">BleepingComputer</a></li>
+<li><strong>Microsoft 365 SoftSeal 冒充 101 品牌</strong>：Guardio 揭露 10 月起的活動濫用攻擊者控制的 M365 tenant 與 inbound connector、偽造標頭，冒充 GitHub、Cisco、Accenture、Hilton、American Airlines、UBS 等 101 品牌，郵件通過 SPF／DMARC／ARC；Guardio 兩月觀察 5 萬封、推估總量約 1,000 萬封（推估值）。微軟 12月6日部署 Defender for Office 365 圍堵規則、12月10日公告，用戶無需操作且勿關閉 Enhanced Filtering；建議 DKIM 簽章、DMARC quarantine／reject 並定期檢視彙總報告。來源：<a href="https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/">BleepingComputer</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>宏碁資訊售票系統遭微軟漏洞攻擊</strong>：宏碁資訊 12月14日重訊，為客戶維運的售票系統平台遭駭客利用微軟最新公布漏洞攻擊，主動監測發現異常後阻斷，已完成作業系統及 IIS 修補並重建系統；公司稱對財務及業務無重大影響，未公布 CVE，是否即 NemesIIS 未經證實。資安署統計上市櫃資安重訊今年截至 11月30日已 151 件（去年約 74 件），9 月以來 87 件近六成。來源：<a href="https://www.cna.com.tw/news/afe/202612140270.aspx">中央社</a></li>
+<li><strong>寶齡富錦、惠民實業同日通報</strong>：寶齡富錦 12月14日發現部分資訊系統遭駭、部分系統及檔案無法正常使用，已網路隔離並委請外部專家調查，主要營運系統初步確認仍可運作；惠民實業同日資訊系統遭駭、部分主機與電腦遭病毒攻擊，評估未發現資料外洩或營運重大影響。來源：公開資訊觀測站重訊（玉山證券轉載）</li>
+<li><strong>資安院 AI 挖洞實測與尖叫測試</strong>：資安院 12月11日對企業資安長提出三大行動：用 Claude Code 等 AI 工具主動挖洞、尖叫測試清無主資產（先停用不刪除、30 分鐘內可恢復、30 天無人認領除役，並取得誤停不究責授權）、優先補強零信任存取、WAF／WAAP 與遠端瀏覽器隔離。實測 14 次指令提出兩項修補 PR，模型費用 8.93 美元，平均每個嚴重漏洞約新台幣 150 元。來源：<a href="https://www.ithome.com.tw/news/181282">iThome</a>、<a href="https://www.ithome.com.tw/news/181294">iThome</a></li>
+<li><strong>TWCERT/CC 新通報</strong>：Nusoft NGFW／MHG／UTM／NFW 防火牆反射型 XSS CVE-2026-151199（CVSS 4.0 5.1）12月14日公開，更新至 v2.03.00／v8.12.00 以上。來源：<a href="https://www.twcert.org.tw/en/cp-139-11583-fb80c-2.html">TWCERT/CC</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Akira 勒索基礎設施遭瓦解（Operation Dystopia）</strong>：12月9日多國執法行動查封或干擾逾 300 台伺服器與網域、影像化逾 750 台、扣押逾 300 萬歐元加密貨幣與現金，羅馬尼亞逮捕一名疑似防彈主機供應商；美國司法部稱 Akira 在美國至少 1,830 起已確認攻擊、美國受害者約付 4 億美元贖金（FBI 估計），自 2025 年 11 月起已通知逾 1,650 名全球潛在受害者。組織未被宣告瓦解，防禦重點仍是憑證與暴露服務。來源：<a href="https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks">美國司法部</a></li>
+<li><strong>Deloitte 美國員工薪資資料外洩</strong>：9月21日發現未授權第三方存取內部薪資紀錄，12月11日通知受影響人員；可能外洩姓名、社會安全號碼、出生日期、銀行帳號與 routing number、公司信用卡號（無到期日與安全碼）及薪酬。公司稱無客戶或客戶系統受影響、無證據資料被公布或濫用，受影響人數與入侵途徑未公布；無勒索組織正式<span class="claim">聲稱</span>與本案有關（另有組織 10 月<span class="claim">聲稱</span>攻陷 Deloitte，關聯未明）。來源：<a href="https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/">BleepingComputer</a>、<a href="https://www.ithome.com.tw/news/181325">iThome</a></li>
+<li><strong>澳洲昆士蘭司法部 Teams 通話釣魚</strong>：攻擊者冒充資訊人員以 Teams 通話誘使員工分享畫面與登入資訊，約 11,300 份文件遭未經授權存取，含不公開審理案件與少年法院判決；塔斯馬尼亞州內部系統亦遭攻擊，兩案經確認彼此獨立。教訓：資訊人員不會要求分享畫面或密碼，限制外部 Teams 通話並啟用抗釣魚 MFA。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 iThome</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Kazu 勒索疑似營運者落網</strong>：摩洛哥籍男子遭逮捕、基礎設施被查扣；Kazu 自 2025 年中活躍、至少 42 個組織受害，入口為竊取憑證、暴露遠端服務與弱點網頁應用，雙重勒索。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 SecurityWeek</a></li>
+<li><strong>英國點名俄 FSB 第 16 中心攻擊能源業</strong>：英國 12月14日指控該單位「幾乎可以確定」為 6 月能源業攻擊幕後黑手並祭出制裁，官方稱衝擊有限、供電未受威脅；聯合警告指出入口常是設定不良的路由器與網路設備。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 Infosecurity Magazine</a></li>
+<li><strong>RadNet 連三月資安事件</strong>：10 月舊版 eRAD 漏洞、11 月第三方傳輸伺服器、12 月 DeepHealth 雲端環境干擾臨床作業；資料是否遭竊未確認、攻擊者未點名。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 SecurityWeek</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>fastcore 無修補漏洞</strong>：Python 函式庫 fastcore 路徑穿越 CVE-2026-65320（CVSS 4.0 9.2），untar_dir() 解壓特製 TAR 可寫出目標目錄外；7 月私下通報、9 月 PoC 公開，截至 12月14日仍無修補、未傳利用。勿以 fastcore 解壓不可信封存檔。</li>
+<li><strong>Monash IVF 病患資料遭公開</strong>：澳洲生殖醫療機構證實病患健康與治療資料已被公開，53 名病患財務資料遭取得；勒索組織<span class="claim">聲稱</span>涉及 18,395 名病患，院方稱總數未確認，入侵途徑為社交工程與網站諮詢表單。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 Infosecurity Magazine</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>對外 IIS／ASP.NET 主機：確認 12月8日與 12月10日更新、重啟、輪替 machine keys、查 web shell 與異常登入。</li>
+<li>清查 WordPress Popup Maker 版本；1.17.1–1.24.0 不要開 wp-admin，從主機端升 1.25.0 並查隱藏管理員。</li>
+<li>清查 Mailbird Next Windows 4.38.2，升 4.39.1 並掃描、改密碼、撤銷工作階段。</li>
+<li>M365 郵件防護：確認 DKIM／DMARC 設定與彙總報告，勿關 Enhanced Filtering；提醒同仁品牌郵件通過驗證不等于可信。</li>
+<li>年底大掃除：盤點無主資產與 90 天未登入帳號，尖叫測試先停用不刪除，並用 AI 工具掃自家 API 弱點。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid02k28sZDEhgaGJ75JaDgc6dZX9HhZaevqPitMaTTFAUBfyx6yewfu5tpZ4t74xr1jVl/">Purple Coder 資安日報｜2026-12-15</a></li>
+<li>CISA KEV Catalog：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準；攻擊者聲稱已標明，未經證實者請勿視為事實。</footer>
+</div></body></html>
