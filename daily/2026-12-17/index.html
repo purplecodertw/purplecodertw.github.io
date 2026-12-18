@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-17</title>
+<meta name="description" content="2026-12-17 資安日報：CISA 12/16 新增 22 項 KEV，Cisco ASA/FTD 10.0、FortiWeb 與 IIS2Bleed 已遭利用；合勤 Zyxel 舊防火牆列入 KEV。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-17"/>
+<meta property="og:description" content="今日必修：Cisco CVE-2026-131524、FortiWeb CVE-2026-142383、IIS2Bleed CVE-2026-145705；台灣今年公開揭露資安事件 238 起。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-17/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-17/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-17（星期四）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。美國 12月16日發布者以原始時間標明。</div>
+<div class="lead">今日主軸：CISA 12月16日一次新增 22 項已遭利用漏洞（KEV），多數聯邦修補期限 12月19日、四項 12月30日；邊界設備與多年舊漏洞成清倉重點。最急的一件：Cisco ASA/FTD VPN 漏洞 CVSS 10.0、已遭利用且無替代緩解。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Cisco Secure Firewall ASA/FTD CVE-2026-131524（CVSS 3.1 10.0，已遭利用，KEV 期限 12月19日）</strong>：VPN 網頁伺服器堆積緩衝區溢位，免登入遠端攻擊者可執行任意程式碼（root）或造成阻斷服務；Cisco PSIRT 11月已得知利用，12月16日公開公告，無替代緩解。修復其實已含在 9月硬化版，但完整覆蓋同日另四個 SSL VPN 漏洞須用 12月版：ASA 9.20.4.54／9.22.3.50／9.24.10.3，FTD hotfix 7.4.12-HZ-3／7.6.10-ES-1／10.1.1-F-2（200 系列）或 10.1.1-E-1；舊分支須遷移至修復分支。升級外做鑑識分流。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a>、<a href="https://kyberkit.com/en/articles/cisco-asa-ftd-cve-2026-131524-vpn-rce-exploited">KyberKit 彙整 Cisco 公告</a></li>
+<li><strong>更新｜FortiWeb CVE-2026-142383（CVSS 9.8，已遭利用，KEV 期限 12月19日）</strong>：12月12日報導時尚無利用紀錄，現已確認：管理 GUI 路徑穿越可繞過驗證以管理員身分執行請求，Lava 蜜罐 12月15日上線兩小時內遭攻擊、共 8 個來源，攻擊者植入後門管理員並下載含憑證與 TLS 私鑰的完整設定。影響 8.0.2–8.0.5、7.6.5–7.6.9、7.4.10–7.4.13、7.2.12；升級 8.0.6／7.6.10／7.4.14／7.2.13。升級不會移除已植入帳號，須清查陌生管理員、輪替憑證與重發 TLS 憑證，管理介面勿暴露網際網路。來源：<a href="https://forethreat.com/news/fortiweb-cve-2026-142383-gui-auth-bypass-exploited/">ForeThreat</a>、<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>更新｜IIS2Bleed CVE-2026-145705 列入 KEV（期限 12月19日）</strong>：12月12日報導開始被探測、未列 KEV，現 CISA 已列入已遭利用目錄。Windows HTTP.sys／IIS 越界讀取可竊 ASP.NET machine keys；確認 12月8日更新已安裝並重啟，輪替 machine keys 並鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>其餘 19 項 KEV 清倉</strong>：含 SAP NetWeaver CVE-2026-120017（CVSS 10.0，簽章驗證缺陷可冒用含特權使用者）、ADOdb CVE-2025-46337（10.0，SQL 注入，修復 5.22.9）、Veeam Service Provider Console CVE-2026-58072／58073（期限 12月19日，修復 9.3.0.35057）、Next.js CVE-2025-29927（9.1，middleware 驗證繞過，升級 15.2.3／14.2.25／13.5.9／12.3.5）、F5 BIG-IP CVE-2026-41225、FileMaker Server CVE-2026-86934（9.1，升級 26.0.3）等；Chromium CVE-2024-3157、Grafana CVE-2025-4123、Adobe AEM CVE-2025-54249 與 Liferay CVE-2024-25608 期限 12月30日，其餘多為 12月19日。多為多年舊漏洞，重點是找出遺忘未修的系統。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>GitLab／ExifTool CVE-2026-151084（GitLab 評 Critical，未公布 CVSS；未傳已遭利用）</strong>：ExifTool 13.20 至 13.68 前處理圖片中繼資料時會執行特製 JSON 內的 Perl 程式碼；自架 GitLab CE/EE 18.7.0 起受影響，能上傳圖片的登入使用者即可在伺服器執行程式碼。升級 19.6.4／19.5.11／19.4.13，自行編譯者另確認 ExifTool 13.68 以上；GitLab.com 已修補。來源：<a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html">The Hacker News</a></li>
+<li><strong>Oracle 12月關鍵修補更新</strong>：305 個修補程式、281 個 CVE，其中重大 36 個 CVE（Tenable 統計）；Oracle Database XML DB CVE-2026-127507（9.8）與 Oracle Text CVE-2026-127506（9.9）須注意，升 19.33／23.26.4 修前者後仍可能受後者影響、須另裝修補。來源：<a href="https://jp.tenable.com/blog/oracle-december-2026-critical-security-patch-update-addresses-281-cves">Tenable</a>、<a href="https://www.ithome.com.tw/news/181397">iThome</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>合勤 Zyxel 防火牆 CVE-2022-0342（CVSS 3.1 9.8）列入 KEV，期限 12月19日</strong>：USG/ZyWALL（ZLD V4.20–V4.70）、USG FLEX（V4.50–V5.20）、ATP（V4.32–V5.20）、VPN（V4.30–V5.20）、NSG（V1.20–V1.33 Patch 4）CGI 驗證不當，免登入可繞過網頁驗證取得管理權。升級 USG/ZyWALL ZLD V4.71、USG FLEX／ATP V5.21 Patch 1、VPN V5.21、NSG V1.33 Patch 5 或之後版本；台灣中小企業舊設備尤其要盤點，管理介面勿對外。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>台灣今年公開揭露資安事件 238 起</strong>：東森深度周報 12月17日 06:00 彙整，上半年 66 起、下半年 172 起；金管會擬逐步汰除簡訊 OTP 並要求金融業全面檢視系統漏洞。此為媒體彙整數字，口徑與官方統計可能不同。來源：<a href="https://fnc.ebc.net.tw/fncnews/headline/224868">東森財經新聞</a></li>
+<li><strong>更新｜NemesIIS Autohunt 優先攻擊含台灣 34 國</strong>：iThome 12月16日報導 ESET 揭露蠕蟲約 70% 機率優先從台灣、美國、中國、日本等 34 國挑目標，涵蓋 108 國；台灣 IIS 主機修補、重啟與 machine keys 輪替不可拖。來源：<a href="https://www.ithome.com.tw/news/181387">iThome</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Redis CI 憑證外洩與 26 個客戶資料庫備份遭取</strong>：攻擊者 12月13日入侵測試結果管理服務、讀取儲存憑證，12月14日以遭竊 GitHub 權杖在 9 個儲存庫 15 分鐘推 27 個提交、植入竊取 CI 機密的工作流程，觸及 Linux 套件簽章金鑰；Redis 12月16日證實內部儲存庫憑證外露，另 26 個入門級客戶資料庫 8.4 MB 備份遭取、已通知擁有者，並已更換簽章金鑰。Redis 稱未發現套件遭竄改，發行審查仍在進行。來源：<a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html">The Hacker News</a></li>
+<li><strong>Frontier Airlines 逾 74.2 萬筆訂位紀錄被發現置於攻擊者開放伺服器</strong>：Cybernews 12月16日公布，紀錄涵蓋 2018 年至 2026年9月，含姓名、聯絡方式、訂位代號，部分含完整支付卡資料；74.2 萬是紀錄筆數、非人數。入侵途徑研判與已終止支援的舊 Umbraco 有關，尚未經 Frontier 證實。來源：<a href="https://simpleflying.com/hacker-exposes-742000-frontier-airlines-booking-records-2018-researchers/">Simple Flying 引 Cybernews</a></li>
+<li><strong>簡訊</strong>：VodafoneZiggo 供應商事件約 14.8 萬筆資料外洩；英國 The Range／Homebase／Wilko 客戶資料遭入侵；英國 ICO 因 2024 年 INC Ransom 事件對 NHS Dumfries and Galloway 罰款 102,900 英鎊，該事件經無 MFA 的 VPN 入侵。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Apple iOS／iPadOS 27.3 修補 137 個漏洞</strong>：12月14日發布，含 WebKit、Kernel 等；Apple 未標示已遭利用。WebKit 漏洞中 11 個的發現者名單出現 OpenAI／Anthropic 研究者，顯示 AI 輔助挖洞已成修補量上升來源之一。建議近日內更新，企業裝置先測試再推。來源：<a href="https://www.ithome.com.tw/news/181387">iThome</a></li>
+<li><strong>ISC2 2026 人力調查</strong>：全球逾 1.7 萬名從業人員與決策者，63% 組織資安人力不足、95% 團隊缺部分技能；AI 加速事件處理但也增加人工驗證負擔。來源：<a href="https://www.ithome.com.tw/news/181261">iThome</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>KEV 一次新增 22 項的判讀</strong>：多數是 2022–2025 年已修補的舊漏洞，新事實只有「現在有人在利用」；對多數組織的價值是逼出資產清單外的遺忘系統，而非追逐新漏洞。來源：<a href="https://kyberkit.com/en/articles/cisa-kev-16-december-2026-next-js-zyxel-tomcat-older-flaws">KyberKit</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>盤點 Cisco ASA/FTD、FortiWeb、Zyxel 邊界設備版本，12月19日前升級並清查後門管理員、輪替憑證。</li>
+<li>vCenter 與 ONLYOFFICE KEV 期限 12月18日，明日前完成升級與鑑識。</li>
+<li>IIS 主機確認 12月8日更新與重啟，輪替 ASP.NET machine keys（NemesIIS 與 IIS2Bleed 同時列 KEV）。</li>
+<li>自架 GitLab 升 19.6.4／19.5.11／19.4.13；Oracle 依 12月更新排程修補 Database 與 Fusion Middleware。</li>
+<li>以 22 項 KEV 清單掃描遺忘系統（Next.js、Veeam、SAP、Tomcat、Grafana 等），iPhone／iPad 更新 27.3。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/">https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/</a></li>
+<li>連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/?comment_id=1054584797673385">https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/?comment_id=1054584797673385</a></li>
+<li>CISA 新增 22 項 KEV：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog</a></li>
+<li>查核缺口：本日搜尋未查得 TWCERT/CC 12月16–17日針對上述漏洞的新警訊；台灣 238 起為東森彙整口徑，未與官方統計逐項核對。</li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準；攻擊者聲稱已標明，未經證實者請勿視為事實。</footer>
+</div></body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-18</title>
+<meta name="description" content="2026-12-18 資安日報：CISA 12/17 新增 3 項 KEV（Barracuda、Drupal、PingAM），期限 12/20；台灣售票系統與壽險個資事件更新。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-18"/>
+<meta property="og:description" content="今日必修：Barracuda CVE-2026-151754、Drupal CVE-2026-154269、PingAM CVE-2026-133146；PHP 與 Node.js 26 重大修補。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-18/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-18/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-18（星期五）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。美國 12月17日發布者以原始時間標明。</div>
+<div class="lead">今日主軸：CISA 12月17日再新增 3 項已遭利用漏洞（KEV），聯邦修補期限 12月20日；今天也是 VMware vCenter 與 ONLYOFFICE 的 KEV 期限日，明天另有 18 項到期。最急的一件：Barracuda 郵件閘道免登入指令注入已遭利用，攻擊者可取得 root 並刪除日誌。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Barracuda Email Security Gateway CVE-2026-151754（CVSS 4.0 9.2，已遭利用，KEV 期限 12月20日）</strong>：網頁介面郵件日誌元件未驗證指令注入，遠端攻擊者免登入執行作業系統指令。Barracuda 12月16日公告稱少數設備遭利用，攻擊者取得 root、植入持久檔案並移除日誌。9.4.x／9.3.x／9.2.x 確認修補 BNSF-40690 已安裝（自動修補開啟者已推送，關閉者手動套用）；9.1.x 以下無修補，升級 9.4.0.033。11月修補不防此漏洞，修補後仍須鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA</a>、<a href="http://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html">The Hacker News</a></li>
+<li><strong>Drupal Core CVE-2026-154269（已遭利用，KEV 期限 12月20日）</strong>：JSON:API 模組未充分檢查受限資料存取，未登入訪客可讀取不應公開的資料；Drupal 評為 Critical（17/25），CISA ADP 另給 CVSS 3.1 5.3，兩者口徑不同。僅安裝 JSON:API 者受影響。升級 12.0.1／11.5.1／11.4.15，Drupal 10 例外版 10.6.24 後儘速移至 11.4 以上；無法即時更新先移除 JSON:API。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Ping Identity PingAM CVE-2026-133146（CVSS 4.0 9.5，已遭利用，KEV 期限 12月20日）</strong>：自架、預設未強化部署且頂層 realm 開放自助註冊時，攻擊者可用與保留身分衝突的使用者名稱註冊，取得暫時高權限。受影響含 8.1.0–8.1.1、8.0.0–8.0.2 與多個 7.x。先關閉頂層 realm 自助註冊或移至子 realm，依廠商公告 SECADV202609（需登入）修補並清查異常帳號。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>今日與明日 KEV 期限清倉</strong>：今天 12月18日到期 VMware vCenter CVE-2026-123903 與 ONLYOFFICE CVE-2026-142119；明天 12月19日另有 18 項到期，含 Cisco ASA/FTD CVE-2026-131524、FortiWeb CVE-2026-142383、IIS2Bleed CVE-2026-145705 與合勤 Zyxel CVE-2022-0342。未完成者今天排定維護窗，邊界設備修補後做鑑識分流。</li>
+<li><strong>PHP 12月安全版（5 項重大）</strong>：12月17日釋出 8.2.37／8.3.38／8.4.29／8.5.14／8.6.1，修補 15 項漏洞。重大者含 gb18030 連線 SQL 注入 CVE-2026-151070（CVSS 4.0 9.3）、多位元組語系 shell 指令注入 CVE-2026-128988（9.2，含 Big5 情境）、兩項 mod_php 記憶體漏洞與 JIT 漏洞；廠商稱重大問題需非預設設定或不常見架構，未提已遭利用。升級後重啟 PHP-FPM 或 Apache。來源：<a href="http://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html">The Hacker News</a></li>
+<li><strong>Node.js 26 CVE-2026-143945（Critical）</strong>：V8 JSON.parse() 處理深層巢狀畸形 JSON 時記憶體損壞，可致服務崩潰，專案團隊已重現遠端程式碼執行（需特定條件）。26.x 全部舊版受影響，升級 26.15.1 並重啟所有程序與容器；22 與 24 不受影響。來源：<a href="http://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html">The Hacker News</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>宏碁資訊售票系統確認會員個資外洩；瑞奧後臺遭攻擊</strong>：宏碁資訊 12月16日晚間重訊補充 12月14日事件，代管售票系統遭微軟最新漏洞攻擊，會員資料可能外洩，含姓名、性別、身分證字號、加密手機、電子郵件、地址與生日，未波及信用卡；已完成作業系統與 IIS 修補、系統重建並通報數發部。科科科技-KY 子公司瑞奧服務後臺 12月16日遭外部攻擊，部分使用者個資遭未授權存取，已阻斷路徑、暫停受影響功能並鑑識。來源：<a href="https://www.ithome.com.tw/news/181423">iThome</a></li>
+<li><strong>金管會說明台壽、新壽事件</strong>：台灣人壽 545,329 人個資外洩（身分證字號、姓名、出生日期、住址、電話，不一定是保戶），鑑識指駭客利用行動投保建議書 PDF 產製功能漏洞植入惡意程式連後端資料庫；台壽依個資法處理求償，損害不易證明者每事件 500 元至 2 萬元。新光人壽電子保單下載未再檢查簡訊 OTP，546 人保單遭下載，預計 2027年2月底前完成全面改善。金管會稱兩案均來自境外 IP。來源：<a href="https://www.cna.com.tw/news/afe/202612170337.aspx">中央社</a></li>
+<li><strong>Meta 聯合打詐，台灣刑事警察局首度列名</strong>：12月2至4日曼谷第五次聯合打詐行動週，13 個國家與地區參與，切斷緬甸 40 處詐騙園區逾 1.8 萬個 IP 連線、移除逾 24.5 萬個 Facebook／Instagram 帳號、凍結約 680 萬美元數位資產、36 起案件逮捕 50 人；台灣民眾為目標之一。來源：<a href="https://www.ithome.com.tw/news/181453">iThome</a></li>
+<li><strong>TWCERT/CC 轉知 Oracle 12月更新</strong>：共修補 281 個漏洞、含 61 個高風險，請依 Oracle 官方公告儘速修補。來源：<a href="https://www.twcert.org.tw/tw/cp-169-11601-076c2-1.html">TWCERT/CC</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>日本必勝客支付 API 外洩 4,074,382 筆紀錄</strong>：12月16日第二報確認，10月19日攻擊者利用線上訂餐支付 API 漏洞取得顧客資料庫資料，含顧客 ID、電子郵件、電話、已刪除顧客紀錄、工作階段權杖與交易紀錄；14,570 筆含卡號末 4 碼與效期（不含完整卡號與安全碼），另 2 筆雜湊密碼。公司稱尚未發現二次損害，紀錄數不等於人數。教訓：支付 API 授權檢查與權杖失效流程須納入滲透測試。</li>
+<li>簡訊：美國司法部緊急通知系統遭入侵更新、Hostelworld 訂房資料外洩等事件持續發展，未查得與台灣直接相關的新增行動項。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>DarkApex 釣魚套件用 AI 讀信寫 BEC 詐騙信</strong>：Abnormal AI 12月16日分析擷取到的套件程式碼（非已觀察到的 DarkApex 攻擊）：18 個冒充品牌登入頁以 device code 授權奪取 Microsoft 365 帳號，控制台彙整工作階段與權杖，搜尋付款相關信件串後由 AI 產生冒充／BEC 草稿，可譯 19 種語言。建議以 Conditional Access 阻擋 device code 登入（嚴格例外），付款變更以預先約定管道複核。來源：<a href="https://www.infosecurity-magazine.com/news/darkapex-phishing-kit-ai-fraud/">Infosecurity Magazine</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li>本週 KEV 連環到期顯示邊界設備與舊漏洞清倉壓力：12月16日 22 項、12月17日再 3 項，修補排程應以「已遭利用＋對外暴露」排序，而非只看 CVSS。</li>
+<li>查核缺口：未查得 TWCERT/CC 12月17至18日針對 Barracuda／Drupal／PingAM 的新警訊；PingAM 修復版本在需登入的廠商公告內，公開 CVE 紀錄未列固定版本。</li>
+</ul>
+
+<h2>今日行動清單</h2>
+<ol>
+<li>Barracuda ESG：確認 BNSF-40690 或 9.4.0.033，並鑑識持久檔案與日誌缺口。</li>
+<li>清倉今日到期 vCenter／ONLYOFFICE，預排明日 18 項 KEV 維護窗。</li>
+<li>Drupal JSON:API 升級或移除；PingAM 關閉頂層 realm 自助註冊。</li>
+<li>PHP 與 Node.js 26 升級並重啟服務。</li>
+<li>Microsoft 365 阻擋 device code 登入，財務付款變更雙管道複核。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog</a></li>
+<li>iThome：<a href="https://www.ithome.com.tw/news/181423">https://www.ithome.com.tw/news/181423</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/afe/202612170337.aspx">https://www.cna.com.tw/news/afe/202612170337.aspx</a></li>
+<li>TWCERT/CC：<a href="https://www.twcert.org.tw/tw/cp-169-11601-076c2-1.html">https://www.twcert.org.tw/tw/cp-169-11601-076c2-1.html</a></li>
+</ul>
+<p class="meta">Facebook 貼文：發布呼叫中斷、讀回確認未發布，待補發後更新連結。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，引用前請查核各來源原文。</footer>
+</div></body></html>
