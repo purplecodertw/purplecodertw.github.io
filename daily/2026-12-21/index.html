@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-21</title>
+<meta name="description" content="2026-12-21 資安日報：國泰世華網銀遭異常登入嘗試、豐興遭網攻；Mitel 8 漏洞 KEV 今日到期。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-21"/>
+<meta property="og:description" content="今日必修：Mitel、ConnectWise R1Soft、TRENDnet TEW-921DAP；台灣金融與鋼鐵同日事件。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-21/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-21/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-21（星期一）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div class="lead">今日主軸：台灣同日兩起事件——國泰世華網銀與智能助理遭異常登入嘗試、豐興資訊系統遭網攻；國際上 Mitel 8 個已遭利用漏洞的 KEV 期限就是今天，備份代理與無線基地台再爆 CVSS 9.8–10.0。最急的一件：Mitel 今天升級並鑑識，國泰世華客戶先查登入紀錄。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Mitel MiCollab／MiVoice 8 漏洞（最高 CVE-2026-146868，CVSS 3.1 9.9，已遭利用，KEV 期限 12月21日）</strong>：12月18日列入 KEV 的 8 項（146857／146859／146868／146879／146888／155111／155112／155117）期限今天，7 項要求鑑識分流。升級 MiCollab 10.3 HF1（10.3.0.105）／MiVB SVI R2.1.0.9-6，升級後查入侵跡象；CISA 週末無新增 KEV，目錄維持 2026.12.18 版。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html">The Hacker News</a></li>
+<li><strong>ConnectWise R1Soft／Continuity 備份代理 CVE-2026-155756（CVSS 3.1 9.8）</strong>：偽隨機種子可預測，未登入者可冒充受信任 Backup Manager、以代理權限執行指令（廠商 12月18日公告、CVE 12月19日發布）。先限縮 TCP 1167 僅管理網段，再升 Manager 6.18.8.275、代理 Linux 6.18.8.275／Windows 6.18.8.274；Continuity 由廠商推送。未傳已遭利用、未列 KEV，廠商列 Priority 1。來源：<a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin">ConnectWise</a></li>
+<li><strong>TRENDnet TEW-921DAP 四個 CVSS 10.0 漏洞（CVE-2026-155980／155981／155983／155984）</strong>：12月20日發布，指令注入與缺失驗證，未登入可遠端執行指令，PoC 已公開；韌體 2.13B02／2.18B03 受影響，紀錄稱廠商未回應、尚無修補韌體，未列 KEV、未確認野外利用。管理介面勿暴露網際網路，移至管理 VLAN 並阻擋訪客網路存取。來源：<a href="https://www.tenable.com/cve/CVE-2026-155980">Tenable</a></li>
+<li><strong>Snipe-IT CVE-2026-156125（CVSS 3.1 9.8／4.0 9.3）</strong>：遠端使用者登入若啟用且標頭名稱設為 HTTP_ 開頭、前端未剝除該標頭，未登入者可冒充任一使用者（含超級管理員）。8.8.0 以前受影響，升級 8.8.1 以上；預設 REMOTE_USER 設定不受影響，未傳已遭利用。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>國泰世華網銀遭異常登入嘗試</strong>：12月20日上午多名客戶收到非本人發起的智能助理「阿發」驗證簡訊、部分網銀代號或密碼被鎖，社群回報境外 IP 登入失敗紀錄。銀行晚間稱已成功阻擋攻擊來源、客戶帳戶與資料安全無虞，暫停網頁版網銀與阿發個人化服務，委請外部資安公司調查並將通報主管機關；國泰金重訊稱無客戶資產損失及個資外洩。受影響人數與攻擊手法未公布。客戶查 CUBE App「其他－帳戶安全健檢狀態－查看登入紀錄」，非本人驗證簡訊勿輸入、勿提供驗證碼。來源：<a href="https://www.cna.com.tw/news/afe/202612200152.aspx">中央社</a></li>
+<li><strong>豐興資訊系統遭網攻</strong>：12月20日上午 8 時左右發現部分主機與電腦遭病毒攻擊，啟動防禦與備援並與外部技術人員處理；病毒排除前部分作業改人工。公司稱暫未發現資料外洩或營運重大影響跡象，入侵途徑與惡意程式種類未公布。來源：<a href="https://www.cna.com.tw/news/afe/202612200164.aspx">中央社</a></li>
+<li>查核缺口：未查得 TWCERT/CC 12月20–21日新警訊原文（搜尋僅見轉載彙整，未直接取得官方頁，故不列入貼文主張）；iThome 週末無新日報條目可核對。</li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>PPIH majica 外洩 748,515 名客戶詢問紀錄</strong>：唐吉訶德母公司 PPIH 與子公司 12月18日公告，12月16日偵測電子錢包 majica 伺服器遭未授權存取，詢問紀錄含電話 566,967、姓名 261,457、信箱 124,181，另有信用卡號 547（不含安全碼與效期）、銀行帳號 582、護照號碼 169（各欄位重疊不可相加）。公司研判利用漏洞入侵、未指明漏洞，12月16日已停服阻斷，截至 12月18日 15 時未確認二次危害。來源：<a href="https://www.straitstimes.com/asia/east-asia/japans-don-quijote-operator-reports-data-leak-affecting-over-748000-customers">The Straits Times</a></li>
+<li><span class="claim">聲稱</span>：Syntax 勒索組織 12月20日在外洩網站列名新加坡保險科技 Bolttech，<span class="claim">聲稱</span>持有 34 MB、逾 45 萬筆紀錄；Bolttech 未公開證實，真實性與範圍未驗證。</li>
+<li><span class="claim">聲稱</span>：Emperador 12月20日<span class="claim">聲稱</span>入侵美國配送商 GoJitsu、取得 2.4 GB 與 3,377,644 筆配送紀錄並索 47.5 萬美元；未經公司證實。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>GitHub fork PR 竊 CI 密鑰，12月20日疑似第二波</strong>：StepSecurity 12月20日分析，單一帳號 12月18–19日對 11 個公開 repo 開 20 個 fork PR，gemini-cli 與 genesis-world 的 GitHub Actions 在持有密鑰下執行攻擊者程式碼，加密結果經公開 artifact 外送（仍可下載）；另 7 個專案的 Vercel／Netlify 預覽建置疑似執行載荷，密鑰是否外洩未確認。12月20日另有新帳號對 11 個專案開 14 個 PR，是否同一行為者未確認。查 workflow_run 是否以密鑰執行 fork 程式碼，12月18–19日跑過 fork 建置就輪替環境變數，fork 建置須核准。來源：<a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack">StepSecurity</a></li>
+<li><strong>Zoom 自研 H.264 解碼器溢位爭議</strong>：研究員稱 zlt 解碼器有未修補緩衝區溢位、本機 PoC 可執行指令，8月通報後 Zoom 10月以「無法遠端利用」結案；Zoom 稱會議路徑不可達、已部署伺服器端防護並將推客戶端強化。遠端可利用性未證實，保持用戶端更新。</li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li>國泰世華事件的防禦重點不在「有沒有被攻破」的口號，而是身分驗證流程本身成為攻擊面：忘記帳密與智能助理驗證若可被大量觸發，簡訊 OTP 與帳號鎖定都會變成可用性與信任問題；金融業應對驗證觸發做速率限制、裝置與行為風險評分，並保留非簡訊的解鎖路徑。</li>
+<li>Oracle24Shell（CVE-2026-127507，CVSS 9.8）更新：Datadog 稱公開 exploit 出現約 10 小時後即有探測、未越過漏洞檢查，未確認野外利用；Oracle Database 升 19.33／23.26.4 或套 12月 CPU，限縮 TCP 1521。來源：<a href="https://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/">Datadog Security Labs</a></li>
+</ul>
+
+<h2>今日行動清單</h2>
+<ol>
+<li>Mitel 今天到期：升級 MiCollab 10.3 HF1／MiVB SVI R2.1.0.9-6 並鑑識。</li>
+<li>國泰世華客戶查 CUBE App 登入紀錄；非本人驗證簡訊勿輸入、勿提供驗證碼，帳號被鎖走 ATM／App／分行重設。</li>
+<li>R1Soft 限縮 TCP 1167 並升級 6.18.8.275／274；TRENDnet TEW-921DAP 管理介面下架公網、移管理 VLAN。</li>
+<li>查 GitHub workflow_run 與 Vercel／Netlify fork 建置，12月18–19日跑過就輪替密鑰。</li>
+<li>Snipe-IT 升 8.8.1 以上並檢查遠端使用者標頭設定；Oracle Database 套 12月 CPU 並限縮 1521。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>ConnectWise：<a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin">https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin</a></li>
+<li>中央社（國泰世華）：<a href="https://www.cna.com.tw/news/afe/202612200152.aspx">https://www.cna.com.tw/news/afe/202612200152.aspx</a></li>
+<li>中央社（豐興）：<a href="https://www.cna.com.tw/news/afe/202612200164.aspx">https://www.cna.com.tw/news/afe/202612200164.aspx</a></li>
+<li>The Hacker News（Mitel）：<a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html">https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html</a></li>
+<li>StepSecurity：<a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack">https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack</a></li>
+</ul>
+<p class="meta">Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid0mVyppr7dNNoQ3DPG4FmZo8oFHASszSZRT8tTWKfji6AGfnfFCUs1E6Qbztjvnxq9l/">https://facebook.com/100063356881022/posts/pfbid0mVyppr7dNNoQ3DPG4FmZo8oFHASszSZRT8tTWKfji6AGfnfFCUs1E6Qbztjvnxq9l/</a>；連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid0mVyppr7dNNoQ3DPG4FmZo8oFHASszSZRT8tTWKfji6AGfnfFCUs1E6Qbztjvnxq9l/?comment_id=1763498908882166">留言連結</a>。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，引用前請查核各來源原文。</footer>
+</div></body></html>

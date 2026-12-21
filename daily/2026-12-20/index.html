@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-20</title>
+<meta name="description" content="2026-12-20 資安日報：Barracuda、PingAM、Drupal 三項 KEV 今日到期；Exalate Cloud 遭入侵整合權杖撤銷。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-20"/>
+<meta property="og:description" content="今日必修：Barracuda ESG、PingAM、Drupal；台灣政府每天逾 200 萬次資安攻擊。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-20/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-20/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-20（星期日）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div class="lead">今日主軸：Barracuda、PingAM、Drupal 三項已遭利用漏洞的 KEV 期限就是今天；Exalate Cloud 遭入侵，Jira、Salesforce、ServiceNow、Zendesk 整合權杖已被撤銷、同步暫停。最急的一件：三項到期 KEV 今天清倉並鑑識。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Barracuda ESG CVE-2026-151754（CVSS 9.2，已遭利用，KEV 期限 12月20日）</strong>：未登入指令注入可取得 root、植入持久檔案並刪日誌。9.2–9.4 套 BNSF-40690，9.1 以前升 9.4.0.033；修補不清除既有持久化，須鑑識。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>PingAM CVE-2026-133146（CVSS 9.5，已遭利用，期限 12月20日）</strong>：頂層 realm 自助註冊與保留使用者名稱碰撞可取得提權存取，影響 7.0.0–8.1.1。依 SECADV202609 升級並把自助註冊移出頂層 realm。</li>
+<li><strong>Drupal CVE-2026-154269（已遭利用，期限 12月20日）</strong>：JSON:API 授權檢查缺失可讀受限資料。升級 12.0.1／11.5.1／11.4.15／10.6.24，或停用 JSON:API。</li>
+<li><strong>Exalate Cloud 供應鏈入侵（更新）</strong>：12月16日未授權方進入部分雲端代管環境，12月17日發現並關閉路徑；12月19日更新確認 Atlassian、Salesforce、Zendesk 已停用 App 並撤銷權杖，ServiceNow 同步亦暫停，12月19–20日維護期間全部 Cloud 節點同步不可用。廠商稱勿解除安裝（停用期間無法重裝），Exalate Classic 5.39.1 安全更新已釋出；資料庫存取窗 12月16日 19:27 至 12月17日 05:47（CET），受影響客戶數與外洩資料未公布。有連接者輪替整合憑證、查該時窗存取紀錄。來源：<a href="https://status.exalate.com/incidents/l5vdzxzzg0pr">Exalate</a></li>
+<li><strong>VMware VMSA-2026-0012（12月17日公告）</strong>：13 漏洞，CVE-2026-149556（CVSS 9.3）為開啟 3D 加速的 VM 內管理員可逃逸至 ESX／Workstation／Fusion 主機。ESX 修復版與 11月 VMSA-2026-0011 相同（8.0 U3m 等），但 vCenter 仍須再升 8.0 U3n／9.1.2.0100（9.0 修補待定）；Workstation／Fusion 升 26H2、Remote Console 13.1.2。未傳已遭利用。</li>
+<li><strong>Linux 核心 CVE-2026-98432（CVSS 9.8，更新）</strong>：Google Project Zero 12月18日示範不需 Multipath TCP、一般 TCP 連線即可觸發 IPv4 連線設定競態 use-after-free（實驗室改版核心、加 200ms 延遲，未示範程式碼執行）。修復核心 10月已釋出（stable 5.10.272、5.15.223、6.1.190、6.6.159、6.12.113、6.18.56、7.2.10 或發行版對應版），關閉 MPTCP 不是修補；未傳野外利用、未列 KEV。來源：<a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html">The Hacker News</a></li>
+<li><strong>Acronis Backup cPanel 外掛更新</strong>：已遭利用的 CVE-2026-152070／152079（CVSS 8.8，KEV 期限 2027年1月1日）之外，HF6（build 1.9.3.1040）再修 CVE-2026-155513、152080（8.8）與 155514（3.3），廠商稱後三項未見利用跡象；安裝前先升 Cyber Cloud 與 agent 至 C26.11，1.9.4 依指引降回修復分支。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html">The Hacker News</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>政府每天逾 200 萬次資安攻擊</strong>：蕭美琴副總統 12月19日出席凱達格蘭學校結業典禮表示，政府每天面臨超過 200 萬次資安攻擊，企業、醫療與金融機構同樣面臨風險，國安、經濟與社會照顧須同步推動。來源：<a href="https://www.cna.com.tw/news/aipl/202612190109.aspx">中央社</a></li>
+<li><strong>金融業 AI 攻防與簡訊 OTP 退場</strong>：中信金資訊長賈景光 12月18日揭露，微軟漏洞通知晚間 7:30 到達後動員上百人、約 7 小時完成修補，並評估自動化關閉受影響功能；國泰世華副總劉浩翔指 AI 攻擊把修補窗口從 1 年壓到 1 天內，AI Agent 找到的漏洞與傳統掃描有大塊不交集。台新銀已推 App 生物辨識雙因子，因應明年簡訊 OTP 逐步退場。來源：<a href="https://www.cna.com.tw/news/afe/202612180188.aspx">中央社</a></li>
+<li>未查得 TWCERT/CC 12月19–20日新警訊（最近為 12月17日 Oracle 更新）；iThome 12月14–18日資安週報彙整 NemesIIS 與 ARTEX／Cairn 波及台灣等已報導事項，無新行動。</li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Konami Style 可能外洩約 224 萬筆註冊紀錄</strong>：Konami 12月17日公告，日本線上商店 12月16日遭未授權存取，2003年7月24日至 2026年12月16日註冊紀錄（姓名、生日、電話、地址、信箱、購買紀錄、登入 ID，不含密碼）與約 600 萬筆配送交易（姓名、電話、地址）可能外洩，部分已售數位遊戲序號亦可能遭取得；未含信用卡。已阻斷、停服維護並通報日本個資保護委員會，入侵途徑未公布、無勒索組織聲稱。</li>
+<li><strong>Quest Diagnostics 約 245 萬人</strong>：12月18日 SEC 8-K 揭露，10月12–21日 Quanum Lab Services Manager 遭存取，資料含姓名、生日、SSN、檢驗項目／結果／診斷碼與保險 ID（不含金融資訊與駕照號碼），郵寄通知與 Kroll 監測進行中；公司稱未見濫用證據。</li>
+<li><strong>波蘭能源 Orlen／Tauron（更新）</strong>：Orlen 12月17日遭勒索軟體攻擊，加油站刷卡與瓦斯交易受擾、立陶宛與斯洛伐克站點一度關閉，煉油廠與電廠正常運作，油庫配送 12月18日恢復；Tauron 兩家零售子公司系統遭存取、大量客戶個資可能遭取得。官方稱無證據顯示兩案相連，歸因未定（能源部長稱 Orlen 指向俄羅斯，未證實）。</li>
+<li><strong>FreshBooks 停服</strong>：12月17日偵測安全威脅後主動隔離、平台離線逾 24 小時，12月18日稱未見客戶帳號資訊受影響跡象，威脅性質與恢復時間未公布。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>五款假 Meta Muse App 竊 Facebook 工作階段</strong>：研究員 Hussein Saleh 12月17日揭露，App 通過審查後由伺服器遠端開啟隱藏登入畫面，在 App 內 WebView 載入真實 facebook.com 登入，擷取登入後（含 2FA）工作階段，受害人數未公布；五款已自 App Store 下架。裝過者刪除 App、登出所有工作階段並改密碼；只認開發者 Meta Platforms, Inc.。來源：<a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html">The Hacker News</a></li>
+<li><strong>GitHub 假修復留言投遞惡意程式</strong>：攻擊者在 Codex、Claude Code 等 repo 的 bug 報告下以客製化「假修復」誘使貼上 PowerShell 指令（研究員計 50 則留言、36 帳號、45 repo，至少一名開發者已執行；是否 AI 生成未證實），最終載荷未明。勿執行 issue 留言給的指令，已執行者視同主機遭入侵並輪替憑證。來源：<a href="https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/">BleepingComputer</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li>本週 CISA 四天新增 37 項 KEV、期限連環落在 12月19–21日：邊界設備、身分系統與整合平台同時清倉，修補後鑑識（後門管理員、刪日誌、權杖撤銷）比升級本身更不能省。</li>
+<li>查核缺口：PingAM 修復版號在廠商登入後公告，未能獨立核對；VMware vCenter 9.0 修補狀態各來源說法不一（待定／已釋出），以 Broadcom 公告為準。</li>
+</ul>
+
+<h2>今日行動清單</h2>
+<ol>
+<li>清倉今日到期三項 KEV：Barracuda ESG、PingAM、Drupal，修補後鑑識。</li>
+<li>Mitel 8 漏洞 12月21日期限前升級 MiCollab 10.3 HF1／MiVB SVI R2.1.0.9-6。</li>
+<li>盤點 Exalate 連接：勿解除安裝，輪替憑證並查 12月16–17日存取紀錄。</li>
+<li>vCenter 升 8.0 U3n／9.1.2.0100；Linux 伺服器裝修復核心並重啟（關 MPTCP 不算修補）。</li>
+<li>提醒同仁：假 Muse App 與 GitHub 假修復留言，勿在 App 內登入 Facebook、勿貼上來路不明指令。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>CISA KEV：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+<li>Exalate：<a href="https://status.exalate.com/incidents/l5vdzxzzg0pr">https://status.exalate.com/incidents/l5vdzxzzg0pr</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/aipl/202612190109.aspx">https://www.cna.com.tw/news/aipl/202612190109.aspx</a></li>
+<li>The Hacker News：<a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html">https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html</a></li>
+<li>BleepingComputer：<a href="https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/">https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/</a></li>
+</ul>
+<p class="meta">Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid0JuH5tj69P2TZyBdWFJ145Y7gecQEwjG7hpbruy5LePogt5kpHUBNZZg56QwMchril/">https://facebook.com/100063356881022/posts/pfbid0JuH5tj69P2TZyBdWFJ145Y7gecQEwjG7hpbruy5LePogt5kpHUBNZZg56QwMchril/</a>；連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid0JuH5tj69P2TZyBdWFJ145Y7gecQEwjG7hpbruy5LePogt5kpHUBNZZg56QwMchril/?comment_id=2409391543160828">留言連結</a>。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，引用前請查核各來源原文。</footer>
+</div></body></html>
