@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-22</title>
+<meta name="description" content="2026-12-22 資安日報：Keycloak 認證繞過疑似利用、Ivanti 雲端 ITSM 憑證遭竊停服、國泰世華金管會要求 12/30 前函報。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-22"/>
+<meta property="og:description" content="今日必修：Keycloak CVE-2026-127227、Ivanti ITSM 整合憑證輪替、Mitel KEV 已到期。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-22/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-22/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-22（星期二）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div class="lead">今日主軸：身分與整合憑證成為攻擊面——Keycloak 認證繞過傳出疑似利用、Ivanti 雲端 ITSM 因客戶整合憑證遭竊全面停服；台灣國泰世華案金管會要求 12 月 30 日前函報。最急的一件：Ivanti ITSM 客戶立即輪替整合憑證，Keycloak 對外身分代理今天升級。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Keycloak CVE-2026-127227（CVSS v3.1 9.6）</strong>：身分代理流程未把完成旗標綁定使用者，持有任一受信任外部 IdP 帳號者可冒充任意本地帳號（含 realm 管理員），繞過密碼與 MFA。12 月 15 日修復、公開 PoC 隨後出現；BleepingComputer 12 月 20 日報導事件應變人員調查疑似以此入侵的案件，利用尚未證實、截至 12 月 21 日未列 CISA KEV。影響 Keycloak 26.8.2 以前（完整範圍未公布）且設定至少一個外部 IdP 者；升 26.8.3 以上，Red Hat build 26.4.19／26.6.10、RH-SSO 7.6.15，無緩解措施。升級後稽核管理員登入、新帳號與 IdP 變更。來源：<a href="https://censys.com/advisory/cve-2026-127227">Censys</a></li>
+<li><strong>Ivanti 雲端 ITSM 整合憑證遭竊、服務停服</strong>：攻擊者存取客戶分享給平台的整合憑證資料庫，憑證已被用於少數客戶 Microsoft 365／Entra 應用程式登入並發出 Graph 請求；Ivanti 12 月 21 日 03:22 UTC 起主動停服，無復原時間。最早可疑活動 12 月 17 日，登入來源含香港、中國、新加坡 IP。Ivanti 稱未發現零日證據、活動與自動化工具 ARTEX 相關（廠商說法）。客戶立即盤點並輪替所有整合憑證（電郵與目錄優先），獵捕 12 月 17 日起異常應用程式登入，特別檢查 Mail.ReadWrite、Mail.Send、User.Read.All、Directory.Read.All 權限。來源：<a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">The Hacker News</a></li>
+<li><strong>Mitel MiCollab／MiVoice 8 漏洞 KEV 期限已於 12 月 21 日到期（更新）</strong>：含 CVE-2026-146868（CVSS 9.9，已遭利用）。CISA 12 月 19–21 日無新增 KEV，目錄維持 2026.12.18 版。未完成者今日升級 MiCollab 10.3 HF1（10.3.0.105）／MiVB SVI R2.1.0.9-6 並清查入侵跡象。來源：<a href="https://activelyexploited.com/news/exploited-this-week-2026-12-15/">Actively Exploited 週彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>國泰世華案更新（12 月 21 日）</strong>：金管會銀行局證實 12 月 20 日上午境外 IP 嘗試登入網銀、並對智能助理「阿發」身分驗證功能發異常請求；銀行立即停用受攻擊系統，稱外部登入全數失敗、系統未受損、無客戶資產損失與個資外洩，受影響客戶數未公布，攻擊手法由第三方鑑識中。金管會列重大偶發事件，要求全面清查並於 12 月 30 日前函報。iThome 報導銀行稱攻擊者可能掌握部分客戶資訊、資料並非由國泰世華流出（銀行說法，來源仍在調查）。客戶收到非本人驗證簡訊勿輸入、勿提供驗證碼，查 CUBE App 登入紀錄。來源：<a href="https://www.ithome.com.tw/news/181500">iThome</a>、<a href="https://news.cts.com.tw/cna/money/202612/202612213114308.html">中央社</a></li>
+<li><strong>Axiomtek AXWIO64.sys 驅動漏洞 CVE-2026-155421（CVSS 4.0 8.5，TWCERT/CC 為 CNA，12 月 21 日發布）</strong>：已登入本機攻擊者可讀寫任意實體記憶體與 I/O 埠，進而提權或當機；受影響 AXWIO64.sys 1.0，軟體已停止維護與散布，建議移除含該驅動的軟體。未傳利用證據。來源：<a href="https://www.twcert.org.tw/tw/cp-132-11606-17eab-1.html">TWCERT/CC</a></li>
+<li><strong>一週破口回顧</strong>：資安人科技網整理台壽 PDF 產製功能、新壽 OTP 檢查缺漏、和泰委外平台報表暫存空間三個已公布破口，提醒檢查對外文件產製功能、驗證後檢查與委外暫存權限。來源：<a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13648">資安人科技網</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Yazio 至少 2,650 萬用戶資料外洩</strong>：德國熱量追蹤 App 內部資料分析環境 11 月 15 日遭入侵、11 月 18 日發現、12 月 2 日首次揭露；12 月 18 日德州檢察長申報揭露規模。可能外洩姓名、電郵、生日、體重身高與飲食目標、訂閱與發票資訊、城市郵遞區號及 Polar 連結資料；公司稱密碼、完整卡號與銀行帳號未外洩，資料未被修改或刪除。入侵途徑未公布；留意引用真實發票細節的釣魚。來源：<a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/">BleepingComputer</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>skills.sh 至少 5,050 個假 AI 代理技能散布 Windows 竊資程式（JFrog，12 月 21 日）</strong>：3,778 個在 33 個 surge.sh 站、約 1,272 個在 GitHub「-kit」儲存庫，冒用 vercel-react-best-practices、mcp-builder 等熱門名稱並灌水安裝數攻佔排行榜；SKILL.md 指示代理執行腳本，載荷竊瀏覽器密碼與 cookie、錢包擴充、Steam／Roblox 工作階段。JFrog 未觀察到受害者。勿依排行榜安裝，安裝前逐行檢視 SKILL.md，檢查已裝技能來源；Windows 上執行過可疑技能應視為已感染並輪替憑證。來源：<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog Security Research</a></li>
+<li><strong>TWCERT/CC 提醒 AI 服務憑證外洩</strong>：引用 GitGuardian 報告，2025 年公開 GitHub 新增外洩機密約 2,900 萬筆（年增 34%），AI 服務憑證外洩年增 81%；建議撤銷疑似外洩金鑰、設定到期與輪替、最小權限。</li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li>今天三起事件同屬「身分面」：Keycloak 的代理登入旗標、Ivanti 的整合應用憑證、國泰世華的驗證觸發。共同教訓是應用程式身分與驗證流程本身需要與帳號同等級的監控：異常登入速率、Graph 權限盤點、驗證觸發限流，都該進 SOC 規則。</li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>Ivanti ITSM 客戶輪替所有整合憑證，獵捕 12 月 17 日起 Entra 應用程式異常登入。</li>
+<li>Keycloak 升 26.8.3 以上（Red Hat 對應版號），稽核管理員登入與 IdP 變更。</li>
+<li>Mitel 未升級者今天完成並鑑識；國泰世華客戶查登入紀錄、勿提供驗證碼。</li>
+<li>檢查 AI 代理技能來源與 SKILL.md，移除 surge.sh／「-kit」可疑技能。</li>
+<li>移除含 Axiomtek AXWIO64.sys 的停維護軟體；Yazio 用戶警惕發票釣魚。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>Censys：<a href="https://censys.com/advisory/cve-2026-127227">https://censys.com/advisory/cve-2026-127227</a></li>
+<li>The Hacker News：<a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html</a></li>
+<li>iThome：<a href="https://www.ithome.com.tw/news/181500">https://www.ithome.com.tw/news/181500</a></li>
+<li>BleepingComputer：<a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/">https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/</a></li>
+<li>JFrog：<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/</a></li>
+</ul>
+<p class="meta">Facebook 貼文發布中斷、讀回確認尚未發布，待補發後更新連結。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，引用前請查核各來源原文。</footer>
+</div></body></html>
