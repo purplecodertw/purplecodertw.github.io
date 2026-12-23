@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-23</title>
+<meta name="description" content="2026-12-23 資安日報：CISA 新增 ServiceNow 與 Apple 兩項 KEV、期限 12/25，台灣 ZONE Wallet 與 EFence 高風險漏洞，四家上市櫃公司揭露資安事件。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-23"/>
+<meta property="og:description" content="今日必修：ServiceNow CVE-2026-138442、Apple CVE-2026-145459 列入 KEV，Samba 雙 9.8。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-23/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-23/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-23（星期三）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div class="lead">今日主軸：CISA 12 月 22 日新增 2 項已遭利用漏洞，聯邦修補期限同為 12 月 25 日；台灣有 ZONE Wallet 與 EFence 兩組高風險漏洞待更新，四家上市櫃公司同日揭露資安事件。最急的一件：ServiceNow 自架實例與 Apple 裝置在 12 月 25 日前完成修補。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>ServiceNow AI Platform CVE-2026-138442（CVSS 4.0 9.3，已遭利用，KEV 期限 12 月 25 日，更新）</strong>：不安全反射讓未登入遠端攻擊者逃逸腳本沙箱、執行任意程式碼。ServiceNow 12 月 17 日揭露時稱修補前已遭有限利用；CISA 12 月 22 日列入 KEV。自架／夥伴託管實例依 KB3241765 升至修復版（如 Zurich Patch 12 W46 以上、Australia Patch 5b W48），託管實例確認版號；無緩解措施，修補後仍須鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Apple iOS／iPadOS CVE-2026-145459（CVSS 3.1 7.0，已遭利用，KEV 期限 12 月 25 日）</strong>：MobileBackup 處理特製 SQLite 資料庫可執行任意程式碼；Apple 稱可能已用於針對特定人士的精密攻擊（舊於 iOS 27.3）。12 月 21 日發布 iOS／iPadOS 27.3.1 修補，CISA 12 月 22 日列入 KEV。舊分支（26.x、18.x、17.x）更新未含此修補，須跨版升 27.3.1；企業以 MDM 拉高最低版本。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a>、<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Samba CVE-2026-125632／CVE-2026-135113（皆 CVSS 3.1 9.8，未傳已遭利用）</strong>：12 月 17 日修補 15 個漏洞。CVE-2026-125632 讓匿名 SMB 連線讀取伺服器記憶體，竊密碼雜湊、網域控制站機器帳號密碼與 SMB 工作階段金鑰（所有伺服器角色）；CVE-2026-135113 為 AD DC LDAP 堆積溢位，可 root 執行任意程式碼。升 4.25.4／4.24.11／4.23.15，修補後輪替可能已暴露的憑證。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+<li><strong>Nu HTML Checker GHSA-h42g-x9f9-rgvr（CVSS 9.8，已遭利用於 W3C 入侵）</strong>：以網頁服務執行時，未登入者可藉 schema 參數執行任意指令；W3C 驗證器即因此遭入侵（見外洩節）。自架者升 26.12.22，勿未驗證對外開放，查日誌中帶 data: URL 的 schema／preset 請求。來源：<a href="http://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>ZONE Wallet App 5 個漏洞（TWCERT/CC TVN-202612013，12 月 22 日）</strong>：CVE-2026-157037 與 CVE-2026-157039 皆 CVSS 4.0 9.3，未登入遠端攻擊者可偽造身分憑證，分別改帳戶綁定、更換生物辨識資料取得有效權杖接管帳號；另有身分偽造改安全設定（6.9）等。影響 5.20.0 以前，未傳已遭利用。升 6.4.0 以上（商店已上架 6.4.1），舊手機也要更新，檢查帳戶綁定與交易紀錄。來源：<a href="https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html">TWCERT/CC</a></li>
+<li><strong>EFence 電子柵欄 6 個漏洞（TWCERT/CC TVN-202612014，12 月 22 日）</strong>：CVE-2026-157121／157122 為未驗證 SQL 注入（CVSS 4.0 9.3），可讀寫刪除資料庫；CVE-2026-157120（8.7）可用有效註冊識別碼解除行動裝置管理控管；另有政策與存取紀錄外洩、XXE。影響 1.2.66 DB 55 以前，未傳已遭利用。升 1.2.69 DB 58 以上，Android App 升 3.3.2 以上。來源：<a href="https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html">TWCERT/CC</a></li>
+<li><strong>四家上市櫃公司揭露資安事件（12 月 21–22 日重訊）</strong>：展碁國際（6776）經銷商 CSP 訂閱平台遭攻擊，經銷商聯絡姓名、電郵、電話與訂閱產品資訊可能遭存取（未涉信用卡），平台停用鑑識中；美好證券（6021）部分網路服務疑遭攻擊，已鑑識並通報主管機關；同致（3552）主動中斷對外連線，對外資訊服務暫停、生產出貨正常，外洩與否調查中；國巨（2327）12 月 20 日發現部分雲端資料庫疑遭非法入侵，稱已控制、未發現個資外洩。四案是否相關未有證據；展碁經銷商留意冒用真實聯絡人與產品名的釣魚。來源：<a href="https://www.ithome.com.tw/news/181563">iThome</a>、<a href="https://www.cna.com.tw/news/afe/202612220024.aspx">中央社</a></li>
+<li><strong>台灣威脅量測</strong>：Fortinet 稱截至 12 月 14 日 30 天內台灣遭 3,300 萬次攻擊（平均每秒 13 次），最常被利用的仍是舊漏洞（Realtek CVE-2021-35394 等），科技與教育產業為主；微軟統計 2026 年上半年台灣客戶占全球受威脅影響 3.9%、全球第 4、亞太之首（兩者口徑不同、不可相加）。來源：<a href="https://www.ithome.com.tw/news/181528">iThome</a>、<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>W3C 遭入侵、全部帳號密碼重設</strong>：攻擊者 12 月 19 日以 Nu HTML Checker 漏洞進入，32 小時內以沿途取得的 SSH 金鑰與系統密碼橫向移動，複製帳號密碼雜湊目錄，讀取部分員工與董事信箱、會員紀錄與內部文件；12 月 20 日因異常存取權杖警報被發現並切斷。W3C 稱尚無資料遭濫用證據、規格文件未被竄改，驗證器等 6 項服務暫停。帳號持有者重設密碼並更換重用密碼。來源：<a href="http://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></li>
+<li><strong>USPS 證實遭網攻，The Cabal 聲稱竊資料（聲稱未證實）</strong>：美國郵政稱事件已圍堵、系統正常、無大規模攻擊跡象，未證實資料遭竊；The Cabal 12 月 19 日<span class="claim">聲稱</span>持有客戶紀錄、員工名錄、郵資交易、支票付款與數千組憑證（含約 5,700 組明文密碼），索費釋出 7.7 MB 樣本，BleepingComputer 未獨立驗證。來源：<a href="https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/">BleepingComputer</a></li>
+<li><strong>雀巢證實遭駭（更新）</strong>：部分員工、消費者與合作夥伴資料遭未授權存取，營運未受影響；Emperador 與 The Cabal 先前<span class="claim">聲稱</span>竊取 51GB 與近 98.7 萬筆紀錄，HIBP 分析 The Cabal 公開資料含逾 100 萬組獨立電郵及姓名、職稱、電話、雇主與地點。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>pymilvus 3.0.6 供應鏈攻擊</strong>：Milvus 官方 Python SDK 惡意版 12 月 22 日 07:24 UTC 上架 PyPI、約 30 分鐘後下架；專案 CI 機器人帳號 sre-ci-robot 直接提交竊資程式，import 即執行，鎖定雲端、Git、Vault 與 Claude Code／Codex／Gemini CLI 等 AI 工具憑證。研究人員稱載荷有 bug、在外送前崩潰，未證實成功竊取；快取、鏡像與容器映像仍可能留存。移除 3.0.6、釘版 3.0.5、清快取重建、輪替憑證。來源：<a href="https://socket.dev/blog/pymilvus-compromise">Socket</a></li>
+<li><strong>skills.sh 假 AI 技能更新：Vercel 移除 9,100 個</strong>：JFrog 統計 LeaderboardCoup 共 9,100 個惡意技能（3,778 個在 33 個 surge.sh 站、5,327 個在 448 個 GitHub「-kit」儲存庫），Vercel 已移除並封鎖 surge.sh 來源，承認稽核系統漏檢，新增未掃描警示。檢查安裝指令與 shell 歷史來源，移除可疑技能；執行過者輪替瀏覽器與錢包憑證。來源：<a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/">BleepingComputer</a></li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li>TeamT5 追蹤 2026 年亞太 474 起攻擊行動，台灣 193 起 APT 居首，IT 服務商與電信業者成跳板；日本政府示警新年長假若無法及時修補，可預防性暫停非必要系統。來源：<a href="https://www.ithome.com.tw/news/181565">iThome 資安日報 12 月 22 日</a></li>
+<li>W3C 與法國 ANSSI 同步推進後量子密碼轉型：Web Crypto 擬納入 ML-KEM 與 ML-DSA，ANSSI 建議 ECC 至少 384 位元、RSA 至少 3072 位元。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>ServiceNow 自架實例依 KB3241765 修補、Apple 裝置升 27.3.1，兩者 KEV 期限 12 月 25 日，修補後鑑識。</li>
+<li>ZONE Wallet 升 6.4.0 以上、EFence 升 1.2.69 DB 58 以上，檢查帳戶與裝置管理紀錄。</li>
+<li>Samba 升 4.25.4／4.24.11／4.23.15 並輪替憑證；自架 Nu HTML Checker 升 26.12.22。</li>
+<li>盤點 pymilvus 3.0.6 與 skills.sh 可疑技能，移除、清快取、輪替雲端與 AI 工具憑證。</li>
+<li>W3C 帳號重設密碼；展碁經銷商警惕冒名釣魚。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog</a></li>
+<li>TWCERT/CC ZONE Wallet：<a href="https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html">https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html</a></li>
+<li>TWCERT/CC EFence：<a href="https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html">https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html</a></li>
+<li>iThome：<a href="https://www.ithome.com.tw/news/181563">https://www.ithome.com.tw/news/181563</a></li>
+<li>Socket：<a href="https://socket.dev/blog/pymilvus-compromise">https://socket.dev/blog/pymilvus-compromise</a></li>
+</ul>
+<p class="meta">Facebook 貼文發布呼叫中斷、讀回確認尚未發布，待補發後更新連結；12 月 22 日連結留言已補發。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，引用前請查核各來源原文。</footer>
+</div></body></html>
