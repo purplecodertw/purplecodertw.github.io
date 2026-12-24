@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-24</title>
+<meta name="description" content="2026-12-24 資安日報：CISA 新增 4 項 KEV、期限 12/26，PAN-OS 期限今天；研華與宜鼎揭露資安事件，DigiCert 購物車遭植入信用卡側錄程式。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-24"/>
+<meta property="og:description" content="今日必修：PAN-OS CVE-2026-0342 期限今天，Movable Type 與 CatDV 列入 KEV。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-24/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-24/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-24（星期四）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行首日：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：CISA 12 月 23 日新增 4 項已遭利用漏洞、聯邦期限 12 月 26 日，PAN-OS 已遭利用漏洞期限就是今天；台灣研華與宜鼎同在 12 月 23 日晚間揭露資安事件。最急的一件：今天完成 PAN-OS 修補或緩解。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>PAN-OS CVE-2026-0342（CVSS 4.0 8.3，已遭利用，KEV 期限 12 月 24 日）</strong>：SAML 簽章驗證缺陷，未登入攻擊者可造成阻斷服務、重開機進維護模式或讓防火牆對內部服務發請求；影響使用 SAML 認證設定檔的 PA／VM-Series 與 Panorama，Prisma Access 亦有修復版，Cloud NGFW 不受影響。升 12.2.4-h5／12.1.11-h1／11.2.16-h4／11.1.16-h8／10.2.18-h16 等修復版；未修前停用 SAML、限縮管理介面與 Captive Portal 來源。來源：<a href="https://security.paloaltonetworks.com/CVE-2026-0342">Palo Alto Networks</a></li>
+<li><strong>Movable Type CVE-2026-125615／CVE-2026-144980（CVSS 3.0 9.8／7.5，已遭利用，KEV 期限 12 月 26 日）</strong>：CISA 12 月 23 日列入 KEV。CVE-2026-125615 為 mt-wizard.cgi 未登入作業系統指令注入；CVE-2026-144980 讓未登入者經 Data API list 端點取得敏感資訊。升 9.3.3／9.0.13／8.8.9（同時涵蓋兩項），修補後鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Quantum CatDV Server CVE-2026-156441／CVE-2026-156442（CVSS 3.1 9.1／7.7，已遭利用，KEV 期限 12 月 26 日）</strong>：CVE-2026-156441 缺少關鍵功能驗證，未登入可建立含管理員在內的帳號；CVE-2026-156442 為高權限已登入者 SQL 注入。10.8.1 以前受影響，升 10.8.1，清查陌生帳號並鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Trellix HX 三漏洞零日利用（CVE-2026-13403 CVSS 4.0 10.0、CVE-2026-107105／107101 皆 9.2）</strong>：Trellix 12 月 5 日證實少數客戶 HX 設備遭利用，未登入者可控制對外暴露的 HX；12 月 14 日公布三個 CVE、12 月 16 日更新 HX-DMZ 修補，未列入 CISA KEV。確認 Security Content 999.108 以上（Managed Defense 999.208；5.3.0–5.3.2 為 999.109／999.209），HX-DMZ 先斷網套 Hotfix 1 與 999.110／999.210。來源：<a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">Trellix</a></li>
+<li><strong>MongoDB Ops Manager CVE-2026-155101（CVSS 4.0 9.3／3.1 9.8，未傳已遭利用）</strong>：自助註冊開啟（預設）時，未登入者可藉 Unicode 大小寫處理不一致重設他人本機帳號密碼，含 Global Owner；影響 8.0.0–8.0.29 與 9.0.0–9.0.3，廠商文件對 8.0.29／9.0.3 是否已修復說法不一致，公開公告未列修復版。先設 mms.user.invitationOnly=true、限縮主控台網路存取，向廠商確認修復版並查稽核日誌。來源：<a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">The Hacker News</a></li>
+<li><strong>Grafana CVE-2026-142621（CVSS 4.0 9.2，未傳已遭利用）</strong>：SQL Expressions 競態條件可讓 Viewer（匿名 Viewer 開啟時甚至未登入）造成伺服器記憶體損毀、當機或可能執行程式碼；13.1.0 起預設啟用。升 13.4.1／13.3.4／13.2.9／13.1.13／13.0.16／12.4.18，或先停用 sqlExpressions。來源：<a href="https://blog.ostorlab.co/grafana-sql-expressions-rce-cve-2026-142621.html">Grafana 公告彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>宜鼎（5289）12 月 23 日重訊</strong>：部分資訊系統遭外部網路攻擊，部分履歷資料及員工姓名、公務電子郵箱地址遭未經授權存取，部分服務一度中斷、陸續恢復；人數、欄位、入侵途徑未公布，公司稱財務業務尚無重大影響。曾投遞履歷者慎防冒充招聘釣魚。來源：<a href="https://mops.twse.com.tw/mops/web/t05st02?enterDate=1151223&amp;companyId=5289&amp;serialNumber=3&amp;marketKind=otc">公開資訊觀測站</a>、<a href="https://udn.com/news/story/7240/9958857?utm_source=pnn&amp;utm_medium=referral">聯合新聞網</a></li>
+<li><strong>研華（2395）12 月 23 日重訊</strong>：遭受網路攻擊，已隔離系統、停用帳號、更換憑證並清除惡意程式；公司稱未影響營運、未造成重大影響，未說明資料存取範圍。來源：<a href="https://www.cna.com.tw/news/aie/202612230348.aspx">中央社</a></li>
+<li><strong>Juniper Contrail Networking 9 項漏洞（TWCERT/CC 12 月 22 日）</strong>：CVE-2026-154505 等 9 項皆 CVSS 8.8，含 STARTTLS 繞過與跨 VRF 路由注入；21.4.L5 以前受影響，更新至 21.4.L5 以上。來源：<a href="https://www.twcert.org.tw/tw/cp-169-11617-5e262-1.html">TWCERT/CC</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Sompo Japan 供應商事件更新</strong>：Scala Communications 的 i-entry 問卷系統 12 月 4 日遭未經授權存取，最新揭露可能波及約 2,757 萬筆紀錄（非人數、含重複），其中約 1,162 萬筆含姓名、聯絡資料、生日與保單號，約 96 萬筆自由填答可能含健康資訊；不含銀行帳戶、信用卡與日本個人編號，公司稱自身系統未遭入侵、未發現公開或濫用證據。此為同一供應商兩個月內第二起事件。來源：<a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/">SecurityWeek</a></li>
+<li><strong>DigiCert 購物車信用卡側錄</strong>：Sansec 12 月 22 日發現 QuickFetch 側錄程式經 TransPerfect OneLink 翻譯服務設定檔注入 DigiCert 購物車，可竊卡號、效期、CVV 與聯絡資料；同組 12 月 21 日亦竄改 Clarip 腳本影響 Barnes &amp; Noble 等站。影響人數、存續時間未公布，憑證簽發未傳受影響。盤點結帳頁第三方腳本與供應商設定檔。來源：<a href="https://sansec.io/research/quickfetch-supply-chain-attacks">Sansec</a>、<a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/">BleepingComputer</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Cloudflare AI 代理攻擊案例（12 月 22 日）</strong>：匿名案例中代理先掃描主站未果，轉攻可預測編號的 PR 預覽站（約 3,000 次猜測、800 個回應，取得逾 4,200 份測試報告約 200 MB），再經未受主站保護覆蓋的預設網域讀取工作階段，最後持有效 API 權杖停留約 10 小時、約 10,000 次 429 仍未被撤銷。Cloudflare 稱 12 月 1 日以來事件通報量增 3,000%，屬廠商自家口徑、無基準數字。清查 staging、預覽站、舊子網域與預設網域，權杖最小權限並以權杖為單位限速。來源：<a href="https://kyberkit.com/en/articles/cloudflare-ai-agent-attacks-case-study-defence">Cloudflare 案例彙整</a></li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li>iThome 12 月 23 日資安日報彙整 W3C、Ivanti ITSM 與 ARTEX 等前日事件（已於本專頁前幾日報導，今日不重複）。來源：<a href="https://www.ithome.com.tw/news/181618">iThome</a></li>
+<li>查核缺口：TWCERT/CC 12 月 23 日未查得新警訊（最新為 12 月 22 日 Juniper 與 EFence）；IBM Verify Access 27 漏洞（最高 CVE-2026-17205，CVSS 9.8）僅見彙整來源、未取得廠商公告原文，不列入今日必修主張。</li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>PAN-OS 今天完成修補，未修前停 SAML、限縮管理與 Captive Portal 來源。</li>
+<li>Movable Type 升 9.3.3／9.0.13／8.8.9、CatDV 升 10.8.1，12 月 26 日前完成並鑑識。</li>
+<li>Trellix HX 確認 Security Content 版本，HX-DMZ 斷網套 Hotfix 1。</li>
+<li>MongoDB Ops Manager 改邀請制註冊並限縮存取；Grafana 升級或停用 sqlExpressions。</li>
+<li>清查結帳頁第三方腳本、staging／預覽站與預設網域；宜鼎履歷投遞者慎防招聘釣魚。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog</a></li>
+<li>Palo Alto Networks：<a href="https://security.paloaltonetworks.com/CVE-2026-0342">https://security.paloaltonetworks.com/CVE-2026-0342</a></li>
+<li>Trellix：<a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/aie/202612230348.aspx">https://www.cna.com.tw/news/aie/202612230348.aspx</a></li>
+<li>Sansec：<a href="https://sansec.io/research/quickfetch-supply-chain-attacks">https://sansec.io/research/quickfetch-supply-chain-attacks</a></li>
+<li>SecurityWeek：<a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/">https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/</a></li>
+</ul>
+<p class="meta">Facebook 早上主貼文發布呼叫中斷、讀回確認尚未發布，待補發後更新連結；午間台灣焦點與晚間威脅觀察草稿已備妥。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，引用前請查核各來源原文。</footer>
+</div></body></html>
