@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-25</title>
+<meta name="description" content="2026-12-25 資安日報：PaperCut 零日已遭利用、Forgejo 與 Movable Type 確認遭利用，ServiceNow 與 Apple KEV 今日到期；台灣診所個資聲稱清查中、好市多 870 筆外洩。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-25"/>
+<meta property="og:description" content="今日必修：PaperCut NG／MF 零日先阻斷對外存取，Forgejo 升 17.0.5／15.0.15。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-25/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-25/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-25（星期五）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：已遭利用漏洞連環更新——PaperCut 零日修補要等到台北時間 12 月 29 日清晨，Forgejo 與 Movable Type 均確認遭利用；台灣暗網聲稱販售逾 422 萬筆診所病患資料，衛福部清查真偽中。最急的一件：對外 PaperCut NG／MF 先阻斷網際網路存取。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>PaperCut NG／MF 零日（尚無 CVE，已遭針對性利用）</strong>：PaperCut 12 月 24 日警告，攻擊者以 AI 輔助多步驟攻擊鏈鎖定對外 NG／MF 伺服器，情報來自 Anthropic 與外部研究者；26.0.7／25.0.14 仍受影響，受影響範圍與受害數未公布，Hive、Pocket、Mobility Print、Print Deploy 不受影響。修補 26.0.8／25.0.15 預計 12 月 28 日 23:00 UTC（台北 12 月 29 日 07:00）發布，24 版以前無法回移植、須先升至 26 版。修補前阻斷網際網路存取（含反向代理），清查陌生管理員、權限變更、不明外掛檔與異常外連，疑似入侵應以乾淨備份重建。來源：<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">BleepingComputer</a></li>
+<li><strong>Forgejo CVE-2026-159194（CVSS 3.1 9.9，已遭利用）</strong>：PR 建立未驗證 base 為具名分支，登入使用者可讓攻擊者控制的 pull_request_target 工作流程帶著儲存庫密鑰執行；12 月 22 日已用於攻擊 Codeberg 上的 Forgejo 組織，未列入 CISA KEV。升 17.0.5／15.0.15（16.x 已停止支援、無修補，須升 17.0.5），未升級先停用 Actions，事後輪替 Actions 密鑰並清查異常工作流程。來源：<a href="https://forgejo.org/releases/">Forgejo</a>、<a href="https://www.rescana.com/post/forgejo-cve-2026-159194-pull-request-target-actions-secret-theft-upgrade-now">Rescana 彙整</a></li>
+<li><strong>Movable Type 更新 CVE-2026-139968（CVSS 4.0 9.3／3.0 9.8，廠商確認已觀察到攻擊）</strong>：JVN 12 月 24 日更新，Listing Framework 程式碼注入讓未登入者執行任意 Perl 程式碼，5.1 以後含停止支援版本皆受影響；同批 CVE-2026-144980 亦遭利用，CISA KEV 期限 12 月 26 日。升 9.3.3／9.0.13／8.8.9（Premium 9.3.3／9.0.13／2.21），未升級先限縮 mt.cgi 與 mt-data-api.cgi 來源並鑑識。來源：<a href="https://jvn.jp/en/jp/JVN87281170/">JVN</a></li>
+<li><strong>ServiceNow CVE-2026-138442 與 Apple CVE-2026-145459（KEV 期限今天 12 月 25 日）</strong>：ServiceNow AI Platform 未登入沙箱逃逸（CVSS 4.0 9.3）已遭利用，自架實例依 KB3241765 升修復版並鑑識，託管實例確認廠商已更新；iOS／iPadOS MobileBackup 漏洞（CVSS 3.1 7.0）升 27.3.1，舊分支須跨版升級。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA</a>、<a href="https://www.ithome.com.tw/news/181640">iThome</a></li>
+<li><strong>MongoDB Ops Manager CVE-2026-155101 更正（CVSS 4.0 9.3／3.1 9.8，未傳已遭利用，公開 PoC 已出現）</strong>：MongoDB 12 月 24 日更正 CVE 紀錄，8.0.29／9.0.3 為修復版（12 月 3 日已發布），影響 8.0.0–8.0.28 與 9.0.0–9.0.2；自助註冊開啟（預設）時未登入者可重設他人密碼含 Global Owner。升 8.0.29／9.0.3，未升級先設 mms.user.invitationOnly=true 並限縮主控台存取。來源：<a href="https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101">Upwind 分析</a></li>
+<li><strong>Windows SMB 簽章缺陷 CVE-2026-126983（CVSS 7.4，尚無修補、未傳已遭利用）</strong>：微軟 12 月 23 日 ADV260003 警告，SMB 3.1.1 AES-GMAC nonce 重用可讓中間人偽造簽章訊息，影響 Windows 11 23H2–26H2 與 Server 2022／2025。緩解三選一：強制 SMB 加密（RDMA 系統唯一選項）、移除 AES-GMAC（RDMA 系統禁用，可能當機）、停用 Multichannel；Samba 升 4.25.3／4.24.10／4.23.14。來源：<a href="https://runbooklabhq.com/news/windows-smb-signing-aes-gmac-cve-2026-126983/">ADV260003 彙整</a></li>
+<li><strong>IBM Verify Access 六項重大漏洞（最高 CVE-2026-125351／CVE-2026-17205，皆 CVSS 3.1 9.8，未傳已遭利用）</strong>：未登入範本注入執行指令、驗證繞過、權杖偽造等，影響 Security Verify Access 10.0–10.0.9.4 IF1 與 Verify Identity Access 11.0–11.0.3.2 IF1，無緩解措施。升 10.0.9.5／11.0.4。來源：<a href="https://www.rescana.com/post/ibm-security-verify-access-cve-2026-125351-cve-2026-17205-rce-auth-bypass-patch-now">IBM 公告彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>診所病患個資聲稱（未證實）</strong>：中國地下論壇「長安不夜城」賣家聲稱握有 99 個資料庫、逾 422 萬筆台灣診所病患資料，開價 2,000 美元。衛福部 12 月 24 日晚間表示該論壇曾多次拼湊假資料，這次拼湊機會不低但尚未確定；已聯絡資安署、向檢調報案，清查電子病歷系統業者紀錄並比對流出樣本，地方衛生局展開行政檢查。民眾慎防冒充診所或衛福部的精準詐騙。來源：<a href="https://www.cna.com.tw/news/ahel/202612240361.aspx">中央社</a></li>
+<li><strong>台灣好市多 870 筆會員資料外洩（已證實）</strong>：攻擊者盜用會員帳號異常存取，511 筆含姓名、電郵、電話、地址與身分證字號，359 筆僅會員卡號；未涉及密碼與信用卡完整資料。公司已封鎖異常帳號、通報主管機關並通知受影響會員。建議改密碼、啟用雙重驗證，慎防假冒好市多詐騙。來源：<a href="https://www.cna.com.tw/news/ahel/202612240257.aspx">中央社</a></li>
+<li><strong>資安院企業漏洞管理調查（12 月 24 日）</strong>：資安署與資安院訪視 30 家國內企業，73% 未將漏洞處理程序文件化、58% 無正式揭露流程、38% 未明確界定應變權責；同步發布《企業產品資安漏洞管理實務》電子書，含 PSIRT、SBOM 與歐盟 CRA 通報及 8 個模擬案例。來源：<a href="https://www.ithome.com.tw/news/181660">iThome</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>ScyllaDB Cloud 入侵（11 家客戶受影響）</strong>：攻擊者 12 月 16–19 日利用內部建置監控服務 SSRF 零日取得 Jenkins 管理員權杖，約 17 小時進入生產控制平面，讀取部分客戶叢集資料，少數叢集觀察到資料外送，未發現竄改；12 月 19 日曾以已移除但未撤銷的憑證重返。客戶應輪替資料庫憑證、清查 12 月 16 日後用量與陌生 IP 白名單。來源：<a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/">SecurityWeek</a></li>
+<li><strong>Omaha 與 Douglas County 勒索（資料遭竊已證實，組織身分為聲稱）</strong>：12 月 13 日起的攻擊確認為勒索軟體且資料遭竊，官方稱入口為 NemesIIS（CVE-2026-142748）；INC 聲稱犯案並威脅外洩，官方未確認，被竊資料類型未公布，近 50 萬為 Omaha 人口而非受害人數。微軟 12 月 23 日修正 Hyper-V 系統未收到 12 月更新的派送問題，Hyper-V 與 IIS 應重掃更新。來源：<a href="https://searchandshield.com/news/omaha-douglas-county-cyberattack">事件彙整</a></li>
+<li><strong>Casio／Yotpo 供應商外洩</strong>：評論供應商 Yotpo 遭入侵，Casio 日本、美國、英國網店合計 1,350,867 筆紀錄（非人數）可能外洩，含姓名、電郵、電話，不含信用卡與帳號密碼；Casio 自身系統未發現入侵，已停用 Yotpo 收集。來源：<a href="https://hol.org/blog/casio-yotpo-supplier-breach">Casio 公告彙整</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>PaperCut AI 輔助零日攻擊</strong>：見今日必修第 1 項；廠商稱自動化機器人在修補發布後 24–48 小時內即可反推並武器化，因此提前公告發布時間讓客戶預排升級窗口。</li>
+<li><strong>Zscaler Android 惡意程式報告</strong>：2025 年 9 月至 2026 年 8 月其雲端阻擋近 2,200 萬次 Android 惡意程式交易，金融詐騙類年增 176.5%；PromptSpy 以 Gemini 解讀畫面決定點擊、BTMOB 查詢可用 AI 模型、數百個 AI 生成網頁散布惡意 APK 且藏提示注入。檢查 Accessibility 權限與 Play Protect。來源：<a href="https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/">Help Net Security</a>、<a href="https://www.zscaler.com/blogs/security-research/threatlabz-2026-mobile-report-how-ai-reshaping-android-malware">Zscaler ThreatLabz</a></li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li><strong>DNSSEC 快取汙染研究（Unit 42，12 月 22 日報告、iThome 12 月 24 日報導）</strong>：BIND、Knot Resolver、PowerDNS Recursor 曾把偽造回應標記為已驗證，Unbound 變體亦回傳偽造資料；修補已於 7 月發布（BIND 9.20.26／9.21.24、Unbound 1.25.2、Knot 6.4.1、PowerDNS 5.2.12／5.3.9／5.4.4），未傳已遭利用。仍在舊版的解析器應升級。來源：<a href="https://www.ithome.com.tw/news/181646">iThome</a>、<a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html">The Hacker News</a></li>
+<li>查核缺口：CISA KEV 目錄最新仍為 12 月 23 日版，12 月 24 日未查得新增；TWCERT/CC 未查得 12 月 24 日新警訊（最新為 12 月 22 日）。</li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>對外 PaperCut NG／MF 立即阻斷網際網路存取，清查入侵跡象，預排台北 12 月 29 日 07:00 升級。</li>
+<li>Forgejo 升 17.0.5／15.0.15 並輪替 Actions 密鑰；Movable Type 升 9.3.3／9.0.13／8.8.9，12 月 26 日 KEV 期限前完成。</li>
+<li>ServiceNow 與 Apple KEV 今天到期：修補並鑑識，iPhone／iPad 升 27.3.1。</li>
+<li>MongoDB Ops Manager 升 8.0.29／9.0.3 或關閉自助註冊；IBM Verify Access 升 10.0.9.5／11.0.4；Windows SMB 依 RDMA 有無選緩解。</li>
+<li>Hyper-V 與 IIS 重掃 12 月更新；台灣民眾慎防冒充診所、衛福部與好市多的詐騙訊息。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>BleepingComputer：<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/</a></li>
+<li>JVN：<a href="https://jvn.jp/en/jp/JVN87281170/">https://jvn.jp/en/jp/JVN87281170/</a></li>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/ahel/202612240361.aspx">https://www.cna.com.tw/news/ahel/202612240361.aspx</a></li>
+<li>SecurityWeek：<a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/">https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，引用前請查核各來源原文。</footer>
+</div></body></html>
