@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-26</title>
+<meta name="description" content="2026-12-26 資安日報：Adminer 未登入 RCE、anacron 後門、wolfSSL 無 CVE 繞過，Movable Type 與 CatDV KEV 今日到期；台灣診所個資聲稱更新。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-26"/>
+<meta property="og:description" content="今日必修：Adminer 換 6.3.4、anacron 更新、KEV 今天到期。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-26/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-26/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-26（星期六）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：供應鏈信任連環出事——Adminer 未登入 RCE、anacron 後門與 wolfSSL 無 CVE 的驗證繞過同日揭露，ZeroTier 託管金鑰可能外洩；Movable Type 與 CatDV 的 KEV 期限就是今天。最急的一件：對外 Adminer 立即換成 6.3.4 並確認容器內版本。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>Adminer GHSA-ppcf-545x-q33p（CVSS 9.8，尚無 CVE，PoC 已公開，未傳已遭利用）</strong>：6.3.3 以前（含 5.x、5.x 無修補版）未登入者可經登入頁在伺服器執行程式碼，條件含 pdo_pgsql 驅動、伺服器可對外連線、可執行暫存目錄與 OpenSSL 3.x 引擎。換成 6.3.4 單檔並清查改名舊檔；官方 Docker latest 12 月 25 日下午仍指向受影響的 6.3.2，拉取後須確認容器內版本。同版另修 GHSA-g58q-jvwr-x3pg（CVSS 8.0）。來源：<a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">The Hacker News</a></li>
+<li><strong>anacron 後門 CVE-2026-159651（CVSS 3.1 7.0，未傳已遭利用）</strong>：Google Security 12 月 24 日揭露 Debian anacron 套件 2.3-46 至 2.3-53 藏有後門，符合特定雜湊的暫存檔可由排程以 root 執行；波及 Ubuntu 26.10、Kali 與 Debian testing／unstable，Debian 12／13 與 Ubuntu LTS 不受影響。升 2.3-53.1（Ubuntu 26.10 為 2.3-50ubuntu1.1）。來源：<a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor">Tenable FAQ</a></li>
+<li><strong>wolfSSL 三項用戶端憑證驗證繞過（研究員評 CVSS 3.1 9.1、無 CVE，未傳已遭利用）</strong>：12 月 25 日 oss-security 揭露，皆以 nginx 1.28.1 加 wolfSSL 與 ssl_verify_client on 重現；客戶端送來的 CA 可留在信任庫（4.2.0–5.9.4，5.9.6 修復）、伺服器鏈憑證被當信任 CA 與 TLS 1.3 恢復工作階段未驗私鑰（皆 5.9.4 修復）。用於 mTLS 者升 5.9.6、重建並完整重啟服務。來源：<a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html">The Hacker News</a>、<a href="https://seclists.org/oss-sec/2026/q4/1329">oss-security 原文</a></li>
+<li><strong>KEV 今天到期（更新）</strong>：Movable Type CVE-2026-125615／144980 與 Quantum CatDV CVE-2026-156441／156442 均已遭利用，CISA 期限 12 月 26 日，目錄最新仍為 12 月 23 日版、12 月 25 日無新增。Movable Type 升 9.3.3／9.0.13／8.8.9，CatDV 升 10.8.1；升級不會移除陌生管理員與已寫入檔案，須一併清查鑑識。來源：<a href="https://runbooklabhq.com/news/threats-vulnerabilities-this-week-2026-12-25/">KEV 目錄彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>診所病患個資聲稱更新（未證實）</strong>：賣家聲稱 99 個資料庫、逾 422 萬筆仍屬暗網主張。衛福部部長石崇良 12 月 25 日表示已通知國內電子病歷與醫療資訊廠商啟動內部安全性掃描，截至受訪尚未接獲外洩通報；資訊處稱該論壇曾多次拼湊假資料，官方清查系統痕跡並比對樣本。下一步從主要供應商推動診所雲端聯防，已有 2,000 多家加入。來源：<a href="https://www.cna.com.tw/news/ahel/202612250124.aspx">中央社</a>、<a href="https://news.ltn.com.tw/news/life/breakingnews/5683366">自由時報</a></li>
+<li>查核缺口：未查得 TWCERT/CC 12 月 25 日新警訊原文，不列主張。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>ZeroTier 託管控制器金鑰可能外洩</strong>：12 月 18–22 日未授權存取內部網路、資料庫與有限帳務資料，可能觸及程式碼儲存庫與託管控制器金鑰；官方無法確認金鑰是否被取走，無證據顯示已被使用。建議新建網路遷移全部裝置、重設 MFA、清查陌生裝置與管理員；公告後新建網路使用新金鑰。來源：<a href="https://cyberinsider.com/zerotier-data-breach-network-security/">CyberInsider</a></li>
+<li><strong>新加坡 NHG Health 約 110 萬人資料遭存取</strong>：8–9 月三度未授權存取外部雲端 CRM，含姓名、聯絡方式、身分證號、年齡與慢性病行政代碼；病歷、信用卡與銀行資料在其他系統未受影響，官方稱尚無下載或外送證據，12 月 22 日檢查時發現。衛生部長推測可能使用 AI 工具，屬其研判、非鑑識結論。來源：<a href="https://www.straitstimes.com/singapore/personal-info-of-1-1m-people-accessed-in-cyberbreach-of-nhg-healths-customer-management-system">Straits Times</a></li>
+<li><strong>法國 CCIJP 記者證資料外洩（更新）</strong>：委員會證實 156,839 個帳號受影響，含姓名、照片、住址、電話與出生資料，HIBP 12 月 24 日收錄 84,944 個不重複電郵；19 歲嫌疑人已逮捕，平台待資安稽核完成前維持關閉。來源：<a href="https://frenchbreaches.com/en/alertes/ccijp-hack-press-card-data-leak-journalists-mxx3vbw8s4n1ardpstg">FrenchBreaches</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Lazarus BLINDINGCAN 全面重寫</strong>：Gen Digital 12 月 23 日報告，11 月日本主機入侵，搭配 ChromElevator 與自製工具取得 Chrome／Edge App-Bound Encryption 金鑰，可離線解密密碼與 Cookie；另見日本第二台與菲律賓主機，初始入口未知。限制瀏覽器儲存密碼，獵捕使用者目錄 DLL 側載。來源：<a href="https://securityreview.com/news/gen-links-rewritten-blindingcan-backdoor-to-lazarus-intrusion-in-japan">SecurityReview</a></li>
+<li><strong>Eclipse Adoptium 簽章金鑰外洩</strong>：12 月 24 日 CI 密鑰被印入公開 GitHub Actions 日誌，Temurin 17 Linux x64 下載連結一度被改指向外部主機約 4 分鐘並以真金鑰簽署；官方稱已輪替密鑰，12 月 25 日下載 API 恢復，研究者未發現發行檔遭竄改，是否曾對外提供改版清單未證實。驗證下載 SHA-256。來源：<a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html">The Hacker News</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li><strong>無 CVE 的修補盲點</strong>：Adminer 與 wolfSSL 同日示範只追 CVE 的掃描會漏掉已公開 PoC 的 9.8 與 mTLS 繞過；資產清單應記錄元件版本與公告管道，不只 CVE 編號。</li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>對外 Adminer 換 6.3.4 並確認容器內版本，清查改名舊檔。</li>
+<li>Movable Type 與 CatDV 今天完成 KEV 修補並清查陌生管理員。</li>
+<li>Ubuntu 26.10／Kali／Debian testing 更新 anacron；wolfSSL mTLS 升 5.9.6 並重啟。</li>
+<li>ZeroTier 託管網路重建並重設 MFA；Temurin 下載驗證 SHA-256。</li>
+<li>PaperCut 對外伺服器維持阻斷，預排台北 12 月 29 日 07:00 修補。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>The Hacker News Adminer：<a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</a></li>
+<li>Tenable anacron FAQ：<a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor">https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor</a></li>
+<li>中央社診所個資更新：<a href="https://www.cna.com.tw/news/ahel/202612250124.aspx">https://www.cna.com.tw/news/ahel/202612250124.aspx</a></li>
+<li>CyberInsider ZeroTier：<a href="https://cyberinsider.com/zerotier-data-breach-network-security/">https://cyberinsider.com/zerotier-data-breach-network-security/</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer>
+</div></body></html>
