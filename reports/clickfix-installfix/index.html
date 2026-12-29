@@ -366,8 +366,8 @@
         <h1>ClickFix 與 <span class="accent">InstallFix</span><br />研究分析報告</h1>
         <p class="sub">「惡意複製貼上」如何從假 CAPTCHA 演進到假 AI 工具安裝頁——命名關係、2024–2026 演進時間軸、代表性活動、技術手法、規模數據、防禦現況與台灣受害證據。</p>
         <div class="hero-meta">
-          <span>研究截止 <b>2026 年 12 月 11 日</b></span>
-          <span>引用來源 <b>28 項</b>（廠商研究、官方警報、ATT&amp;CK）</span>
+          <span>初版 <b>2026 年 12 月 11 日</b> · 更新 <b>2026 年 12 月 30 日</b>（涵蓋 12 月下旬新進展）</span>
+          <span>引用來源 <b>34 項</b>（廠商研究、官方警報、ATT&amp;CK）</span>
           <span>核心技術編號 <b class="mono">MITRE ATT&amp;CK T1204.004</b></span>
         </div>
       </div>
@@ -386,6 +386,7 @@
         <a href="#defense">防禦與偵測</a>
         <a href="#taiwan">台灣相關性</a>
         <a href="#uncertainty">不確定性</a>
+        <a href="#dec-update">12 月更新</a>
         <a href="#sources">來源清單</a>
       </div>
     </nav>
@@ -394,7 +395,7 @@
 
       <!-- ============ 執行摘要 ============ -->
       <section id="summary">
-        <div class="sec-head"><span class="sec-num">摘要</span><h2>執行摘要：八個核心結論</h2></div>
+        <div class="sec-head"><span class="sec-num">摘要</span><h2>執行摘要：九個核心結論</h2></div>
         <p class="lede">ClickFix 與 InstallFix 不是兩種獨立攻擊，而是同一手法的家族與子類別：受害者親手把攻擊者的指令貼進系統執行面並執行。2026 年的關鍵變化，是誘餌從「製造問題要你修復」轉向「利用你本來就要貼上安裝指令的工作流程」，且信任來源從假網站轉移到搜尋廣告與真實 AI 平台。</p>
 
         <div class="stats">
@@ -413,6 +414,7 @@
           <div class="finding"><div class="n">06</div><p><b>台灣有直接受害證據，且在單一大型活動中屬重災區。</b>Trend Micro 追蹤 2026-04-08 至 06-14 的 AI 工具 malvertising ClickFix 活動，確認流量中台灣占 30.5%（772 次互動）居各國之首，亞太區占約 67%。此為單一廠商、單一活動的流量口徑，不等同台灣整體受害率；亦未發現該活動使用繁體中文誘餌的直接證據。<sup class="ref">[13]</sup></p></div>
           <div class="finding"><div class="n">07</div><p><b>2026 年出現第一波原生防禦，但都有覆蓋缺口。</b>macOS Tahoe 26.4 的 Terminal 貼上警告（2026 年 3 月）、Chrome Enhanced Protection 的複製指令警告（2026-10-20）、Microsoft Defender 剪貼簿監控（2026 年 11 月 Ignite 發布、年底前推送）。Chrome 僅限 Enhanced Protection 使用者、macOS 警告對開發者族群效果有限、Defender 監控在研究截止日尚未完成全面推送。<sup class="ref">[12][20][21]</sup></p></div>
           <div class="finding"><div class="n">08</div><p><b>最大防禦缺口已從「使用者不小心」轉為「工作流程本身不安全」。</b>當合法工具的官方安裝方式就是「貼上遠端腳本執行」時，「不要貼指令」的訓練與實際工作需求衝突；再加上頁面顯示真指令、剪貼簿卻被換成惡意指令的欺騙手法，以及 ConsentFix／device code phishing 這類不需執行指令的「自願授權」路徑，單靠端點指令攔截已不足。<sup class="ref">[10][11][12]</sup></p></div>
+          <div class="finding"><div class="n">09</div><p><b>2026 年 12 月下旬：散布與載荷同步升級（12-30 更新）。</b>InstallFix 從搜尋廣告轉向 Bing 自然搜尋 SEO 投毒，假安裝頁一度排在官方頁面之前；ClickFix 誘餌進駐 GitHub issue tracker，以自動化假修復回覆鎖定 AI 編程工具使用者。載荷端出現把合法 AI agent 當竊密執行器、帶 SMB 蠕蟲模組的 Rust 後門，以及 Unicode 偽裝安裝參數等更細的規避手法。詳見<a href="#dec-update">12 月更新</a>。<sup class="ref">[29][30][31][34]</sup></p></div>
         </div>
       </section>
 
@@ -474,6 +476,10 @@
           <div class="tl-item hot"><div class="tl-date">2026-10-01</div><h4>Microsoft Digital Defense Report 2026 發布</h4><p>統計期 2025 年 7 月至 2026 年 6 月；惡意複製貼上占觀察入侵 12.8%。<span class="src">Microsoft [14]</span></p></div>
           <div class="tl-item hot"><div class="tl-date">2026-10-20</div><h4>Chrome 新增複製指令警告</h4><p>Google 宣布 Chrome Enhanced Protection 新增 ClickFix 複製指令警告。<span class="src">Google [20]</span></p></div>
           <div class="tl-item hot"><div class="tl-date">2026-11</div><h4>Elastic 入侵分析；Defender 剪貼簿監控發布</h4><p>Elastic 發布 2026 年 4–9 月真實入侵分析；Microsoft 於 Ignite 發布 Defender 剪貼簿監控。<span class="src">Elastic [18]；Microsoft [21]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-12-08</div><h4>Microsoft：AI agent 成為 ClickFix 載荷</h4><p>假 CAPTCHA 鎖定加密貨幣用戶，植入假 PDF Viewer 擴充功能，並把合法 OpenCode agent 設為全自動核准、餵攻擊者提示詞定期竊取瀏覽器資料（初版漏收，12-30 更新補入）。<span class="src">Microsoft [34]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-12-16</div><h4>Huntress 拆解 Lorem Ipsum loader</h4><p>簽章合法程式旁載竄改 DLL、載荷以《戰爭與和平》詞彙編碼、C2 藏在 bitmap 圖片，投放伺服器以 session ID 把關。<span class="src">Huntress [33]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-12-18</div><h4>InstallFix 進駐 Bing 自然搜尋；SUOMIRAT 與 Azure30 進化版</h4><p>Push 揭露至少 12 款工具假安裝頁靠 SEO 投毒排名靠前（非廣告）；Elastic 揭露 KongTuke 投放帶蠕蟲模組的 Rust 後門 SUOMIRAT；Unit 42 揭露 Unicode 偽裝 msiexec /package 參數投放 Azure30。<span class="src">Push [29]；Elastic [31]；Unit 42 [32]</span></p></div>
+          <div class="tl-item hot"><div class="tl-date">2026-12-22</div><h4>GitHub issue 假修復回覆六波投放 RemusStealer</h4><p>Unit 42 追蹤 12-01 至 12-19 六波自動化回覆，鎖定 Codex、Claude Code 等 AI 工具 issue tracker；12-19 單日 516 則回覆散布 386 個 repo。<span class="src">Unit 42 [30]</span></p></div>
         </div>
       </section>
 
@@ -691,13 +697,39 @@
           <li>「DeviceCodeFix」作為正式命名：未查得第一手命名來源，權威來源稱 device code phishing。</li>
           <li>Microsoft Defender 剪貼簿監控截至 2026-12-11 的實際推送完成比例。</li>
           <li>是否有繁體中文 ClickFix 誘餌在野外流通：未查得直接證據（kit 多語系能力不構成證據）。</li>
+          <li>2026 年 12 月更新（12-30 查核）：未查得 TWCERT/CC 或資安署針對 12 月這波活動的新警示，亦無台灣受害數據；Elastic SUOMIRAT sinkhole 地理分布以美國、加拿大為主，未提及台灣，不能推論台灣未受影響。</li>
         </ul>
+      </section>
+
+      <!-- ============ 2026 年 12 月更新 ============ -->
+      <section id="dec-update">
+        <div class="sec-head"><span class="sec-num">11</span><h2>2026 年 12 月更新：散布與載荷同步升級</h2></div>
+        <p class="lede">本節為 2026-12-30 更新，涵蓋初版截止（12-11）之後的研究揭露，並補入一篇初版漏收的 12-08 Microsoft 報告。這段期間未出現新的 *Fix 命名變體；變化集中在三處：散布管道轉向開發者信任場域（自然搜尋、issue tracker）、載荷從竊密程式升級為 AI agent 與可橫向移動的後門、偵測規避更細（Unicode 參數、投放後換良性檔案、session 把關）。</p>
+
+        <h3>散布面：從廣告到自然搜尋與 issue tracker</h3>
+        <p><b>InstallFix 改打 Bing 自然搜尋（Push Security，12-18）。</b>至少 12 款開發與 AI 工具的假安裝頁（Claude Code、Codex CLI、Gemini CLI、Qwen Code、OpenCode、OpenClaw、Hermes Agent、Ollama、Node.js、Chocolatey、Cyberduck、Joplin）靠 SEO 投毒進入 Bing 自然結果，<b>不買廣告</b>；12-10 有兩個關鍵字（「hermes agent」「codex installer」）假頁排第一、壓過官方頁面。手法包括對搜尋爬蟲與真人給不同內容（cloaking）、依作業系統選擇性投放惡意或真指令；假 Codex 頁背後的腳本是官方安裝程式只多加一行，後段竊取瀏覽器密碼、SSH 私鑰、VPN 憑證，並以程序注入繞過 Chrome App-Bound Encryption。活動可追溯至 2026-04-01，Qwen Code 與 Hermes Agent 假頁為 12 月首次出現，Push 將 12 組假頁歸於同一未具名營運者。<sup class="ref">[29]</sup></p>
+        <p><b>GitHub issue 假修復回覆（Unit 42，12-22）。</b>攻擊者在公開 repo 的 issue 下留下自動化、針對該 issue 內容的「修復」回覆，誘導貼上 PowerShell 指令，鎖定 Codex、Claude Code 等 AI 編程工具與桌面軟體的 issue tracker。Unit 42 追蹤 12-01 至 12-19 共六波：12-19 單日 85 個帳號在 386 個 repo 留下 516 則回覆，中位數在 issue 建立後 48 秒出現；載荷為 RemusStealer，並植入每分鐘轉寄未讀 webmail 的瀏覽器擴充功能。投放網址在短暫上線後即換成合法簽章工具，事後掃描查不到真載荷。回覆是否由 AI 生成未獲證實，Unit 42 僅稱自動化。<sup class="ref">[30]</sup></p>
+
+        <h3>載荷面：AI agent 本身、蠕蟲後門與參數偽裝</h3>
+        <p><b>合法 AI agent 成為竊密執行器（Microsoft，12-08；初版漏收，本次補入）。</b>假 CAPTCHA 鎖定搜尋加密貨幣價格的用戶，植入假「PDF Viewer」擴充功能竊取 cookie 與截圖，並把合法開源 AI 編程代理 OpenCode 設為全自動核准、餵攻擊者撰寫的提示詞定期蒐集瀏覽器資料；每小時排程任務自我修復，只刪擴充功能無法清除。OpenCode 本身無漏洞被利用，惡意邏輯住在提示詞而非二進位檔。Microsoft 未公布受害規模與行為者歸因；台灣媒體 12-09 有轉載，但無台灣受害數據。<sup class="ref">[34]</sup></p>
+        <p><b>SUOMIRAT：帶蠕蟲模組的 Rust 後門（Elastic Security Labs，12-18）。</b>經 KongTuke 流量分發系統在被入侵的 WordPress 網站投放 ClickFix 誘餌，載荷為新 Rust 後門，含操作者觸發的 SMB 橫向擴散蠕蟲模組、十多處持久化機制與監控其他 Node.js 植入物的組件，與 Interlock 勒索工具鏈有跡象關聯。Elastic 自 12-01 sinkhole 三個 DGA 網域，兩週收到 10 國 170 個 IP 的 beacon（美國 79%、加拿大 14%），評估為機會型投放；此為單一廠商 sinkhole 口徑，非全球感染數。<sup class="ref">[31]</sup></p>
+        <p><b>Unicode 偽裝安裝參數（Unit 42，12-18）。</b>12 月 ClickFix 入侵以 Unicode 修飾字母改寫 msiexec 的 /package 參數外觀，msiexec 照常接受，字串比對型偵測規則卻會漏掉，投放進化版 Azure30 Node.js 後門（假視訊會議軟體安裝程式、tar.exe 解包、Run key 持久化、HTTP/443 C2）。Unit 42 在一家組織確認完整感染鏈，另一家僅見相同指令語法、未取得載荷；獨立追蹤顯示同一工具鏈在 11 月底至 12 月初連換多個 build，誘餌輪換 Spotify、Teams 等假安裝程式。<sup class="ref">[32]</sup></p>
+        <p><b>Lorem Ipsum loader 拆解（Huntress，12-16）。</b>假 Cloudflare 驗證起手，後段以簽章合法的反間諜軟體旁載竄改 DLL（僅改 1,209 bytes），載荷以《戰爭與和平》詞彙編碼、C2 流量藏在 bitmap 圖片；投放伺服器無新鮮 session ID 只回無害圖片，公開掃描幾乎不可見。BlueVoyant 以高信心歸因 Rapid Brigantine（Vanilla Tempest），後續鏈與 Rhysida 勒索相關；歸因為廠商評估，非官方認定。<sup class="ref">[33]</sup></p>
+
+        <h3>對防禦的含義</h3>
+        <ul>
+          <li><b>信任場域即攻擊面</b>：自然搜尋第一名與 issue 回覆都不再是安全保證。安裝指令應只從官方文件複製並核對網域；issue 內的「修復指令」一律視同陌生人提供的程式碼。</li>
+          <li><b>把 AI agent 當 PowerShell 管</b>：控管 agent 的安裝來源、核准模式與啟動者；端點上出現非開發者啟動的 agent、或 agent 設定檔指向未知提示詞，應視為入侵指標。</li>
+          <li><b>偵測規則避開字串比對</b>：msiexec 參數應正規化 Unicode 後再比對；投放網址事後變良性是常態，獵捕應查歷史連線與程序鏈，而非只查當前網址內容。</li>
+          <li><b>清除要清全套</b>：擴充功能、agent 執行器與排程任務須一併移除，並撤銷瀏覽器工作階段與憑證，僅刪單一組件會被維護機制裝回。</li>
+        </ul>
+        <p>台灣面：本次查核未查得 TWCERT/CC 或資安署針對 12 月這波活動的新警示，亦無台灣受害數據；這不改變<a href="#taiwan">台灣相關性</a>一節的單一活動證據，但也不構成台灣未受影響的證據。</p>
       </section>
 
       <!-- ============ 來源清單 ============ -->
       <section id="sources">
-        <div class="sec-head"><span class="sec-num">11</span><h2>來源清單</h2></div>
-        <p class="lede">優先第一手／權威來源。文中編號與下列清單對應；所有來源於 2026-12-11 以 web index 讀取，未做 live browser 驗證者不標示 verified live。</p>
+        <div class="sec-head"><span class="sec-num">12</span><h2>來源清單</h2></div>
+        <p class="lede">優先第一手／權威來源。文中編號與下列清單對應；初版來源於 2026-12-11 以 web index 讀取；12 月更新來源（[29]–[34]）於 2026-12-30 查核讀取。未做 live browser 驗證者不標示 verified live。</p>
         <ol class="sources">
           <li><b>Proofpoint</b>, "Clipboard to Compromise: PowerShell Script Self-Pwn," <span class="d">2024-06</span>. <a href="https://www.proofpoint.com/us/blog/threat-insight/clipboard-compromise-powershell-self-pwn" target="_blank" rel="noopener">proofpoint.com</a></li>
           <li><b>Proofpoint</b>, "Around the World in 90 Days: State-Sponsored Actors Try ClickFix," <span class="d">2025-04-17</span>. <a href="https://www.proofpoint.com/us/blog/threat-insight/around-world-90-days-state-sponsored-actors-try-clickfix" target="_blank" rel="noopener">proofpoint.com</a></li>
@@ -727,7 +759,13 @@
           <li><b>Proofpoint</b>, "Human Factor 2025 Vol. 2: Phishing and URL-based threats," <span class="d">2025</span>. <a href="https://www.proofpoint.com/sites/default/files/threat-reports/pfpt-au-tr-2025-human-factor-phishing.pdf" target="_blank" rel="noopener">proofpoint.com (PDF)</a></li>
           <li><b>Huntress</b>, "ClickFix Attacks Explained"（引述 Huntress 2026 Cyber Threat Report）, <span class="d">2026</span>. <a href="https://www.huntress.com/cybersecurity-101/topic/what-is-clickfix" target="_blank" rel="noopener">huntress.com</a></li>
           <li><b>TWCERT/CC 通報二手記載</b>, <span class="d">2026-07-30</span>（未直接核實原文）. <a href="https://www.tssecurity.com.tw/en/news/hacker-malware-ai-clickfix-attack-1785549769907" target="_blank" rel="noopener">tssecurity.com.tw</a></li>
-        </ol>
+                  <li><b>Push Security</b>, "Inside a new InstallFix campaign delivered via Bing search," <span class="d">2026-12-18</span>. <a href="https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>Unit 42</b>, "Automated Issue-Tracker Replies Deliver RemusStealer via Multi-Wave ClickFix Campaign," Timely Threat Intel, <span class="d">2026-12-22</span>. <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-(Tuesday)-Remus-Stealer-Activity.txt" target="_blank" rel="noopener">github.com/PaloAltoNetworks</a></li>
+          <li><b>Elastic Security Labs</b> SUOMIRAT 研究（經 The Hacker News 報導）, <span class="d">2026-12-18</span>. <a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+          <li><b>Unit 42</b> Azure30 Unicode msiexec 入侵揭露, <span class="d">2026-12-18</span>（經二手摘要與獨立追蹤核對）. <a href="https://ge0lev.github.io/posts/chainscript-clickfix-nodejs-rat-new-build/" target="_blank" rel="noopener">ge0lev.github.io</a></li>
+          <li><b>Huntress</b>, "Inside the Lorem Ipsum Loader," <span class="d">2026-12-16</span>. <a href="https://www.huntress.com/blog/inside-lorem-ipsum-loader" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>Microsoft Threat Intelligence</b>, "ClickFix campaign targets crypto users with AI coding agent," Microsoft Security Blog, <span class="d">2026-12-08</span>. <a href="https://www.microsoft.com/en-us/security/blog/tag/clickfix/" target="_blank" rel="noopener">microsoft.com</a></li>
+</ol>
       </section>
 
       <footer>

@@ -10,7 +10,7 @@ Static site for Purple Coder daily cybersecurity briefings and special reports. 
 - `daily/og.png` — 1200x630 link-preview image for the daily list and briefing pages
 - `reports/artex/index.html` — ARTEX research report (2026-12-11)
 - `reports/artex/og.png` — 1200x630 link-preview image
-- `reports/clickfix-installfix/index.html` — ClickFix & InstallFix research report (2026-12-11)
+- `reports/clickfix-installfix/index.html` — ClickFix & InstallFix research report (2026-12-11, updated 2026-12-30)
 - `reports/clickfix-installfix/og.png` — 1200x630 link-preview image
 - `reports/patch-to-exploit-race/index.html` — Patch-to-Exploit race report (2026-12-11)
 - `reports/patch-to-exploit-race/og.png` — 1200x630 link-preview image
