@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-27</title>
+<meta name="description" content="2026-12-27 資安日報：Movable Type 第三項漏洞已遭利用，RSA、authentik、Solace 高分漏洞 CVE 新公開；晶豪科證實部分資料外洩，Orlando Health 確認 ARTEX 攻擊。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-27"/>
+<meta property="og:description" content="今日必修：Movable Type 更新、RSA CT-KIP RCE、authentik 雙認證繞過。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-27/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-27/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-27（星期日）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：週末 KEV 無新增，但三項高分漏洞的 CVE 紀錄剛公開、修復早已發布，只靠 CVE 掃描追蹤容易漏掉；Movable Type 第三項漏洞確認已遭利用。台灣晶豪科證實部分資料外洩、雄獅旅遊遭異常存取。最急的一件：Movable Type 升 9.3.3／9.0.13／8.8.9 並清查。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>Movable Type CVE-2026-139968（CVSS 4.0 9.3，已遭利用，更新）</strong>：Listing Framework 程式碼注入，未登入可執行任意 Perl 程式碼；Six Apart 12 月 24 日確認已見攻擊，尚未列入 KEV。影響 9.3.2／9.0.12／8.8.8 以下與 Premium 2.20 以下，Cloud Edition 已由廠商修復。升 9.3.3／9.0.13／8.8.9（Premium 另含 2.21），暫緩者限制 mt.cgi 與 mt-data-api.cgi 僅受信任 IP。來源：<a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/">SecurityWeek</a></li>
+<li><strong>RSA Authentication Manager CVE-2026-103052（CVSS 3.1 9.8，未傳利用）</strong>：CT-KIP 軟體權杖佈建服務免驗證 RCE，源於內含 Apache Axis 1.x；影響 8.9 P3、8.8 P4、8.7 SP2 P7 以前（含 Web Tier）。升 8.9 P4／8.8 P5／8.7 SP2 P8，主機、replica 與 Web Tier 都要升；暫緩者以 WAF 驗證 CT-KIP 請求或關閉 Dynamic Seed Provisioning。CVE 紀錄 12 月 25 日 23:59 UTC 公開，修復 9–11 月已釋出。來源：<a href="https://www.rescana.com/post/rsa-authentication-manager-cve-2026-103052-rsa-2026-21-ctkip-unauthenticated-rce-patch-now">Rescana</a></li>
+<li><strong>authentik CVE-2026-160086／160087（CVSS 4.0 9.3／9.4，未傳利用）</strong>：nginx forward-auth 路徑正規化差異與聯邦 JWT 僅以 username 比對的雙認證繞過，後者已出現<span class="claim">宣稱</span> exploit 的公開程式碼庫（未證實可用）。影響 2026.5.9 以前、2026.8.0–2026.8.6。升 2026.5.9／2026.8.7（server 與 outpost），並檢查帳號是否被轉成 service account，升級不會自動還原。來源：<a href="https://www.rescana.com/post/authentik-cve-2026-160087-cve-2026-160086-oauth2-proxy-authentication-bypass-upgrade-now">Rescana</a></li>
+<li><strong>Solace Event Broker CVE-2026-146900（CVSS 4.0 9.9，未傳利用）</strong>：HTTP／WebSocket web transport 未登入堆積溢位，廠商確認影響為 DoS；同服務另有一項未編 CVE 的未登入溢位，只升本 CVE 修復版仍不夠。同時修兩項的確認版為 10.26.12.15409，LTS 對應版採用前向 Solace 確認，或先停用 web transport。來源：<a href="https://www.rescana.com/post/solace-event-broker-cve-2026-146900-http-websocket-heap-buffer-overflow-upgrade-now?utm_source=feedly">Rescana</a></li>
+<li><strong>Proxmox VE 主控台漏洞（最高 CVE-2026-157312，9.9，更新）</strong>：能開啟單一容器主控台的帳號即可在主機以 root 執行指令；12 月 26 日出現<span class="claim">宣稱</span> exploit／PoC 的程式碼庫，未經獨立驗證、無實際攻擊報告。VE 9 升 spiceterm 3.4.3、vncterm 1.9.3 並關閉舊主控台工作階段；VE 8 尚無修復版，限制 VM.Console 權限與管理埠。來源：<a href="https://news.solunoxwings.com/zh/articles/proxmox-ve-console-flaws-host-root-cve-2026-157312/">彙整報導</a></li>
+<li><strong>KEV 狀態</strong>：CISA 目錄仍為 2026.12.23 版，12 月 26、27 日無新增，12 月 27、28 日無到期；下一批 12 月 30 日到期 4 則（Liferay CVE-2024-25608、Chromium CVE-2024-3157、Grafana CVE-2025-4123、Adobe AEM CVE-2025-54249）。來源：<a href="https://www.dailyciso.com/kev">KEV 目錄彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>晶豪科（3006）部分資料外洩（已證實）</strong>：12 月 26 日重訊證實部分資訊系統遭攻擊、部分資料涉及外洩，內容與人數未公布，初步評估營運與財務無重大影響。暗網監控帳號<span class="claim">宣稱</span>勒索組織 Qilin 12 月 25 日將其列上外洩網站，僅有名稱與網址、無樣本，公司未指名組織，歸因未證實。合作夥伴留意假冒釣魚信與匯款帳戶變更詐騙。來源：<a href="https://www.cna.com.tw/news/afe/202612260127.aspx">中央社</a></li>
+<li><strong>雄獅旅遊（2731）系統遭異常存取</strong>：資安團隊 12 月 24 日偵測、12 月 26 日重訊，已控管並通報主管機關，行程服務正常；受影響系統與旅客個資是否外洩、人數未交代，不能推定已外洩或未外洩。接獲自稱客服要求操作 ATM 或提供帳戶資料，先掛斷再以官方客服或 165 查證。來源：<a href="https://www.businesstoday.com.tw/article/category/183027/post/202612260009/">今周刊</a></li>
+<li><strong>非約定轉帳簡訊 OTP 退場倒數</strong>：金管會預計 2027 年第 1 季底前逐步淘汰網銀／行動銀行非約定轉帳簡訊 OTP，改採 FIDO 生物辨識等驗證；8 家公股銀已陸續上路生物辨識、搖一搖、按壓音量鍵等輔助驗證。提前確認生物辨識可用並完成裝置綁定；驗證方式改變屬政策調整，勿因此安裝不明 App。來源：<a href="https://www.cna.com.tw/news/aie/202612260025.aspx">中央社</a></li>
+<li>查核缺口：TWCERT/CC 最新警訊為 12 月 22 日、資安署最新新聞稿為 12 月 24 日，本時段無新警訊。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Orlando Health 確認 ARTEX AI 攻擊（已證實）</strong>：12 月 20 日起部分 IT 系統主動下線，院方 12 月 26 日稱相信攻擊已受控，驗證後逐步恢復含 Epic 電子病歷的系統；MyChart 部分恢復，預約、繳費、續藥仍不可用。入侵途徑與資料是否被存取未公布。來源：<a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">BleepingComputer</a></li>
+<li><strong>Coinbase 存款處理漏洞遭利用（已證實）</strong>：12 月 25 日漏洞遭利用、公司資金被盜，漏洞已修補，公司稱客戶資金未受影響、未公布金額。鏈上研究者估計約 40 個錢包提領逾 8,600 萬美元（第三方估計、非公司證實），約 604,095 USDC 轉入 Bybit 已協調凍結。來源：<a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/">BleepingComputer</a></li>
+<li><strong>Blackboard LMS 全球下線（已證實）</strong>：12 月 26 日調查資安事件、預防性下線，稱受影響為孤立的一小部分客戶，但全面維持不可用至少再 24 小時；成因與使用者資料是否被存取未明，不能寫成資料外洩。來源：<a href="https://status.blackboard.com/incidents/c35ypdd8l8zq">Blackboard 狀態頁</a></li>
+<li><strong>加拿大 Rogers 客戶資料遭第三方存取（已證實）</strong>：部分網路與電視客戶姓名、地址、email、電話與帳號號碼可能遭存取，信用卡、出生日期、密碼未受影響，人數未公布。來源：<a href="https://www.reuters.com/legal/litigation/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-2026-12-26/">Reuters</a></li>
+<li><strong>義大利 Nexi 約 4.2 萬筆交易卡資料外洩（已證實）</strong>：12 月 10 日偵測未授權存取，少數含 CVV；約 4.2 萬筆為交易筆數、非人數，已通知支付組織與客戶並通報資料保護機關。來源：<a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html">The Hacker News</a></li>
+<li><strong>澳洲 Supré 結帳頁 WebRTC 側錄</strong>：11 月 10 日至 12 月 24 日側錄程式經第三方腳本散布，逾 3.2 萬名客戶卡資料可能被竊（公司揭露口徑），已移除。電商盤點結帳頁第三方腳本與 GTM 容器、監控異常 WebRTC 連線。來源：<a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html">The Hacker News</a></li>
+<li><strong>勒索組織 Redwire <span class="claim">聲稱</span>竊取美國醫療保險資料（未證實）</strong>：<span class="claim">聲稱</span>持有 Blue Cross Blue Shield of North Dakota 逾 300 萬筆、Kansas City 逾 88 萬筆等紀錄，<span class="claim">聲稱</span>公布期限 12 月 28 日 20:03 UTC；各機構均未證實，數字全為攻擊者<span class="claim">聲稱</span>。來源：<a href="https://qpulse.quasarcybertech.com/news/11848/redwire-ransomware-group-claims-breach-of-blue-cross-and-blue-shield-of-kansas-city">Quasar Cyber Tech</a></li>
+<li><strong>日本 Mynaportal 相關系統約 30 萬人個資可能外洩（官方 12 月 25 日公告）</strong>：地方政府線上申請與法人設立一站式服務 12 月 19 日遭未授權存取，未完成申請資料約 30 萬人，其中約 9,000 筆 My Number、約 11,000 筆帳戶號碼；尚未確認二次損害。來源：<a href="https://www.digital.go.jp/en/press/20261225_01">日本數位廳</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>ARTEX 落地醫療現場</strong>：Orlando Health 是院方自行確認 ARTEX 攻擊並主動下線系統的案例，假期期間舊系統盤點、零信任與紙本備援流程直接決定恢復速度；資料是否外洩仍未公布，不可推定。</li>
+<li><strong>第三方腳本側錄進化</strong>：Supré 案的 KghRtc／QuickFetch 經無障礙小工具、同意橫幅與惡意 GTM 容器散布，以 WebRTC 通道外送卡資料、不出現在一般網頁紀錄；結帳頁腳本清單與變更監控是防線。</li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li><strong>SANS ISC Wireshark 分布統計技巧</strong>（12 月 25 日日誌）：工具技巧而非威脅事件，適合假期值班快速判讀封包分布。來源：<a href="https://isc.sans.edu/diary/33654">SANS ISC</a></li>
+<li><strong>CVE 公開時間差</strong>：RSA、authentik、Solace 三案修復早於 CVE 紀錄公開數週，只訂閱 CVE 的掃描與 SLA 計時會系統性遲到；資產清單應同時追廠商公告管道。</li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>Movable Type 升 9.3.3／9.0.13／8.8.9（Premium 2.21）並清查，暫緩者限制管理介面 IP。</li>
+<li>RSA Authentication Manager 與 authentik 全節點升級，authentik 檢查 service account 異常。</li>
+<li>Solace 停用 web transport 或升同時修兩項的確認版；Proxmox VE 9 更新主控台套件、VE 8 限縮權限。</li>
+<li>晶豪科與雄獅旅遊合作夥伴／旅客防範冒充詐騙，匯款變更第二管道確認。</li>
+<li>PaperCut 對外伺服器維持阻斷，預排台北 12 月 29 日 07:00 修補；KEV 12 月 30 日到期 4 則先排程。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>SecurityWeek Movable Type：<a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/">https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/</a></li>
+<li>中央社晶豪科：<a href="https://www.cna.com.tw/news/afe/202612260127.aspx">https://www.cna.com.tw/news/afe/202612260127.aspx</a></li>
+<li>BleepingComputer Orlando Health：<a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/</a></li>
+<li>BleepingComputer Coinbase：<a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/">https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer>
+</div></body></html>

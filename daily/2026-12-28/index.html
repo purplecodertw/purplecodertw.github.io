@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-28</title>
+<meta name="description" content="2026-12-28 資安日報：PaperCut 已遭利用漏洞修補明晨釋出、今天先斷對外連線；Argo CD 兩項 CVSS 9.9；華邦電公告部分資訊系統遭未經授權存取。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-28"/>
+<meta property="og:description" content="今日必修：PaperCut 明晨修補先斷網、Argo CD 雙 9.9、KEV 12/30 到期四則。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-28/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-28/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-28（星期一）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：PaperCut 已遭利用漏洞修補明晨釋出、今天先斷對外連線；Argo CD 兩項 CVSS 9.9 修補已出卻可能被掃描器漏掉。台灣華邦電凌晨公告部分資訊系統遭未經授權存取。最急的一件：PaperCut 對外伺服器下線或封鎖入站，預約明晨維護窗口。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>PaperCut NG／MF（尚無 CVE，已遭針對性利用，更新）</strong>：AI 輔助多步驟攻擊鎖定對外伺服器，26.0.7／25.0.14 仍受影響；Hive、Pocket、Mobility Print、Print Deploy 不受影響。修補 26.0.8／25.0.15 台北時間 12 月 29 日 07:00（12 月 28 日 23:00 UTC）釋出，24 版以前不回補、先升 26 版。今天先阻斷網際網路存取（含反向代理），清查陌生管理員、lib-ext 外掛檔與 server.log 異常。來源：<a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">PaperCut 官方預告</a></li>
+<li><strong>Argo CD CVE-2026-159562／159564（CVSS 3.1 9.9、CVSS 4.0 9.4，未傳已遭利用）</strong>：被追蹤儲存庫提交指向 clone 內 .git 的符號連結可覆寫 .git/HEAD，下次 fetch 執行提交的 Git 設定命令；Kustomize helmCharts releaseName 參數注入，具 applications,get 權限者即可在共用 repo-server 執行命令、無需 sync。修補版 3.4.19／3.5.13／3.6.7 已於 12 月 15 日發布，CVE 紀錄 12 月 24 日才公布，只追 CVE 的掃描器可能沉默；2.x 與 3.0–3.3 無回補版。暫不能升者先設 safe.bareRepository=explicit 並移除 --enable-helm。來源：<a href="https://www.ryuslog.com/blog/argo-cd-cve-2026-159562-cve-2026-159564-symlink-git-helm-releasename-repo-server-rce">查核整理</a></li>
+<li><strong>CISA KEV 狀態</strong>：12 月 24–27 日無新增，下一批期限 12 月 30 日共 4 則已遭利用漏洞（Liferay CVE-2024-25608、Chromium CVE-2024-3157、Grafana CVE-2025-4123、Adobe AEM CVE-2025-54249），今天先盤點、週三前清倉。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 目錄</a></li>
+<li><strong>Nextworld ScanWorkX 三項未登入漏洞（CVE-2026-113805 最高 9.3，未傳利用）</strong>：Rapid7 12 月 22 日揭露，TCP 20001 埠未登入即可經 .NET BinaryFormatter 反序列化以服務帳號執行程式碼，另可任意寫文字檔與列目錄；影響 7.13.0.1 以前，廠商已協調發布修補（版本號未公開，須向廠商確認）。限制 20001 埠存取範圍並確認修補到位。來源：<a href="https://advisories.perceptivesecurity.com/advisory/6140-rapid7-discloses-unauthenticated-rce-and-file-write-flaws-in">彙整整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>華邦電（2344）部分資訊系統遭未經授權存取（已證實）</strong>：12 月 28 日凌晨重訊，已隔離受影響系統、啟動調查與鑑識；資料是否外洩與影響範圍仍在調查，公司稱目前無重大營運或財務影響。合作夥伴留意異常帳號活動與冒充往來郵件。來源：<a href="https://www.cmmedia.com.tw/home/articles/64648">信傳媒</a></li>
+<li><strong>資安署 AI 聯防（中央社 12 月 27 日專訪）</strong>：10–11 月政府資安通報較去年同期增 2 倍、逾半與 AI 攻擊有關；數發部已取得 Anthropic、OpenAI、Google、Microsoft 模型資源，並以國網中心算力建本土 AI 原始碼檢測，目標明年 6 月底前完成 300 個政府系統檢測，明年起要求服務多個機關或具高權限的委外廠商做 AI 原始碼檢測。來源：<a href="https://www.cna.com.tw/news/afe/202612270027.aspx">中央社</a></li>
+<li><strong>台灣今年公開揭露資安事件截至 12 月 27 日共 281 起（ICSDA 統計）</strong>：下半年月均為上半年 3.3 倍，79 起確認資料遭讀取或擷取、134 起調查中；電子與半導體業 62 起居冠。來源：<a href="https://news.nextapple.com/finance/20261227/F0C7F7FD916C9CB73FBBCD0B6DD2EFC4">壹蘋新聞網</a></li>
+<li>查核缺口：未查得 TWCERT/CC 12 月 27 日新警訊（最新為 12 月 22 日）。另勒索組織 gunra <span class="claim">聲稱</span>攻擊台灣 W&amp;B Technology Ltd.（12 月 27 日外洩網站紀錄，未經公司證實，僅列觀察）。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Vodafone UK 少於 25,000 名客戶資料可能被存取（已證實）</strong>：12 月 22 日發現未經授權存取並下線受影響系統，12 月 27 日通知客戶；聯絡資料、銀行帳號與 sort code、部分支付卡資料可能被存取，PIN、網銀登入與密碼未涉入，已通報 ICO。來源：<a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/">BleepingComputer</a></li>
+<li><strong>韓國延世大學兩月內第二次外洩（已證實）</strong>：12 月 24 日 10:51–13:06 外部人士異常存取官網與 Yonsei Portal，部分成員居民登記號碼、銀行帳號、學號／員工編號、聯絡與學籍／任職資料外洩，人數未公布；10 月同校已外洩約 1 萬人資料。來源：<a href="https://news.sbs.co.kr/english/article.do?news_id=N1008911175">SBS</a></li>
+<li><strong>Blackboard LMS 更新（已證實未經授權存取）</strong>：12 月 27 日美東 13:06 稱初步調查完成、修復近尾聲，預計當天稍晚起分批恢復，多數客戶 24–36 小時內可用；部分客戶須先改設定。學生與教職員資料是否被存取仍未公布。來源：<a href="https://growthengineer.ai/news/blackboard-takes-lms-offline-to-investigate-security-incident">彙整整理</a></li>
+<li><strong>日本郵政銀行國際匯款系統外洩（已證實）</strong>：可能影響多達 45,000 名匯款客戶，海外匯款網站已關閉。來源：<a href="https://www.businesstimes.com.sg/international/asian-markets-face-new-cyberattacks-hackers-expand-targets">Business Times</a></li>
+<li><strong>勒索組織 Whitearmor <span class="claim">聲稱</span>入侵 LyondellBasell（未證實）</strong>：<span class="claim">聲稱</span>竊取 150GB、259,591 個檔案並索討 500 萬美元比特幣，期限 2027 年 1 月 9 日；公司未證實，數字全為攻擊者<span class="claim">聲稱</span>。來源：<a href="https://qpulse.quasarcybertech.com/news/11877/whitearmor-ransomware-group-claims-attack-on-lyondellbasell-demands-5-million">Quasar Cyber Tech</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>AI 代理攻擊成本下降（研究）</strong>：arXiv 12 月 24 日 ADSH 研究把對前沿模型代理的提示注入成功率由不到 30% 提升至逾 95%（AgentDojo／MCPTox 基準，實驗室結果）；另有研究顯示快照還原後仍有 24–34% 成功攻擊留下潛伏殘留損害。護欄測試應改用自適應攻擊者而非靜態提示庫。來源：<a href="https://dev.to/felipe0liveira/when-rollback-isnt-a-defense-agent-attacks-just-got-alarmingly-cheap-to-scale-1l6g">AI Security Digest</a></li>
+<li><strong>委外與供應鏈仍是台灣破口</strong>：中華資安法說指出 10 月以後上市櫃資安重訊近七成源自委外平台或供應鏈漏洞；資安署明年將要求高權限委外廠商做 AI 原始碼檢測。來源：<a href="https://wantrich.chinatimes.com/news/20261227900025-420101">旺得富理財網</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li><strong>CVE 公開時間差再一例</strong>：Argo CD 修補與 GHSA 12 月 15 日已出、CVE 12 月 24 日才公布，與昨日 RSA、authentik、Solace 同型；資產清單應同時追廠商公告管道，不能只訂閱 CVE。</li>
+<li><strong>假期值班提醒</strong>：PaperCut 官方明言攻擊疑似刻意選在人力低谷，且修補釋出後 24–48 小時內自動化機器人即可能反推武器化；維護窗口要先預約，不要等公告才排。</li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>PaperCut 對外伺服器下線或封鎖入站，清查 IoC，預約台北 12 月 29 日 07:00 修補窗口。</li>
+<li>Argo CD 查版本升 3.4.19／3.5.13／3.6.7，舊版先套 safe.bareRepository=explicit 並移除 --enable-helm。</li>
+<li>盤點 12 月 30 日到期 KEV 四則，排定修補順序。</li>
+<li>ScanWorkX 使用者限制 TCP 20001 存取並向廠商確認修補版。</li>
+<li>半導體供應鏈合作夥伴留意冒充華邦電等往來郵件，匯款變更第二管道確認。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>PaperCut 官方預告：<a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/</a></li>
+<li>中央社資安署專訪：<a href="https://www.cna.com.tw/news/afe/202612270027.aspx">https://www.cna.com.tw/news/afe/202612270027.aspx</a></li>
+<li>BleepingComputer Vodafone：<a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/">https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/</a></li>
+<li>CISA KEV 目錄：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer>
+</div></body></html>

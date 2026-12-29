@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-29</title>
+<meta name="description" content="2026-12-29 資安日報：PaperCut 修補釋出立即升級、CISA 新增 3 項 KEV 期限 12/31、HaloPSA 公開利用鏈已遭利用；蝦皮購物通報異常存取。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-29"/>
+<meta property="og:description" content="今日必修：PaperCut 26.0.8／25.0.15 已釋出、KEV 新增 3 項期限 12/31、Halo2Shell 已遭利用。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-29/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-29/"/>
+<style>body{margin:0;background:#0a0618;color:#e2e8f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #3b2a63;padding-bottom:6px}.kicker{color:#d8b4fe;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#94a3b8;font-size:14px}a{color:#c4b5fd}nav{margin-bottom:24px;font-size:14px}.lead{background:#130b2a;border:1px solid #3b2a63;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #7c3aed;color:#d8b4fe;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#64748b;font-size:14px;margin-top:48px}.claim{color:#fbbf24}</style></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-29（星期二）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：PaperCut 已遭利用漏洞修補今晨釋出、立刻升級；CISA 新增 3 項已遭利用漏洞，聯邦期限 12 月 31 日。最急的一件：PaperCut 對外伺服器在維持阻斷對外存取下升級 26.0.8／25.0.15，再清查入侵跡象。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>PaperCut NG／MF 更新（已遭針對性利用）</strong>：修補 26.0.8／25.0.15 已於台北時間 12 月 29 日 07:00（12 月 28 日 23:00 UTC）釋出，共修 7 項漏洞，最高 CVE-2026-160619／160620（CVSS 4.0 皆 9.2）；攻擊曾串聯至多 4 項漏洞取得 Application Server 遠端程式碼執行。全版本受影響、24 版以前無修補須升 26.0.8，Linux／macOS 建議直接升 26.0.8。升級期間維持阻斷對外存取，升完清查仿冒管理員帳號與異常外掛，更新不清除既有入侵。來源：<a href="https://linuxupdates.org/article/papercut-fixes-out-upgrade-26-0-8-25-0-15">修補釋出整理</a></li>
+<li><strong>CISA KEV 新增 3 項（12 月 28 日，皆已遭實際利用，期限 12 月 31 日）</strong>：SonicWall SMA1000 CVE-2026-152654（CVSS 9.8，升 12.4.3-04052）、Movable Type CVE-2026-139968（升 9.3.3／9.0.13／8.8.9）、Rocket RTE Web CVE-2026-155261（升 RTE Web／WDM 10.3.1.5 並更換已儲存主機憑證）。前兩項須做鑑識分流。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA 公告</a>、<a href="https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712">Rocket 官方公告</a></li>
+<li><strong>HaloPSA「Halo2Shell」（尚無 CVE，公開免登入利用鏈已遭實際利用）</strong>：自架版升 Stable 2.250.115／Beta 2.264.9，含測試機；先保全 IIS 日誌，清查 HALOPSA-OP-* API 應用與異常管理員密碼變更。來源：<a href="https://support.huntress.io/hc/en-us/articles/59043025501715-2026-December-Halo2Shell-HaloPSA">Huntress 說明</a></li>
+<li><strong>Apache ActiveMQ Classic CVE-2026-149118（Apache 評為重大，未傳利用）</strong>：啟用且可達的 WebSocket 連接器可讓未登入攻擊者載入攻擊者設定執行程式碼；影響 5.14.0–5.19.12 與 6.0.0–6.4.0，升 5.19.13／6.4.1（12 月 20 日已釋出、CVE 12 月 27 日公布）。來源：<a href="https://blog.ostorlab.co/activemq-websocket-flaw-rce-cve-2026-149118.html">查核整理</a></li>
+<li><strong>Cacti GHSA-qpc4-4j9q-wc9g（CVSS 3.1 9.8，尚無修補版、未傳利用）</strong>：1.2.0–1.2.31 在 nginx＋PHP-FPM 未檢查檔案存在時，未登入可建立管理員帳號；先加 nginx 檔案存在檢查或設 cgi.fix_pathinfo=0，並清查陌生管理員。來源：<a href="https://corgea.com/research/cacti-path-info-unauthenticated-admin-creation-ghsa-qpc4-4j9q-wc9g-december-2026">查核整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>蝦皮購物通報異常存取（已證實）</strong>：涉及 2024 年 1–8 月提領撥款作業紀錄及 2025 年 7 月 5–6 日部分聊聊對話，後者可能含用戶自行提供的姓名、電話、地址、電郵；未發現卡號、驗證碼與登入密碼，公司稱尚未接獲資料被公開、販售或不當利用的具體事證，已通知受影響用戶並通報數發部。來源：<a href="https://www.cna.com.tw/news/aie/202612280283.aspx">中央社</a></li>
+<li><strong>五家上市櫃公司 12 月 24–28 日接連揭露資安事件</strong>：瑞興銀行、長榮航太、雄獅旅行社、晶豪科技、華邦電子；晶豪科確認部分資料外洩，暗網<span class="claim">聲稱</span>握有資料仍待釐清。資安署稱經 TWCERT/CC 追蹤、是否關聯調查中。來源：<a href="https://www.ithome.com.tw/news/181697">iThome</a></li>
+<li><strong>診所個資<span class="claim">聲稱</span>更新（逾 422 萬筆，仍未證實）</strong>：衛福部 12 月 28 日啟動跨部會應變，會同資安署與調查局查證，通知醫療資訊業者全面檢視存取紀錄、修補漏洞並強化 EDR。來源：<a href="https://www.rti.org.tw/news?uid=3&amp;pid=1060127">中央廣播電臺</a></li>
+<li><strong>政府網路攻防演練成果</strong>：72 個機關與關鍵基礎設施、近 400 個潛在弱點，無效存取控管占 23%、驗證機制失效 21%、不安全組態 20%。來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5686123">自由財經</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Blackboard LMS 更新（已證實）</strong>：SSO 設定問題讓攻擊者存取少數客戶環境，12 月 28 日稱多數客戶已恢復、直接受影響者已獲通知；SAML 須同時簽署回應與斷言。來源：<a href="https://securityreview.com/news/blackboard-restores-learning-platform-for-most-customers-after-single-sign-on">整理報導</a></li>
+<li><strong>Mistral AI Vibe 沙箱遭存取（已證實）</strong>：11 月 3–4 日建立的少數沙箱可能涉及原始碼、上傳檔案與工作階段歷程，12 月 24 日起通知、12 月 27 日公開確認；受影響人數與實際被複製資料未公布。來源：<a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/">SecurityWeek</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li>PaperCut 漏洞鏈含 Anthropic Threats 團隊以 Claude 協助發現的 Unicode 權限提升（CVE-2026-160620）；AI 同時加速找漏洞與串聯利用，修補釋出後的反推窗口更短。</li>
+<li>SSO 與 AI 沙箱都是登入後全開的信任邊界：盤點 SAML 簽章與管理員權限，AI 工具只給最小權限短期權杖。</li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>TWCERT/CC 12 月 28 日發布 12 月 21–27 日 KEV 週報（6 項）；今日新增 3 項不在該週報範圍，須另行盤點。來源：<a href="https://www.twcert.org.tw/tw/cp-168-11629-56c6f-1.html">TWCERT/CC</a></li>
+<li>Check Point 12 月 28 日威脅情報報告彙整 Coinbase、Mynaportal、Orlando Health 與 Ivanti 等假期事件。來源：<a href="https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/">Check Point Research</a></li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>PaperCut 升級 26.0.8／25.0.15 並清查入侵跡象，確認前不恢復對外連線。</li>
+<li>盤點 SonicWall、Movable Type、Rocket RTE Web，12 月 31 日前修完並鑑識。</li>
+<li>確認 MSP 是否自架 HaloPSA，未修補先下線。</li>
+<li>ActiveMQ 升 5.19.13／6.4.1；Cacti 先套 nginx／PHP-FPM 緩解。</li>
+<li>蝦皮與診所相關詐騙防範：不提供驗證碼，疑慮撥 165。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>CISA KEV 新增公告：<a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog</a></li>
+<li>蝦皮購物通報（中央社）：<a href="https://www.cna.com.tw/news/aie/202612280283.aspx">https://www.cna.com.tw/news/aie/202612280283.aspx</a></li>
+<li>五家上市櫃公司事件（iThome）：<a href="https://www.ithome.com.tw/news/181697">https://www.ithome.com.tw/news/181697</a></li>
+<li>Huntress Halo2Shell：<a href="https://support.huntress.io/hc/en-us/articles/59043025501715-2026-December-Halo2Shell-HaloPSA">https://support.huntress.io/hc/en-us/articles/59043025501715-2026-December-Halo2Shell-HaloPSA</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer>
+</div></body></html>
