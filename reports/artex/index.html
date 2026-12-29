@@ -20,9 +20,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef3f2; --panel:#ffffff; --panel2:#e3ecea; --ink:#10222a; --muted:#4d656e;
-  --line:#c7d6d2; --teal:#07333c; --teal2:#0b4a52; --purple:#6d4bd8; --red:#c93b4a; --blue:#2563c9;
-  --amber:#9a6206; --green:#157347; --chip:#e7eefc;
+  --bg:#faf3e7; --panel:#fffdf7; --panel2:#f3e9d7; --ink:#2e3a4a; --muted:#6b6558;
+  --line:#e0cfb8; --teal:#5d7a63; --teal2:#6f8f6a; --purple:#8a5a84; --red:#c05a4a; --blue:#4f7fa8;
+  --amber:#9a6a12; --green:#4f7d5a; --chip:#e6eef5;
   --shadow:0 10px 30px rgba(7,51,60,.10);
 }
 @media (prefers-color-scheme:dark){
@@ -39,17 +39,17 @@ button{min-height:40px;font:inherit;cursor:pointer}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px 72px}
 .mono{font-family:"IBM Plex Mono",monospace}
 /* hero */
-.hero{background:linear-gradient(160deg,var(--teal) 55%,#123a5e);color:#eaf6f5;border-bottom:6px solid var(--purple);
- background-image:linear-gradient(160deg,rgba(4,34,42,.97),rgba(18,58,94,.95)),
- repeating-linear-gradient(0deg,transparent 0 15px,rgba(255,255,255,.05) 15px 16px),
- repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,255,255,.05) 15px 16px);}
+.hero{background:linear-gradient(160deg,#f6ecd9 55%,#eef0e2);color:#2e3a4a;border-bottom:6px solid var(--purple);
+ background-image:linear-gradient(160deg,rgba(246,236,217,.97),rgba(238,240,226,.95)),
+ repeating-linear-gradient(0deg,transparent 0 15px,rgba(157,184,154,.18) 15px 16px),
+ repeating-linear-gradient(90deg,transparent 0 15px,rgba(224,138,109,.14) 15px 16px);}
 .hero-in{max-width:1080px;margin:0 auto;padding:34px 18px 30px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
-.kicker{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.14em;color:#8fe3d4;margin:0 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.14em;color:#8a5a84;margin:0 0 8px}
 h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:0 0 12px;font-weight:900}
-h1 .px{color:#b9a5ff}
+h1 .px{color:#8a5a84}
 .lede{font-size:clamp(1.02rem,2.6vw,1.22rem);max-width:46em;margin:0 0 14px}
-.lede strong{color:#ffd166}
-.meta{font-size:.9rem;color:#bcd6d8;margin:0}
+.lede strong{color:#b7791f}
+.meta{font-size:.9rem;color:#7a7568;margin:0}
 .shield{width:104px;height:auto;image-rendering:pixelated}
 @media(max-width:640px){.hero-in{grid-template-columns:1fr}.shield{width:72px}}
 /* nav */
