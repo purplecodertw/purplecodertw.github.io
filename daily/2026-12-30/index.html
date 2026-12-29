@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-30</title>
+<meta name="description" content="2026-12-30 資安日報：CISA 新增 4 項 KEV 期限 1/1、UI-TARS 滿分漏洞 npm 無修補、mailcow 已遭利用；MyData 45.9 萬戶查詢開放。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-30"/>
+<meta property="og:description" content="今日必修：KEV 新增 4 項、UI-TARS CVE-2026-81735、mailcow 升 2026-12b；台灣 MyData 今天 10 時開放查詢。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-30/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-30/"/>
+<style>body{margin:0;background:#faf3e7;background-image:repeating-linear-gradient(90deg,rgba(157,184,154,.45) 0 16px,rgba(224,138,109,.38) 16px 32px,rgba(122,163,196,.38) 32px 48px,rgba(154,107,143,.38) 48px 64px);background-size:100% 10px;background-repeat:no-repeat;background-position:top;color:#2e3a4a;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #e0cfb8;padding-bottom:6px}.kicker{color:#8a5a84;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#7a7568;font-size:14px}a{color:#4f7fa8}nav{margin-bottom:24px;font-size:14px}.lead{background:#fffdf7;border:1px solid #e0cfb8;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #b58bb0;color:#8a5a84;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#8a8172;font-size:14px;margin-top:48px}.claim{color:#b7791f}</style><link rel="icon" href="../../assets/avatar-cream.png"/></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-30（星期三）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：CISA 再新增 4 項已遭利用漏洞、期限 1 月 1 日；台灣 MyData 45 萬 8,986 戶戶籍資料可能遭不當讀取，今天上午 10 時開放查詢。最急的一件：對外 GLPI、Nu Checker、CAREL boss 與 mailcow 先修，UI-TARS 的 npm 版無修補、直接下線對外 HTTP 模式。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>CISA KEV 新增 4 項（12 月 29 日，皆已遭實際利用，聯邦期限 2027 年 1 月 1 日）</strong>：Nu Html Checker CVE-2026-161211（CVSS 9.8，升 26.12.22）、CAREL boss CVE-2026-149358（CVSS 4.0 9.3，升 Service Pack 1.15.0）、GLPI GenericObject CVE-2026-52728（CVSS 4.0 8.9，升 2.14.15）、GLPI CVE-2020-15175（升受支援版本）。對外者先修並查入侵跡象。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA 公告</a></li>
+<li><strong>ByteDance UI-TARS CVE-2026-81735（CVSS 10.0，已遭利用）</strong>：MCP 指令／檔案伺服器免登入可執行命令，GitHub 已修但 npm 三套件仍未修、專案已封存；另有 DNS rebinding 問題 GHSA-h392-jwjc-v348 未修。不要只更新 npm；改 stdio 模式、移除或隔離，勿對外開放。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a></li>
+<li><strong>mailcow／SOGo CVE-2026-160795（CVSS 4.0 8.7，傳已遭利用）</strong>：免登入讀容器檔案可取得 Dovecot 主憑證、存取所有信箱。mailcow 立刻升 2026-12b 並確認映像標籤 sogo:5.12.14-2、dovecot:2.3.21.1-7；自訂主密碼者更新後更換，獨立 SOGo 先限制存取。來源：<a href="https://corgea.com/research/mailcow-sogo-unauthenticated-file-read-exploited-december-2026">查核整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 事件（數發部 12 月 29 日已證實）</strong>：駭客疑自 11 月初利用 AI 工具繞過身分驗證，經 API 取得戶籍謄本欄位與身分證相關資料，共 45 萬 8,986 戶、約占全國戶籍 4.6%；不含金融、手機、電郵與通訊帳號。12 月 16 日發現異常並阻斷，今天上午 10 時起可至 MyData 網站公告查詢。政府不會以簡訊、電郵或通訊軟體通知，慎防假冒詐騙。來源：<a href="https://www.cna.com.tw/news/afe/202612290251.aspx">中央社</a></li>
+<li><strong>Nusoft 新軟防火牆 CVE-2026-151199（CVSS 3.1 6.1）</strong>：NGFW、MHG、UTM、NFW 共 23 款反射型 XSS，資安院稱台灣逾 2,000 台暴露網路。依型號升韌體 v2.03.00 或 v8.12.00 以上，管理介面勿直接對外。來源：<a href="https://www.ithome.com.tw/news/181736">iThome</a></li>
+<li><strong>三商家購／宏塑（12 月 28 日重訊）</strong>：三商家購部分會員密碼遭未授權變更、子公司會員與訂單資料遭存取，已更新金鑰並停用介面；宏塑部分伺服器檔案遭加密，影響非核心系統。來源：<a href="https://www.ithome.com.tw/news/181744">iThome</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Citrix Endpoint Management 雲端（已證實）</strong>：攻擊者 12 月 24 日利用 Apache Axis CVE-2026-90436 控制伺服器並複製部分客戶資料，含憑證、權杖、憑證檔與金鑰。所有雲端客戶應輪替 API 金鑰與 Apple VPP／DEP 權杖、更新 APNs 等憑證、重設 AD／Entra ID 與 LDAP 綁定密碼、更換 Wi-Fi／VPN 密碼，並查 12 月 24 日起陌生裝置與帳號。自建 XenMobile 依 CTX697472 修補。來源：<a href="https://www.computerworld.com/article/4265527/citrix-cloud-breach-exposes-customer-data-triggers-widespread-credential-reset-warning-4.html">Computerworld</a></li>
+<li><strong>懷俄明州（已證實資料遭竊）</strong>：12 月四度攻擊、最後一次在聖誕節凌晨，州長 12 月 28 日宣布緊急狀態並動員國民兵資安人員；受影響人數與資料種類未公布。來源：<a href="https://www.usatoday.com/story/news/nation/2026/12/28/wyoming-cyber-attacks-prompt-state-of-emergency-governor/93399524007/">USA Today</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Ansible Galaxy（已證實入侵）</strong>：攻擊者 12 月 7 日利用匯入流程在伺服器執行程式，目標含 GitHub OAuth 權杖；平台 12 月 26 日起下線。曾以 GitHub 登入者撤銷 Galaxy 授權，輪替發布權杖，盤點 12 月 7 日後下載的套件；目前未證實權杖遭竊用或套件遭竄改。來源：<a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html">The Hacker News</a>、<a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/">SecurityWeek</a></li>
+<li>MyData 與 UI-TARS 同日提醒：AI 工具加速找驗證漏洞，AI 代理工具本身若免登入對外開放，等於把主機命令交給網路。API 驗證與代理權限都要最小化並監控異常量。</li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>iThome 12 月 29 日資安日報彙整中國支付業者傳遭入侵、VMware vCenter 漏洞公開 5 天遭利用等事件。來源：<a href="https://www.ithome.com.tw/news/181764">iThome</a></li>
+<li>TWCERT/CC 12 月 28 日發布 12 月 21–27 日 KEV 週報（6 項）；12 月 28–29 日新增 7 項不在該週報範圍，須另行盤點。來源：<a href="https://www.twcert.org.tw/tw/cp-168-11629-56c6f-1.html">TWCERT/CC</a></li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>盤點 GLPI、Nu Checker、CAREL boss，1 月 1 日前修完並查入侵。</li>
+<li>搜尋 UI-TARS／MCP 服務，下線對外 HTTP 模式。</li>
+<li>mailcow 升 2026-12b，查異常信箱登入。</li>
+<li>Citrix 雲端客戶輪替全部憑證；Ansible Galaxy 用戶撤銷 GitHub 授權。</li>
+<li>今天 10 時後查 MyData 是否受影響，慎防假冒政府通知。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>CISA KEV 新增公告：<a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog</a></li>
+<li>MyData 事件（中央社）：<a href="https://www.cna.com.tw/news/afe/202612290251.aspx">https://www.cna.com.tw/news/afe/202612290251.aspx</a></li>
+<li>UI-TARS 已遭利用（The Hacker News）：<a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html</a></li>
+<li>Ansible Galaxy 遭入侵（The Hacker News）：<a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html">https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer>
+</div></body></html>
