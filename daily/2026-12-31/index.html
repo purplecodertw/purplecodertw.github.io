@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2026-12-31</title>
+<meta name="description" content="2026-12-31 資安日報：CISA 新增 8 項 KEV 六項期限 1/2、NetScaler 大規模掃描波及台灣、UniFi OS 修補三項重大漏洞；MyData 賠償爭議與 ShadowCloud 通知。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2026-12-31"/>
+<meta property="og:description" content="今日必修：KEV 新增 8 項、NetScaler 終止工作階段、UniFi 升 6.1.13；台灣 MyData 與 ShadowCloud。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2026-12-31/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2026-12-31/"/>
+<style>body{margin:0;background:#faf3e7;background-image:repeating-linear-gradient(90deg,rgba(157,184,154,.45) 0 16px,rgba(224,138,109,.38) 16px 32px,rgba(122,163,196,.38) 32px 48px,rgba(154,107,143,.38) 48px 64px);background-size:100% 10px;background-repeat:no-repeat;background-position:top;color:#2e3a4a;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #e0cfb8;padding-bottom:6px}.kicker{color:#8a5a84;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#7a7568;font-size:14px}a{color:#4f7fa8}nav{margin-bottom:24px;font-size:14px}.lead{background:#fffdf7;border:1px solid #e0cfb8;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #b58bb0;color:#8a5a84;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#8a8172;font-size:14px;margin-top:48px}.claim{color:#b7791f}</style><link rel="icon" href="../../assets/avatar-cream.png"/></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2026-12-31（星期四）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：CISA 再新增 8 項已遭利用漏洞、六項期限 1 月 2 日；NetScaler 大規模掃描波及台灣端點，UniFi OS 也修補三項重大漏洞。最急的一件：今天到期的 SonicWall SMA1000、Movable Type、Rocket RTE Web 三項 KEV 先確認修完，再盤點 Trellix HX、PaperCut、vCenter 與 NetScaler。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>CISA KEV 新增 8 項（美東 12 月 30 日 14:30，皆已遭實際利用）</strong>：Trellix HX Console 三項，最高 CVE-2026-13403（CVSS 4.0 10.0），另 CVE-2026-107101／107105 皆 9.2；PaperCut NG／MF 四項，含 CVE-2026-94182（9.3）、CVE-2026-160619（9.2）、CVE-2026-160616（7.1）、CVE-2026-160618（5.9）；VMware vCenter CVE-2026-149566（CVSS 3.1 7.2，需管理員權限）。六項聯邦期限 2027 年 1 月 2 日，另兩項 PaperCut 為 1 月 13 日，四項需入侵鑑識分流。PaperCut 升 26.0.8／25.0.15，vCenter 升 9.1.2.0100／9.0.2.0400／8.0 U3n，Trellix 依原廠套用 HX-DMZ Hotfix 與 Security Content。來源：<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4">CISA 公告</a></li>
+<li><strong>Citrix NetScaler CVE-2026-19490（CVSS 9.3，已遭利用）</strong>：12 月 24 日大規模掃描 9,337 個端點，98 個仍有漏洞、94 個在 8 秒內交出有效工作階段，受影響端點包含台灣；數字來自攻擊者外露檔案、尚無受害者證實。升 14.1-73.64／13.1-64.43，升級後終止所有既有工作階段，查 12 月 24 日起無登入紀錄的異常工作階段。來源：<a href="http://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">The Hacker News</a></li>
+<li><strong>Ubiquiti UniFi OS 10 項漏洞（12 月 30 日公告，未傳已遭利用）</strong>：CVE-2026-162355／162356 皆 CVSS 3.1 9.6，CVE-2026-162357 為 9.0，可外洩敏感資料或繞過驗證。一般設備升 6.1.13，Express 7 升 5.2.18，UniFi OS Server 升 6.0.27；管理介面勿直接對外。來源：<a href="http://thehackernews.com/2026/12/ubiquiti-patches-critical.html">The Hacker News</a></li>
+<li><strong>Vim CVE-2026-160591（CVSS 4.0 8.5，公開利用程式、未傳攻擊）</strong>：終端機版開啟特製文字檔可能執行系統命令。升 Vim 9.2.1611 或發行版修復套件，未修前在設定加入 set nomodeline。來源：<a href="https://www.ithome.com.tw/news/181805">iThome</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 更新（12 月 30 日）</strong>：45 萬 8,986 戶戶籍資料可能遭不當讀取，官方查詢已開放；在野黨團要求依法賠償，數發部稱將與個資保護委員會籌備處釐清後依法處理。傳出多名軍警查詢發現受影響、疑遭鎖定，數發部尚未公布職業分布，此說法未證實。只從 MyData 官方網站查詢，政府不會以簡訊、電郵或通訊軟體通知。來源：<a href="https://www.cna.com.tw/news/aipl/202612300088.aspx">中央社</a></li>
+<li><strong>Operation ShadowCloud（TWCERT/CC 12 月 30 日通知）</strong>：長期網路間諜行動以 GitDoor 等後門滲透多國政府與民間組織，指令涉及 23 國，國內疑似受影響組織已逐一獲通知並取得入侵指標。攻擊者 GitHub 帳號已移除，但受害主機可能仍殘留後門；收到通知的組織立即清查。來源：<a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13603">資安人</a></li>
+<li><strong>元大證券 OneAPI CVE-2026-162317（CVSS 4.0 8.2，未傳已遭利用）</strong>：加密強度不足，未登入攻擊者攔截流量後可短時間還原金鑰、解密並取得使用者憑證。升 OneAPI 1.0.2026.1214。來源：<a href="https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html">TWCERT/CC</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>南韓移民網站（法務部 12 月 29 日說明）</strong>：Korea Visa Portal 約 35.2 萬筆、HiKorea 約 3.4 萬筆、K-ETA 約 1.2 萬筆，合計約 39.8 萬筆外國人資料可能外洩，含姓名、出生日期、護照號碼與聯絡資料。來源：<a href="https://m.koreaherald.com/article/10984314">Korea Herald</a></li>
+<li><strong>香港明德醫院（12 月 29 日公布）</strong>：網站部分病人資料 12 月 27 日遭未經授權存取，初步約 1,170 人，含姓名、身分證及護照號碼、出生日期、地址、電郵與電話；醫療紀錄與付款資料未受影響。來源：<a href="https://www.techritual.com/security/news/hk-915345196/">TechRitual</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Google Gemini 4（12 月 29 日證實）</strong>：攻擊者 12 月 24–25 日利用與員工憑證有關的弱點，進入獨立雲端測試環境，複製 Gemini 4 Hydrogen 與 Carbon 部分版本程式碼。Google 稱已封鎖存取，未見模型遭竄改、內部人員涉入，或客戶、使用者與訓練資料遭存取；是否含模型權重未公布。來源：<a href="https://www.ithome.com.tw/news/181805">iThome</a></li>
+<li><strong>Ansible Galaxy 更新（12 月 30 日）</strong>：下載已恢復、上傳仍停用，維護團隊比對資料庫與檔案校驗碼，未見套件遭竄改跡象。研究指出公開匯入紀錄曾含 62 個 GitHub 權杖、31 個 Galaxy API 權杖與管理員密碼雜湊。曾以 GitHub 登入者仍應撤銷 Galaxy 授權、輪替發布權杖。來源：<a href="https://kyberkit.com/en/articles/ansible-galaxy-breach-collections-github-tokens-what-to-do">查核分析</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>TWCERT/CC 12 月 29 日年度回顧：AI 攻擊走向自主化入侵，資安署風險導向弱點處置指引將期限分為 3 天、14 天、60 天或下次更新。來源：<a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13684">資安人</a></li>
+<li>iThome 12 月 30 日資安日報彙整 MyData、Gemini 4、Vim 與 NemesIIS 後續。來源：<a href="https://www.ithome.com.tw/news/181805">iThome</a></li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>今天到期三項 KEV 先確認修完：SonicWall SMA1000、Movable Type、Rocket RTE Web。</li>
+<li>盤點 Trellix HX、PaperCut、vCenter 與 NetScaler，1 月 2 日前修完並查入侵跡象；NetScaler 升級後終止工作階段。</li>
+<li>UniFi 設備排入跨年更新，管理介面勿暴露網路。</li>
+<li>收到 ShadowCloud 通知的國內組織依入侵指標清查後門殘留。</li>
+<li>MyData 只從官方網站查詢，慎防假冒政府通知。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>CISA 新增 8 項 KEV：<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4">https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4</a></li>
+<li>NetScaler 大規模利用：<a href="http://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">http://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html</a></li>
+<li>UniFi OS 修補：<a href="http://thehackernews.com/2026/12/ubiquiti-patches-critical.html">http://thehackernews.com/2026/12/ubiquiti-patches-critical.html</a></li>
+<li>MyData 賠償爭議（中央社）：<a href="https://www.cna.com.tw/news/aipl/202612300088.aspx">https://www.cna.com.tw/news/aipl/202612300088.aspx</a></li>
+<li>TWCERT/CC 元大證券 OneAPI：<a href="https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html">https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html</a></li>
+</ul>
+<footer>Purple Coder © 2026｜日報內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer>
+</div></body></html>
