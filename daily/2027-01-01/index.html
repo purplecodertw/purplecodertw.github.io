@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2027-01-01</title>
+<meta name="description" content="2027-01-01 資安日報：HaloPSA 列入 KEV 期限 1/3、四項 KEV 今天到期、glibc 本機提權；MyData 紙本通知，Zoho 與 Anthropic 事件。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2027-01-01"/>
+<meta property="og:description" content="今日必修：HaloPSA 升 2.250.115、四項 KEV 今天到期、glibc 更新；台灣 MyData 紙本通知與委外事件。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2027-01-01/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2027-01-01/"/>
+<style>body{margin:0;background:#faf3e7;background-image:repeating-linear-gradient(90deg,rgba(157,184,154,.45) 0 16px,rgba(224,138,109,.38) 16px 32px,rgba(122,163,196,.38) 32px 48px,rgba(154,107,143,.38) 48px 64px);background-size:100% 10px;background-repeat:no-repeat;background-position:top;color:#2e3a4a;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #e0cfb8;padding-bottom:6px}.kicker{color:#8a5a84;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#7a7568;font-size:14px}a{color:#4f7fa8}nav{margin-bottom:24px;font-size:14px}.lead{background:#fffdf7;border:1px solid #e0cfb8;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #b58bb0;color:#8a5a84;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#8a8172;font-size:14px;margin-top:48px}.claim{color:#b7791f}</style><link rel="icon" href="../../assets/avatar-cream.png"/></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2027-01-01（星期五）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：HaloPSA 已遭利用漏洞列入 CISA KEV、期限 1 月 3 日；今天另有四項 KEV 到期，1 月 2 日還有 Trellix、PaperCut、vCenter 六項。最急的一件：自架 HaloPSA 先升級並查入侵跡象，對外服務今天清完到期 KEV。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>【P0】HaloPSA CVE-2026-160777（CVSS 9.8，已證實遭利用）</strong>：CISA 12 月 31 日列入 KEV，未登入即可繞過驗證取得管理權限，聯邦期限 2027 年 1 月 3 日並需入侵鑑識分流。自架版升 Stable 2.250.115／Beta 2.264.9；服務供應商與委外團隊今天確認版本，已升級者也要查入侵跡象。來源：<a href="https://www.precursorsecurity.com/blog/halo2shell-critical-halopsa-rce-vulnerability">Halo2Shell 查核</a>、<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>【P0】今天到期四項 KEV（皆已遭利用）</strong>：Nu Checker CVE-2026-161211（9.8）升 26.12.22、CAREL boss CVE-2026-149358（9.3）、GLPI GenericObject CVE-2026-52728（8.9）升 2.14.15、GLPI CVE-2020-15175（9.1）。有對外服務者今天修完並查異常存取。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>【P1】Linux glibc CVE-2026-136270（CVSS 3.1 7.8，未傳實際利用）</strong>：本機使用者可取得 root 權限，修補 12 月 8 日已釋出、細節 12 月 29 日公開。透過發行版更新 glibc 並重啟，容器也要更新；多使用者主機優先。來源：<a href="https://linuxupdates.org/article/glibc-flaw-gives-local-users-root-cve-2026-136270">glibc 修補整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 更新（12 月 31 日）</strong>：行政院要求個別通知當事人，數發部將與內政部合作寄發紙本通知信給 45 萬 8,986 戶疑似受影響者，賠償依法處理。只從官方網站查詢，政府不會以簡訊或通訊軟體通知。來源：<a href="https://www.cna.com.tw/news/aipl/202612310126.aspx">中央社</a></li>
+<li><strong>賠償修法（12 月 31 日）</strong>：國民黨團提出修正個資法、提高現行新台幣 2 億元賠償總額上限，並推動個人資料保護委員會組織法。來源：<a href="https://www.cna.com.tw/news/aipl/202612310173.aspx">中央社</a></li>
+<li><strong>委外事件兩起（12 月 30 日重訊）</strong>：和泰汽車委外教育訓練平臺遭未授權存取，涉及員工姓名、公務電郵與 14 筆手機號碼，不涉及顧客資料；亞都麗緻子公司委外會員管理系統疑似會員個資外洩，範圍查核中。來源：<a href="https://www.ithome.com.tw/news/181830">iThome（和泰）</a>、<a href="https://www.ithome.com.tw/news/181852">iThome（亞都麗緻）</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Zoho（12 月 30 日公告）</strong>：兩名美國員工遭社交工程交出登入憑證，攻擊者複製客戶聯絡、訂閱、發票與互動紀錄；應用程式內的業務資料、密碼與卡號未受影響，人數未公布。留意冒充 Zoho 的付款詐騙。來源：<a href="https://www.zoho.com/blog/general/security-notice.html">Zoho 官方公告</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Anthropic（12 月 30–31 日）</strong>：偵測並擋下與 Google Gemini 4 程式碼遭竊相似的入侵嘗試，未見程式碼、模型權重或客戶資料遭竊；是否同一攻擊者未證實。來源：<a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html">The Hacker News</a></li>
+<li><strong>Apache 軟體基金會（12 月 21 日揭露）</strong>：公開 Syncope 示範站提供管理員憑證，攻擊者利用 CVE-2026-149407 執行指令，進入部分內部系統、備份與其中憑證；基金會稱未見專案原始碼或發行版受影響。Syncope 升 4.1.5／4.2.0 並移除 CMD 連接器。來源：<a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html?m=1">The Hacker News</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>iThome 資安週報 1228～1231：MyData、Cloudflare 事件應變求助量與 AI 攻擊成本。來源：<a href="https://www.ithome.com.tw/news/181841">iThome</a></li>
+</ul>
+<h2>🛡️ 今日行動清單</h2><ol>
+<li>盤點 HaloPSA 與今天到期的四項 KEV，對外者先修、後查入侵。</li>
+<li>1 月 2 日到期的 Trellix HX、PaperCut、vCenter 六項排定今天完成。</li>
+<li>Linux 主機與容器更新 glibc，確認套件版本。</li>
+<li>委外廠商個資清單與通報時限逐一確認。</li>
+</ol>
+<p>今天不用做：不用因跨年勒索聲稱逐則追查，未證實聲稱先標記觀察。</p>
+<h2>相關連結</h2><ul>
+<li>Facebook 粉絲專頁：<a href="https://www.facebook.com/PurpleCoder">Purple Coder</a>（2027-01-01 主日報貼文待補發）</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 目錄</a></li>
+</ul>
+<footer>Purple Coder © 2027｜內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer></div></body></html>
