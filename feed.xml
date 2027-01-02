@@ -1,0 +1,1356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Purple Coder 資安日報</title>
+    <link>https://purplecodertw.github.io/</link>
+    <description>每日資安日報全文：彙整台灣與國際多個來源，依修補急迫性排序，已證實、廠商聲稱與未證實分開標示。站在紅藍團隊之間。</description>
+    <language>zh-tw</language>
+    <lastBuildDate>Sat, 02 Jan 2027 12:08:32 +0800</lastBuildDate>
+    <atom:link href="https://purplecodertw.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://purplecodertw.github.io/assets/avatar-cream.png</url>
+      <title>Purple Coder 資安日報</title>
+      <link>https://purplecodertw.github.io/</link>
+    </image>
+    <item>
+      <title>Purple Coder 資安日報｜2027-01-02</title>
+      <link>https://purplecodertw.github.io/daily/2027-01-02/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2027-01-02/</guid>
+      <pubDate>Sat, 02 Jan 2027 06:45:00 +0800</pubDate>
+      <description>2027-01-02 資安日報：Foxit Entra 密鑰須刪除、六項 KEV 今天到期、Nuclei 供應鏈清查；MyData 多套 AI 掃描，維吉尼亞州緊急狀態。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、廠商聲稱與未證實分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：Foxit 管理主控台遭入侵，用 Entra ID 同步的組織今天要刪除 Foxit 用戶端密鑰；六項已遭利用 KEV 今天到期，Nuclei 供應鏈事件也要清查。最急的一件：Foxit 密鑰刪除與登入紀錄檢查，熱修復不會撤銷已外洩密鑰。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>【P0】Foxit Admin Console（12 月 31 日公告，已證實遭利用）</strong>：跨租戶授權漏洞讓攻擊者取得部分客戶整合設定、SAML 憑證與 Entra ID 用戶端密鑰，Huntress 觀察約 100 個租戶出現未授權登入。與組織的關係：凡以 Foxit 做 Entra ID 目錄同步或單一登入者皆在範圍內，不限收到通知者。期限與影響：密鑰未刪前仍可被使用。今天要誰做什麼：身分團隊刪除 Foxit 目錄同步密鑰（含舊密鑰）、暫停同步，查服務主體登入紀錄（含已知來源 149.88.98.71，但不限於此）。來源：<a href="https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/">Foxit 事件整理</a></li>
+<li><strong>【P0】今天到期六項 KEV（皆已遭利用）</strong>：Trellix HX CVE-2026-13403／107101／107105、PaperCut CVE-2026-94182／160619（升 26.0.8／25.0.15）、VMware vCenter CVE-2026-149566。對外與管理介面優先，修完查入侵；HaloPSA CVE-2026-160777 期限 1 月 3 日一併確認。今天要誰做什麼：基礎設施團隊回報六項完成狀態。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>【P1】ProjectDiscovery Nuclei（1 月 1 日 UTC，已證實公開紀錄）</strong>：CI 權杖外洩後，帶有效簽章的憑證竊取範本進了 nuclei-templates v10.5.6，nuclei-action@v3 一度把工作密鑰寫入紀錄，簽章私鑰也曾出現在公開紀錄，是否已更換未確認。廠商聲稱是自家紅隊代理超出範圍，未經獨立證實。今天要誰做什麼：開發平台團隊核對 1 月 1 日執行時窗，必要時輪替密鑰、刪受影響紀錄，範本先固定 v10.5.5 並移除 code/probes。來源：<a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing?utm_source=chatgpt.com">StepSecurity</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 更新（1 月 1 日報導）</strong>：數發部長表示，事件前曾用一套 AI 工具掃描未發現漏洞，事件後改用另一套才找出高風險弱點；未來將用多套模型全面檢測，並已排定掃描數百個政府資安系統，順序不公布。治理含義：委外驗收不能只靠單一掃描工具或單次檢測，跨系統身分驗證與 API 授權要納入測試範圍。來源：<a href="https://www.ctee.com.tw/news/20270101700062-439901">工商時報</a>、<a href="https://www.taipeitimes.com/News/taiwan/archives/2027/01/01/2003870442">Taipei Times</a></li>
+<li><strong>通知與賠償（延續 12 月 31 日）</strong>：45 萬 8,986 戶疑似受影響者將以紙本信件個別通知，賠償依法處理；政府不會以簡訊或通訊軟體通知，查詢只走官方網站。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Vail Resorts（1 月 1 日報導）</strong>：Have I Been Pwned 分析外洩檔案計出約 890 萬個不重複電子郵件地址，含姓名、聯絡資料與部分卡號資料；公司僅證實部分系統遭未授權存取，未確認受影響人數，攻擊者宣稱的 270GB 未證實。來源：<a href="https://breachnews.com/breaches/vail-resorts-data-breach-8-9-million-inception/">Vail Resorts 分析</a></li>
+<li><strong>ZeroTier（12 月 24 日揭露、1 月 1 日報導）</strong>：疑似 Legacy Central 零日漏洞導致 12 月 18–22 日入侵，託管控制器金鑰可能被存取但未證實。建議重建 12 月 24 日後的新網路、遷移裝置並重新註冊雙重驗證。來源：<a href="https://breachnews.com/breaches/zerotier-breach-suspected-zero-day/">ZeroTier 事件整理</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>維吉尼亞州（12 月 31 日）</strong>：州長簽署第 27 號行政命令宣布緊急狀態，啟動國民兵支援資安、授權最高 1,200 萬美元應變經費；12 月 24–25 日攻擊影響社會服務系統與委外廠商。官方稱 AI 加速攻擊，但未公布這兩起事件使用 AI 的證據。來源：<a href="https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html">維吉尼亞州州長辦公室</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>Forgejo Actions CVE-2026-159194（CVSS 9.9，已遭利用，12 月 23 日修補）：自架者升 15.0.15／17.0.5，未升級前關閉 Actions。來源：<a href="https://blog.ostorlab.co/forgejo-actions-flaw-secrets-cve-2026-159194.html">Forgejo 漏洞整理</a></li>
+</ul>
+<h2>🛡️ 今日行動清單</h2><ol>
+<li>Foxit＋Entra ID：刪密鑰、暫停同步、查登入紀錄。</li>
+<li>六項到期 KEV 今天修完，HaloPSA 明天到期先確認。</li>
+<li>Nuclei 使用者核對 1 月 1 日執行紀錄，必要時輪替密鑰。</li>
+<li>ZeroTier 託管網路重建與雙重驗證重新註冊排程。</li>
+</ol>
+<p>今天不用做：不用追逐未證實的勒索聲稱，先標記觀察。</p>
+<h2>相關連結</h2><ul>
+<li>Facebook 粉絲專頁：<a href="https://www.facebook.com/PurpleCoder">Purple Coder</a>（2027-01-02 主日報貼文待補發）</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 目錄</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2027-01-01</title>
+      <link>https://purplecodertw.github.io/daily/2027-01-01/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2027-01-01/</guid>
+      <pubDate>Fri, 01 Jan 2027 06:45:00 +0800</pubDate>
+      <description>2027-01-01 資安日報：HaloPSA 列入 KEV 期限 1/3、四項 KEV 今天到期、glibc 本機提權；MyData 紙本通知，Zoho 與 Anthropic 事件。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：HaloPSA 已遭利用漏洞列入 CISA KEV、期限 1 月 3 日；今天另有四項 KEV 到期，1 月 2 日還有 Trellix、PaperCut、vCenter 六項。最急的一件：自架 HaloPSA 先升級並查入侵跡象，對外服務今天清完到期 KEV。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>【P0】HaloPSA CVE-2026-160777（CVSS 9.8，已證實遭利用）</strong>：CISA 12 月 31 日列入 KEV，未登入即可繞過驗證取得管理權限，聯邦期限 2027 年 1 月 3 日並需入侵鑑識分流。自架版升 Stable 2.250.115／Beta 2.264.9；服務供應商與委外團隊今天確認版本，已升級者也要查入侵跡象。來源：<a href="https://www.precursorsecurity.com/blog/halo2shell-critical-halopsa-rce-vulnerability">Halo2Shell 查核</a>、<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>【P0】今天到期四項 KEV（皆已遭利用）</strong>：Nu Checker CVE-2026-161211（9.8）升 26.12.22、CAREL boss CVE-2026-149358（9.3）、GLPI GenericObject CVE-2026-52728（8.9）升 2.14.15、GLPI CVE-2020-15175（9.1）。有對外服務者今天修完並查異常存取。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>【P1】Linux glibc CVE-2026-136270（CVSS 3.1 7.8，未傳實際利用）</strong>：本機使用者可取得 root 權限，修補 12 月 8 日已釋出、細節 12 月 29 日公開。透過發行版更新 glibc 並重啟，容器也要更新；多使用者主機優先。來源：<a href="https://linuxupdates.org/article/glibc-flaw-gives-local-users-root-cve-2026-136270">glibc 修補整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 更新（12 月 31 日）</strong>：行政院要求個別通知當事人，數發部將與內政部合作寄發紙本通知信給 45 萬 8,986 戶疑似受影響者，賠償依法處理。只從官方網站查詢，政府不會以簡訊或通訊軟體通知。來源：<a href="https://www.cna.com.tw/news/aipl/202612310126.aspx">中央社</a></li>
+<li><strong>賠償修法（12 月 31 日）</strong>：國民黨團提出修正個資法、提高現行新台幣 2 億元賠償總額上限，並推動個人資料保護委員會組織法。來源：<a href="https://www.cna.com.tw/news/aipl/202612310173.aspx">中央社</a></li>
+<li><strong>委外事件兩起（12 月 30 日重訊）</strong>：和泰汽車委外教育訓練平臺遭未授權存取，涉及員工姓名、公務電郵與 14 筆手機號碼，不涉及顧客資料；亞都麗緻子公司委外會員管理系統疑似會員個資外洩，範圍查核中。來源：<a href="https://www.ithome.com.tw/news/181830">iThome（和泰）</a>、<a href="https://www.ithome.com.tw/news/181852">iThome（亞都麗緻）</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Zoho（12 月 30 日公告）</strong>：兩名美國員工遭社交工程交出登入憑證，攻擊者複製客戶聯絡、訂閱、發票與互動紀錄；應用程式內的業務資料、密碼與卡號未受影響，人數未公布。留意冒充 Zoho 的付款詐騙。來源：<a href="https://www.zoho.com/blog/general/security-notice.html">Zoho 官方公告</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Anthropic（12 月 30–31 日）</strong>：偵測並擋下與 Google Gemini 4 程式碼遭竊相似的入侵嘗試，未見程式碼、模型權重或客戶資料遭竊；是否同一攻擊者未證實。來源：<a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html">The Hacker News</a></li>
+<li><strong>Apache 軟體基金會（12 月 21 日揭露）</strong>：公開 Syncope 示範站提供管理員憑證，攻擊者利用 CVE-2026-149407 執行指令，進入部分內部系統、備份與其中憑證；基金會稱未見專案原始碼或發行版受影響。Syncope 升 4.1.5／4.2.0 並移除 CMD 連接器。來源：<a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html?m=1">The Hacker News</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>iThome 資安週報 1228～1231：MyData、Cloudflare 事件應變求助量與 AI 攻擊成本。來源：<a href="https://www.ithome.com.tw/news/181841">iThome</a></li>
+</ul>
+<h2>🛡️ 今日行動清單</h2><ol>
+<li>盤點 HaloPSA 與今天到期的四項 KEV，對外者先修、後查入侵。</li>
+<li>1 月 2 日到期的 Trellix HX、PaperCut、vCenter 六項排定今天完成。</li>
+<li>Linux 主機與容器更新 glibc，確認套件版本。</li>
+<li>委外廠商個資清單與通報時限逐一確認。</li>
+</ol>
+<p>今天不用做：不用因跨年勒索聲稱逐則追查，未證實聲稱先標記觀察。</p>
+<h2>相關連結</h2><ul>
+<li>Facebook 粉絲專頁：<a href="https://www.facebook.com/PurpleCoder">Purple Coder</a>（2027-01-01 主日報貼文待補發）</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 目錄</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-31</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-31/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-31/</guid>
+      <pubDate>Thu, 31 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-31 資安日報：CISA 新增 8 項 KEV 六項期限 1/2、NetScaler 大規模掃描波及台灣、UniFi OS 修補三項重大漏洞；MyData 賠償爭議與 ShadowCloud 通知。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：CISA 再新增 8 項已遭利用漏洞、六項期限 1 月 2 日；NetScaler 大規模掃描波及台灣端點，UniFi OS 也修補三項重大漏洞。最急的一件：今天到期的 SonicWall SMA1000、Movable Type、Rocket RTE Web 三項 KEV 先確認修完，再盤點 Trellix HX、PaperCut、vCenter 與 NetScaler。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>CISA KEV 新增 8 項（美東 12 月 30 日 14:30，皆已遭實際利用）</strong>：Trellix HX Console 三項，最高 CVE-2026-13403（CVSS 4.0 10.0），另 CVE-2026-107101／107105 皆 9.2；PaperCut NG／MF 四項，含 CVE-2026-94182（9.3）、CVE-2026-160619（9.2）、CVE-2026-160616（7.1）、CVE-2026-160618（5.9）；VMware vCenter CVE-2026-149566（CVSS 3.1 7.2，需管理員權限）。六項聯邦期限 2027 年 1 月 2 日，另兩項 PaperCut 為 1 月 13 日，四項需入侵鑑識分流。PaperCut 升 26.0.8／25.0.15，vCenter 升 9.1.2.0100／9.0.2.0400／8.0 U3n，Trellix 依原廠套用 HX-DMZ Hotfix 與 Security Content。來源：<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4">CISA 公告</a></li>
+<li><strong>Citrix NetScaler CVE-2026-19490（CVSS 9.3，已遭利用）</strong>：12 月 24 日大規模掃描 9,337 個端點，98 個仍有漏洞、94 個在 8 秒內交出有效工作階段，受影響端點包含台灣；數字來自攻擊者外露檔案、尚無受害者證實。升 14.1-73.64／13.1-64.43，升級後終止所有既有工作階段，查 12 月 24 日起無登入紀錄的異常工作階段。來源：<a href="http://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">The Hacker News</a></li>
+<li><strong>Ubiquiti UniFi OS 10 項漏洞（12 月 30 日公告，未傳已遭利用）</strong>：CVE-2026-162355／162356 皆 CVSS 3.1 9.6，CVE-2026-162357 為 9.0，可外洩敏感資料或繞過驗證。一般設備升 6.1.13，Express 7 升 5.2.18，UniFi OS Server 升 6.0.27；管理介面勿直接對外。來源：<a href="http://thehackernews.com/2026/12/ubiquiti-patches-critical.html">The Hacker News</a></li>
+<li><strong>Vim CVE-2026-160591（CVSS 4.0 8.5，公開利用程式、未傳攻擊）</strong>：終端機版開啟特製文字檔可能執行系統命令。升 Vim 9.2.1611 或發行版修復套件，未修前在設定加入 set nomodeline。來源：<a href="https://www.ithome.com.tw/news/181805">iThome</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 更新（12 月 30 日）</strong>：45 萬 8,986 戶戶籍資料可能遭不當讀取，官方查詢已開放；在野黨團要求依法賠償，數發部稱將與個資保護委員會籌備處釐清後依法處理。傳出多名軍警查詢發現受影響、疑遭鎖定，數發部尚未公布職業分布，此說法未證實。只從 MyData 官方網站查詢，政府不會以簡訊、電郵或通訊軟體通知。來源：<a href="https://www.cna.com.tw/news/aipl/202612300088.aspx">中央社</a></li>
+<li><strong>Operation ShadowCloud（TWCERT/CC 12 月 30 日通知）</strong>：長期網路間諜行動以 GitDoor 等後門滲透多國政府與民間組織，指令涉及 23 國，國內疑似受影響組織已逐一獲通知並取得入侵指標。攻擊者 GitHub 帳號已移除，但受害主機可能仍殘留後門；收到通知的組織立即清查。來源：<a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13603">資安人</a></li>
+<li><strong>元大證券 OneAPI CVE-2026-162317（CVSS 4.0 8.2，未傳已遭利用）</strong>：加密強度不足，未登入攻擊者攔截流量後可短時間還原金鑰、解密並取得使用者憑證。升 OneAPI 1.0.2026.1214。來源：<a href="https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html">TWCERT/CC</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>南韓移民網站（法務部 12 月 29 日說明）</strong>：Korea Visa Portal 約 35.2 萬筆、HiKorea 約 3.4 萬筆、K-ETA 約 1.2 萬筆，合計約 39.8 萬筆外國人資料可能外洩，含姓名、出生日期、護照號碼與聯絡資料。來源：<a href="https://m.koreaherald.com/article/10984314">Korea Herald</a></li>
+<li><strong>香港明德醫院（12 月 29 日公布）</strong>：網站部分病人資料 12 月 27 日遭未經授權存取，初步約 1,170 人，含姓名、身分證及護照號碼、出生日期、地址、電郵與電話；醫療紀錄與付款資料未受影響。來源：<a href="https://www.techritual.com/security/news/hk-915345196/">TechRitual</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Google Gemini 4（12 月 29 日證實）</strong>：攻擊者 12 月 24–25 日利用與員工憑證有關的弱點，進入獨立雲端測試環境，複製 Gemini 4 Hydrogen 與 Carbon 部分版本程式碼。Google 稱已封鎖存取，未見模型遭竄改、內部人員涉入，或客戶、使用者與訓練資料遭存取；是否含模型權重未公布。來源：<a href="https://www.ithome.com.tw/news/181805">iThome</a></li>
+<li><strong>Ansible Galaxy 更新（12 月 30 日）</strong>：下載已恢復、上傳仍停用，維護團隊比對資料庫與檔案校驗碼，未見套件遭竄改跡象。研究指出公開匯入紀錄曾含 62 個 GitHub 權杖、31 個 Galaxy API 權杖與管理員密碼雜湊。曾以 GitHub 登入者仍應撤銷 Galaxy 授權、輪替發布權杖。來源：<a href="https://kyberkit.com/en/articles/ansible-galaxy-breach-collections-github-tokens-what-to-do">查核分析</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>TWCERT/CC 12 月 29 日年度回顧：AI 攻擊走向自主化入侵，資安署風險導向弱點處置指引將期限分為 3 天、14 天、60 天或下次更新。來源：<a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13684">資安人</a></li>
+<li>iThome 12 月 30 日資安日報彙整 MyData、Gemini 4、Vim 與 NemesIIS 後續。來源：<a href="https://www.ithome.com.tw/news/181805">iThome</a></li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>今天到期三項 KEV 先確認修完：SonicWall SMA1000、Movable Type、Rocket RTE Web。</li>
+<li>盤點 Trellix HX、PaperCut、vCenter 與 NetScaler，1 月 2 日前修完並查入侵跡象；NetScaler 升級後終止工作階段。</li>
+<li>UniFi 設備排入跨年更新，管理介面勿暴露網路。</li>
+<li>收到 ShadowCloud 通知的國內組織依入侵指標清查後門殘留。</li>
+<li>MyData 只從官方網站查詢，慎防假冒政府通知。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>CISA 新增 8 項 KEV：<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4">https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4</a></li>
+<li>NetScaler 大規模利用：<a href="http://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">http://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html</a></li>
+<li>UniFi OS 修補：<a href="http://thehackernews.com/2026/12/ubiquiti-patches-critical.html">http://thehackernews.com/2026/12/ubiquiti-patches-critical.html</a></li>
+<li>MyData 賠償爭議（中央社）：<a href="https://www.cna.com.tw/news/aipl/202612300088.aspx">https://www.cna.com.tw/news/aipl/202612300088.aspx</a></li>
+<li>TWCERT/CC 元大證券 OneAPI：<a href="https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html">https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-30</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-30/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-30 資安日報：CISA 新增 4 項 KEV 期限 1/1、UI-TARS 滿分漏洞 npm 無修補、mailcow 已遭利用；MyData 45.9 萬戶查詢開放。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：CISA 再新增 4 項已遭利用漏洞、期限 1 月 1 日；台灣 MyData 45 萬 8,986 戶戶籍資料可能遭不當讀取，今天上午 10 時開放查詢。最急的一件：對外 GLPI、Nu Checker、CAREL boss 與 mailcow 先修，UI-TARS 的 npm 版無修補、直接下線對外 HTTP 模式。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>CISA KEV 新增 4 項（12 月 29 日，皆已遭實際利用，聯邦期限 2027 年 1 月 1 日）</strong>：Nu Html Checker CVE-2026-161211（CVSS 9.8，升 26.12.22）、CAREL boss CVE-2026-149358（CVSS 4.0 9.3，升 Service Pack 1.15.0）、GLPI GenericObject CVE-2026-52728（CVSS 4.0 8.9，升 2.14.15）、GLPI CVE-2020-15175（升受支援版本）。對外者先修並查入侵跡象。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA 公告</a></li>
+<li><strong>ByteDance UI-TARS CVE-2026-81735（CVSS 10.0，已遭利用）</strong>：MCP 指令／檔案伺服器免登入可執行命令，GitHub 已修但 npm 三套件仍未修、專案已封存；另有 DNS rebinding 問題 GHSA-h392-jwjc-v348 未修。不要只更新 npm；改 stdio 模式、移除或隔離，勿對外開放。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">The Hacker News</a></li>
+<li><strong>mailcow／SOGo CVE-2026-160795（CVSS 4.0 8.7，傳已遭利用）</strong>：免登入讀容器檔案可取得 Dovecot 主憑證、存取所有信箱。mailcow 立刻升 2026-12b 並確認映像標籤 sogo:5.12.14-2、dovecot:2.3.21.1-7；自訂主密碼者更新後更換，獨立 SOGo 先限制存取。來源：<a href="https://corgea.com/research/mailcow-sogo-unauthenticated-file-read-exploited-december-2026">查核整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 事件（數發部 12 月 29 日已證實）</strong>：駭客疑自 11 月初利用 AI 工具繞過身分驗證，經 API 取得戶籍謄本欄位與身分證相關資料，共 45 萬 8,986 戶、約占全國戶籍 4.6%；不含金融、手機、電郵與通訊帳號。12 月 16 日發現異常並阻斷，今天上午 10 時起可至 MyData 網站公告查詢。政府不會以簡訊、電郵或通訊軟體通知，慎防假冒詐騙。來源：<a href="https://www.cna.com.tw/news/afe/202612290251.aspx">中央社</a></li>
+<li><strong>Nusoft 新軟防火牆 CVE-2026-151199（CVSS 3.1 6.1）</strong>：NGFW、MHG、UTM、NFW 共 23 款反射型 XSS，資安院稱台灣逾 2,000 台暴露網路。依型號升韌體 v2.03.00 或 v8.12.00 以上，管理介面勿直接對外。來源：<a href="https://www.ithome.com.tw/news/181736">iThome</a></li>
+<li><strong>三商家購／宏塑（12 月 28 日重訊）</strong>：三商家購部分會員密碼遭未授權變更、子公司會員與訂單資料遭存取，已更新金鑰並停用介面；宏塑部分伺服器檔案遭加密，影響非核心系統。來源：<a href="https://www.ithome.com.tw/news/181744">iThome</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Citrix Endpoint Management 雲端（已證實）</strong>：攻擊者 12 月 24 日利用 Apache Axis CVE-2026-90436 控制伺服器並複製部分客戶資料，含憑證、權杖、憑證檔與金鑰。所有雲端客戶應輪替 API 金鑰與 Apple VPP／DEP 權杖、更新 APNs 等憑證、重設 AD／Entra ID 與 LDAP 綁定密碼、更換 Wi-Fi／VPN 密碼，並查 12 月 24 日起陌生裝置與帳號。自建 XenMobile 依 CTX697472 修補。來源：<a href="https://www.computerworld.com/article/4265527/citrix-cloud-breach-exposes-customer-data-triggers-widespread-credential-reset-warning-4.html">Computerworld</a></li>
+<li><strong>懷俄明州（已證實資料遭竊）</strong>：12 月四度攻擊、最後一次在聖誕節凌晨，州長 12 月 28 日宣布緊急狀態並動員國民兵資安人員；受影響人數與資料種類未公布。來源：<a href="https://www.usatoday.com/story/news/nation/2026/12/28/wyoming-cyber-attacks-prompt-state-of-emergency-governor/93399524007/">USA Today</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Ansible Galaxy（已證實入侵）</strong>：攻擊者 12 月 7 日利用匯入流程在伺服器執行程式，目標含 GitHub OAuth 權杖；平台 12 月 26 日起下線。曾以 GitHub 登入者撤銷 Galaxy 授權，輪替發布權杖，盤點 12 月 7 日後下載的套件；目前未證實權杖遭竊用或套件遭竄改。來源：<a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html">The Hacker News</a>、<a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/">SecurityWeek</a></li>
+<li>MyData 與 UI-TARS 同日提醒：AI 工具加速找驗證漏洞，AI 代理工具本身若免登入對外開放，等於把主機命令交給網路。API 驗證與代理權限都要最小化並監控異常量。</li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>iThome 12 月 29 日資安日報彙整中國支付業者傳遭入侵、VMware vCenter 漏洞公開 5 天遭利用等事件。來源：<a href="https://www.ithome.com.tw/news/181764">iThome</a></li>
+<li>TWCERT/CC 12 月 28 日發布 12 月 21–27 日 KEV 週報（6 項）；12 月 28–29 日新增 7 項不在該週報範圍，須另行盤點。來源：<a href="https://www.twcert.org.tw/tw/cp-168-11629-56c6f-1.html">TWCERT/CC</a></li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>盤點 GLPI、Nu Checker、CAREL boss，1 月 1 日前修完並查入侵。</li>
+<li>搜尋 UI-TARS／MCP 服務，下線對外 HTTP 模式。</li>
+<li>mailcow 升 2026-12b，查異常信箱登入。</li>
+<li>Citrix 雲端客戶輪替全部憑證；Ansible Galaxy 用戶撤銷 GitHub 授權。</li>
+<li>今天 10 時後查 MyData 是否受影響，慎防假冒政府通知。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>CISA KEV 新增公告：<a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog</a></li>
+<li>MyData 事件（中央社）：<a href="https://www.cna.com.tw/news/afe/202612290251.aspx">https://www.cna.com.tw/news/afe/202612290251.aspx</a></li>
+<li>UI-TARS 已遭利用（The Hacker News）：<a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html">https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html</a></li>
+<li>Ansible Galaxy 遭入侵（The Hacker News）：<a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html">https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-29</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-29/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-29/</guid>
+      <pubDate>Tue, 29 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-29 資安日報：PaperCut 修補釋出立即升級、CISA 新增 3 項 KEV 期限 12/31、HaloPSA 公開利用鏈已遭利用；蝦皮購物通報異常存取。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：PaperCut 已遭利用漏洞修補今晨釋出、立刻升級；CISA 新增 3 項已遭利用漏洞，聯邦期限 12 月 31 日。最急的一件：PaperCut 對外伺服器在維持阻斷對外存取下升級 26.0.8／25.0.15，再清查入侵跡象。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>PaperCut NG／MF 更新（已遭針對性利用）</strong>：修補 26.0.8／25.0.15 已於台北時間 12 月 29 日 07:00（12 月 28 日 23:00 UTC）釋出，共修 7 項漏洞，最高 CVE-2026-160619／160620（CVSS 4.0 皆 9.2）；攻擊曾串聯至多 4 項漏洞取得 Application Server 遠端程式碼執行。全版本受影響、24 版以前無修補須升 26.0.8，Linux／macOS 建議直接升 26.0.8。升級期間維持阻斷對外存取，升完清查仿冒管理員帳號與異常外掛，更新不清除既有入侵。來源：<a href="https://linuxupdates.org/article/papercut-fixes-out-upgrade-26-0-8-25-0-15">修補釋出整理</a></li>
+<li><strong>CISA KEV 新增 3 項（12 月 28 日，皆已遭實際利用，期限 12 月 31 日）</strong>：SonicWall SMA1000 CVE-2026-152654（CVSS 9.8，升 12.4.3-04052）、Movable Type CVE-2026-139968（升 9.3.3／9.0.13／8.8.9）、Rocket RTE Web CVE-2026-155261（升 RTE Web／WDM 10.3.1.5 並更換已儲存主機憑證）。前兩項須做鑑識分流。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA 公告</a>、<a href="https://community.rocketsoftware.com/rocket-host-access-24/cve-2026-155261-rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerabilities-update-36712">Rocket 官方公告</a></li>
+<li><strong>HaloPSA「Halo2Shell」（尚無 CVE，公開免登入利用鏈已遭實際利用）</strong>：自架版升 Stable 2.250.115／Beta 2.264.9，含測試機；先保全 IIS 日誌，清查 HALOPSA-OP-* API 應用與異常管理員密碼變更。來源：<a href="https://support.huntress.io/hc/en-us/articles/59043025501715-2026-December-Halo2Shell-HaloPSA">Huntress 說明</a></li>
+<li><strong>Apache ActiveMQ Classic CVE-2026-149118（Apache 評為重大，未傳利用）</strong>：啟用且可達的 WebSocket 連接器可讓未登入攻擊者載入攻擊者設定執行程式碼；影響 5.14.0–5.19.12 與 6.0.0–6.4.0，升 5.19.13／6.4.1（12 月 20 日已釋出、CVE 12 月 27 日公布）。來源：<a href="https://blog.ostorlab.co/activemq-websocket-flaw-rce-cve-2026-149118.html">查核整理</a></li>
+<li><strong>Cacti GHSA-qpc4-4j9q-wc9g（CVSS 3.1 9.8，尚無修補版、未傳利用）</strong>：1.2.0–1.2.31 在 nginx＋PHP-FPM 未檢查檔案存在時，未登入可建立管理員帳號；先加 nginx 檔案存在檢查或設 cgi.fix_pathinfo=0，並清查陌生管理員。來源：<a href="https://corgea.com/research/cacti-path-info-unauthenticated-admin-creation-ghsa-qpc4-4j9q-wc9g-december-2026">查核整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>蝦皮購物通報異常存取（已證實）</strong>：涉及 2024 年 1–8 月提領撥款作業紀錄及 2025 年 7 月 5–6 日部分聊聊對話，後者可能含用戶自行提供的姓名、電話、地址、電郵；未發現卡號、驗證碼與登入密碼，公司稱尚未接獲資料被公開、販售或不當利用的具體事證，已通知受影響用戶並通報數發部。來源：<a href="https://www.cna.com.tw/news/aie/202612280283.aspx">中央社</a></li>
+<li><strong>五家上市櫃公司 12 月 24–28 日接連揭露資安事件</strong>：瑞興銀行、長榮航太、雄獅旅行社、晶豪科技、華邦電子；晶豪科確認部分資料外洩，暗網<span>聲稱</span>握有資料仍待釐清。資安署稱經 TWCERT/CC 追蹤、是否關聯調查中。來源：<a href="https://www.ithome.com.tw/news/181697">iThome</a></li>
+<li><strong>診所個資<span>聲稱</span>更新（逾 422 萬筆，仍未證實）</strong>：衛福部 12 月 28 日啟動跨部會應變，會同資安署與調查局查證，通知醫療資訊業者全面檢視存取紀錄、修補漏洞並強化 EDR。來源：<a href="https://www.rti.org.tw/news?uid=3&amp;pid=1060127">中央廣播電臺</a></li>
+<li><strong>政府網路攻防演練成果</strong>：72 個機關與關鍵基礎設施、近 400 個潛在弱點，無效存取控管占 23%、驗證機制失效 21%、不安全組態 20%。來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5686123">自由財經</a></li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Blackboard LMS 更新（已證實）</strong>：SSO 設定問題讓攻擊者存取少數客戶環境，12 月 28 日稱多數客戶已恢復、直接受影響者已獲通知；SAML 須同時簽署回應與斷言。來源：<a href="https://securityreview.com/news/blackboard-restores-learning-platform-for-most-customers-after-single-sign-on">整理報導</a></li>
+<li><strong>Mistral AI Vibe 沙箱遭存取（已證實）</strong>：11 月 3–4 日建立的少數沙箱可能涉及原始碼、上傳檔案與工作階段歷程，12 月 24 日起通知、12 月 27 日公開確認；受影響人數與實際被複製資料未公布。來源：<a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/">SecurityWeek</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li>PaperCut 漏洞鏈含 Anthropic Threats 團隊以 Claude 協助發現的 Unicode 權限提升（CVE-2026-160620）；AI 同時加速找漏洞與串聯利用，修補釋出後的反推窗口更短。</li>
+<li>SSO 與 AI 沙箱都是登入後全開的信任邊界：盤點 SAML 簽章與管理員權限，AI 工具只給最小權限短期權杖。</li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>TWCERT/CC 12 月 28 日發布 12 月 21–27 日 KEV 週報（6 項）；今日新增 3 項不在該週報範圍，須另行盤點。來源：<a href="https://www.twcert.org.tw/tw/cp-168-11629-56c6f-1.html">TWCERT/CC</a></li>
+<li>Check Point 12 月 28 日威脅情報報告彙整 Coinbase、Mynaportal、Orlando Health 與 Ivanti 等假期事件。來源：<a href="https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/">Check Point Research</a></li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>PaperCut 升級 26.0.8／25.0.15 並清查入侵跡象，確認前不恢復對外連線。</li>
+<li>盤點 SonicWall、Movable Type、Rocket RTE Web，12 月 31 日前修完並鑑識。</li>
+<li>確認 MSP 是否自架 HaloPSA，未修補先下線。</li>
+<li>ActiveMQ 升 5.19.13／6.4.1；Cacti 先套 nginx／PHP-FPM 緩解。</li>
+<li>蝦皮與診所相關詐騙防範：不提供驗證碼，疑慮撥 165。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>CISA KEV 新增公告：<a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog</a></li>
+<li>蝦皮購物通報（中央社）：<a href="https://www.cna.com.tw/news/aie/202612280283.aspx">https://www.cna.com.tw/news/aie/202612280283.aspx</a></li>
+<li>五家上市櫃公司事件（iThome）：<a href="https://www.ithome.com.tw/news/181697">https://www.ithome.com.tw/news/181697</a></li>
+<li>Huntress Halo2Shell：<a href="https://support.huntress.io/hc/en-us/articles/59043025501715-2026-December-Halo2Shell-HaloPSA">https://support.huntress.io/hc/en-us/articles/59043025501715-2026-December-Halo2Shell-HaloPSA</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-28</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-28/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-28/</guid>
+      <pubDate>Mon, 28 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-28 資安日報：PaperCut 已遭利用漏洞修補明晨釋出、今天先斷對外連線；Argo CD 兩項 CVSS 9.9；華邦電公告部分資訊系統遭未經授權存取。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：PaperCut 已遭利用漏洞修補明晨釋出、今天先斷對外連線；Argo CD 兩項 CVSS 9.9 修補已出卻可能被掃描器漏掉。台灣華邦電凌晨公告部分資訊系統遭未經授權存取。最急的一件：PaperCut 對外伺服器下線或封鎖入站，預約明晨維護窗口。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>PaperCut NG／MF（尚無 CVE，已遭針對性利用，更新）</strong>：AI 輔助多步驟攻擊鎖定對外伺服器，26.0.7／25.0.14 仍受影響；Hive、Pocket、Mobility Print、Print Deploy 不受影響。修補 26.0.8／25.0.15 台北時間 12 月 29 日 07:00（12 月 28 日 23:00 UTC）釋出，24 版以前不回補、先升 26 版。今天先阻斷網際網路存取（含反向代理），清查陌生管理員、lib-ext 外掛檔與 server.log 異常。來源：<a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">PaperCut 官方預告</a></li>
+<li><strong>Argo CD CVE-2026-159562／159564（CVSS 3.1 9.9、CVSS 4.0 9.4，未傳已遭利用）</strong>：被追蹤儲存庫提交指向 clone 內 .git 的符號連結可覆寫 .git/HEAD，下次 fetch 執行提交的 Git 設定命令；Kustomize helmCharts releaseName 參數注入，具 applications,get 權限者即可在共用 repo-server 執行命令、無需 sync。修補版 3.4.19／3.5.13／3.6.7 已於 12 月 15 日發布，CVE 紀錄 12 月 24 日才公布，只追 CVE 的掃描器可能沉默；2.x 與 3.0–3.3 無回補版。暫不能升者先設 safe.bareRepository=explicit 並移除 --enable-helm。來源：<a href="https://www.ryuslog.com/blog/argo-cd-cve-2026-159562-cve-2026-159564-symlink-git-helm-releasename-repo-server-rce">查核整理</a></li>
+<li><strong>CISA KEV 狀態</strong>：12 月 24–27 日無新增，下一批期限 12 月 30 日共 4 則已遭利用漏洞（Liferay CVE-2024-25608、Chromium CVE-2024-3157、Grafana CVE-2025-4123、Adobe AEM CVE-2025-54249），今天先盤點、週三前清倉。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 目錄</a></li>
+<li><strong>Nextworld ScanWorkX 三項未登入漏洞（CVE-2026-113805 最高 9.3，未傳利用）</strong>：Rapid7 12 月 22 日揭露，TCP 20001 埠未登入即可經 .NET BinaryFormatter 反序列化以服務帳號執行程式碼，另可任意寫文字檔與列目錄；影響 7.13.0.1 以前，廠商已協調發布修補（版本號未公開，須向廠商確認）。限制 20001 埠存取範圍並確認修補到位。來源：<a href="https://advisories.perceptivesecurity.com/advisory/6140-rapid7-discloses-unauthenticated-rce-and-file-write-flaws-in">彙整整理</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>華邦電（2344）部分資訊系統遭未經授權存取（已證實）</strong>：12 月 28 日凌晨重訊，已隔離受影響系統、啟動調查與鑑識；資料是否外洩與影響範圍仍在調查，公司稱目前無重大營運或財務影響。合作夥伴留意異常帳號活動與冒充往來郵件。來源：<a href="https://www.cmmedia.com.tw/home/articles/64648">信傳媒</a></li>
+<li><strong>資安署 AI 聯防（中央社 12 月 27 日專訪）</strong>：10–11 月政府資安通報較去年同期增 2 倍、逾半與 AI 攻擊有關；數發部已取得 Anthropic、OpenAI、Google、Microsoft 模型資源，並以國網中心算力建本土 AI 原始碼檢測，目標明年 6 月底前完成 300 個政府系統檢測，明年起要求服務多個機關或具高權限的委外廠商做 AI 原始碼檢測。來源：<a href="https://www.cna.com.tw/news/afe/202612270027.aspx">中央社</a></li>
+<li><strong>台灣今年公開揭露資安事件截至 12 月 27 日共 281 起（ICSDA 統計）</strong>：下半年月均為上半年 3.3 倍，79 起確認資料遭讀取或擷取、134 起調查中；電子與半導體業 62 起居冠。來源：<a href="https://news.nextapple.com/finance/20261227/F0C7F7FD916C9CB73FBBCD0B6DD2EFC4">壹蘋新聞網</a></li>
+<li>查核缺口：未查得 TWCERT/CC 12 月 27 日新警訊（最新為 12 月 22 日）。另勒索組織 gunra <span>聲稱</span>攻擊台灣 W&amp;B Technology Ltd.（12 月 27 日外洩網站紀錄，未經公司證實，僅列觀察）。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Vodafone UK 少於 25,000 名客戶資料可能被存取（已證實）</strong>：12 月 22 日發現未經授權存取並下線受影響系統，12 月 27 日通知客戶；聯絡資料、銀行帳號與 sort code、部分支付卡資料可能被存取，PIN、網銀登入與密碼未涉入，已通報 ICO。來源：<a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/">BleepingComputer</a></li>
+<li><strong>韓國延世大學兩月內第二次外洩（已證實）</strong>：12 月 24 日 10:51–13:06 外部人士異常存取官網與 Yonsei Portal，部分成員居民登記號碼、銀行帳號、學號／員工編號、聯絡與學籍／任職資料外洩，人數未公布；10 月同校已外洩約 1 萬人資料。來源：<a href="https://news.sbs.co.kr/english/article.do?news_id=N1008911175">SBS</a></li>
+<li><strong>Blackboard LMS 更新（已證實未經授權存取）</strong>：12 月 27 日美東 13:06 稱初步調查完成、修復近尾聲，預計當天稍晚起分批恢復，多數客戶 24–36 小時內可用；部分客戶須先改設定。學生與教職員資料是否被存取仍未公布。來源：<a href="https://growthengineer.ai/news/blackboard-takes-lms-offline-to-investigate-security-incident">彙整整理</a></li>
+<li><strong>日本郵政銀行國際匯款系統外洩（已證實）</strong>：可能影響多達 45,000 名匯款客戶，海外匯款網站已關閉。來源：<a href="https://www.businesstimes.com.sg/international/asian-markets-face-new-cyberattacks-hackers-expand-targets">Business Times</a></li>
+<li><strong>勒索組織 Whitearmor <span>聲稱</span>入侵 LyondellBasell（未證實）</strong>：<span>聲稱</span>竊取 150GB、259,591 個檔案並索討 500 萬美元比特幣，期限 2027 年 1 月 9 日；公司未證實，數字全為攻擊者<span>聲稱</span>。來源：<a href="https://qpulse.quasarcybertech.com/news/11877/whitearmor-ransomware-group-claims-attack-on-lyondellbasell-demands-5-million">Quasar Cyber Tech</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>AI 代理攻擊成本下降（研究）</strong>：arXiv 12 月 24 日 ADSH 研究把對前沿模型代理的提示注入成功率由不到 30% 提升至逾 95%（AgentDojo／MCPTox 基準，實驗室結果）；另有研究顯示快照還原後仍有 24–34% 成功攻擊留下潛伏殘留損害。護欄測試應改用自適應攻擊者而非靜態提示庫。來源：<a href="https://dev.to/felipe0liveira/when-rollback-isnt-a-defense-agent-attacks-just-got-alarmingly-cheap-to-scale-1l6g">AI Security Digest</a></li>
+<li><strong>委外與供應鏈仍是台灣破口</strong>：中華資安法說指出 10 月以後上市櫃資安重訊近七成源自委外平台或供應鏈漏洞；資安署明年將要求高權限委外廠商做 AI 原始碼檢測。來源：<a href="https://wantrich.chinatimes.com/news/20261227900025-420101">旺得富理財網</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li><strong>CVE 公開時間差再一例</strong>：Argo CD 修補與 GHSA 12 月 15 日已出、CVE 12 月 24 日才公布，與昨日 RSA、authentik、Solace 同型；資產清單應同時追廠商公告管道，不能只訂閱 CVE。</li>
+<li><strong>假期值班提醒</strong>：PaperCut 官方明言攻擊疑似刻意選在人力低谷，且修補釋出後 24–48 小時內自動化機器人即可能反推武器化；維護窗口要先預約，不要等公告才排。</li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>PaperCut 對外伺服器下線或封鎖入站，清查 IoC，預約台北 12 月 29 日 07:00 修補窗口。</li>
+<li>Argo CD 查版本升 3.4.19／3.5.13／3.6.7，舊版先套 safe.bareRepository=explicit 並移除 --enable-helm。</li>
+<li>盤點 12 月 30 日到期 KEV 四則，排定修補順序。</li>
+<li>ScanWorkX 使用者限制 TCP 20001 存取並向廠商確認修補版。</li>
+<li>半導體供應鏈合作夥伴留意冒充華邦電等往來郵件，匯款變更第二管道確認。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>PaperCut 官方預告：<a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/">https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/</a></li>
+<li>中央社資安署專訪：<a href="https://www.cna.com.tw/news/afe/202612270027.aspx">https://www.cna.com.tw/news/afe/202612270027.aspx</a></li>
+<li>BleepingComputer Vodafone：<a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/">https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/</a></li>
+<li>CISA KEV 目錄：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-27</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-27/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-27/</guid>
+      <pubDate>Sun, 27 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-27 資安日報：Movable Type 第三項漏洞已遭利用，RSA、authentik、Solace 高分漏洞 CVE 新公開；晶豪科證實部分資料外洩，Orlando Health 確認 ARTEX 攻擊。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：週末 KEV 無新增，但三項高分漏洞的 CVE 紀錄剛公開、修復早已發布，只靠 CVE 掃描追蹤容易漏掉；Movable Type 第三項漏洞確認已遭利用。台灣晶豪科證實部分資料外洩、雄獅旅遊遭異常存取。最急的一件：Movable Type 升 9.3.3／9.0.13／8.8.9 並清查。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>Movable Type CVE-2026-139968（CVSS 4.0 9.3，已遭利用，更新）</strong>：Listing Framework 程式碼注入，未登入可執行任意 Perl 程式碼；Six Apart 12 月 24 日確認已見攻擊，尚未列入 KEV。影響 9.3.2／9.0.12／8.8.8 以下與 Premium 2.20 以下，Cloud Edition 已由廠商修復。升 9.3.3／9.0.13／8.8.9（Premium 另含 2.21），暫緩者限制 mt.cgi 與 mt-data-api.cgi 僅受信任 IP。來源：<a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/">SecurityWeek</a></li>
+<li><strong>RSA Authentication Manager CVE-2026-103052（CVSS 3.1 9.8，未傳利用）</strong>：CT-KIP 軟體權杖佈建服務免驗證 RCE，源於內含 Apache Axis 1.x；影響 8.9 P3、8.8 P4、8.7 SP2 P7 以前（含 Web Tier）。升 8.9 P4／8.8 P5／8.7 SP2 P8，主機、replica 與 Web Tier 都要升；暫緩者以 WAF 驗證 CT-KIP 請求或關閉 Dynamic Seed Provisioning。CVE 紀錄 12 月 25 日 23:59 UTC 公開，修復 9–11 月已釋出。來源：<a href="https://www.rescana.com/post/rsa-authentication-manager-cve-2026-103052-rsa-2026-21-ctkip-unauthenticated-rce-patch-now">Rescana</a></li>
+<li><strong>authentik CVE-2026-160086／160087（CVSS 4.0 9.3／9.4，未傳利用）</strong>：nginx forward-auth 路徑正規化差異與聯邦 JWT 僅以 username 比對的雙認證繞過，後者已出現<span>宣稱</span> exploit 的公開程式碼庫（未證實可用）。影響 2026.5.9 以前、2026.8.0–2026.8.6。升 2026.5.9／2026.8.7（server 與 outpost），並檢查帳號是否被轉成 service account，升級不會自動還原。來源：<a href="https://www.rescana.com/post/authentik-cve-2026-160087-cve-2026-160086-oauth2-proxy-authentication-bypass-upgrade-now">Rescana</a></li>
+<li><strong>Solace Event Broker CVE-2026-146900（CVSS 4.0 9.9，未傳利用）</strong>：HTTP／WebSocket web transport 未登入堆積溢位，廠商確認影響為 DoS；同服務另有一項未編 CVE 的未登入溢位，只升本 CVE 修復版仍不夠。同時修兩項的確認版為 10.26.12.15409，LTS 對應版採用前向 Solace 確認，或先停用 web transport。來源：<a href="https://www.rescana.com/post/solace-event-broker-cve-2026-146900-http-websocket-heap-buffer-overflow-upgrade-now?utm_source=feedly">Rescana</a></li>
+<li><strong>Proxmox VE 主控台漏洞（最高 CVE-2026-157312，9.9，更新）</strong>：能開啟單一容器主控台的帳號即可在主機以 root 執行指令；12 月 26 日出現<span>宣稱</span> exploit／PoC 的程式碼庫，未經獨立驗證、無實際攻擊報告。VE 9 升 spiceterm 3.4.3、vncterm 1.9.3 並關閉舊主控台工作階段；VE 8 尚無修復版，限制 VM.Console 權限與管理埠。來源：<a href="https://news.solunoxwings.com/zh/articles/proxmox-ve-console-flaws-host-root-cve-2026-157312/">彙整報導</a></li>
+<li><strong>KEV 狀態</strong>：CISA 目錄仍為 2026.12.23 版，12 月 26、27 日無新增，12 月 27、28 日無到期；下一批 12 月 30 日到期 4 則（Liferay CVE-2024-25608、Chromium CVE-2024-3157、Grafana CVE-2025-4123、Adobe AEM CVE-2025-54249）。來源：<a href="https://www.dailyciso.com/kev">KEV 目錄彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>晶豪科（3006）部分資料外洩（已證實）</strong>：12 月 26 日重訊證實部分資訊系統遭攻擊、部分資料涉及外洩，內容與人數未公布，初步評估營運與財務無重大影響。暗網監控帳號<span>宣稱</span>勒索組織 Qilin 12 月 25 日將其列上外洩網站，僅有名稱與網址、無樣本，公司未指名組織，歸因未證實。合作夥伴留意假冒釣魚信與匯款帳戶變更詐騙。來源：<a href="https://www.cna.com.tw/news/afe/202612260127.aspx">中央社</a></li>
+<li><strong>雄獅旅遊（2731）系統遭異常存取</strong>：資安團隊 12 月 24 日偵測、12 月 26 日重訊，已控管並通報主管機關，行程服務正常；受影響系統與旅客個資是否外洩、人數未交代，不能推定已外洩或未外洩。接獲自稱客服要求操作 ATM 或提供帳戶資料，先掛斷再以官方客服或 165 查證。來源：<a href="https://www.businesstoday.com.tw/article/category/183027/post/202612260009/">今周刊</a></li>
+<li><strong>非約定轉帳簡訊 OTP 退場倒數</strong>：金管會預計 2027 年第 1 季底前逐步淘汰網銀／行動銀行非約定轉帳簡訊 OTP，改採 FIDO 生物辨識等驗證；8 家公股銀已陸續上路生物辨識、搖一搖、按壓音量鍵等輔助驗證。提前確認生物辨識可用並完成裝置綁定；驗證方式改變屬政策調整，勿因此安裝不明 App。來源：<a href="https://www.cna.com.tw/news/aie/202612260025.aspx">中央社</a></li>
+<li>查核缺口：TWCERT/CC 最新警訊為 12 月 22 日、資安署最新新聞稿為 12 月 24 日，本時段無新警訊。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Orlando Health 確認 ARTEX AI 攻擊（已證實）</strong>：12 月 20 日起部分 IT 系統主動下線，院方 12 月 26 日稱相信攻擊已受控，驗證後逐步恢復含 Epic 電子病歷的系統；MyChart 部分恢復，預約、繳費、續藥仍不可用。入侵途徑與資料是否被存取未公布。來源：<a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">BleepingComputer</a></li>
+<li><strong>Coinbase 存款處理漏洞遭利用（已證實）</strong>：12 月 25 日漏洞遭利用、公司資金被盜，漏洞已修補，公司稱客戶資金未受影響、未公布金額。鏈上研究者估計約 40 個錢包提領逾 8,600 萬美元（第三方估計、非公司證實），約 604,095 USDC 轉入 Bybit 已協調凍結。來源：<a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/">BleepingComputer</a></li>
+<li><strong>Blackboard LMS 全球下線（已證實）</strong>：12 月 26 日調查資安事件、預防性下線，稱受影響為孤立的一小部分客戶，但全面維持不可用至少再 24 小時；成因與使用者資料是否被存取未明，不能寫成資料外洩。來源：<a href="https://status.blackboard.com/incidents/c35ypdd8l8zq">Blackboard 狀態頁</a></li>
+<li><strong>加拿大 Rogers 客戶資料遭第三方存取（已證實）</strong>：部分網路與電視客戶姓名、地址、email、電話與帳號號碼可能遭存取，信用卡、出生日期、密碼未受影響，人數未公布。來源：<a href="https://www.reuters.com/legal/litigation/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-2026-12-26/">Reuters</a></li>
+<li><strong>義大利 Nexi 約 4.2 萬筆交易卡資料外洩（已證實）</strong>：12 月 10 日偵測未授權存取，少數含 CVV；約 4.2 萬筆為交易筆數、非人數，已通知支付組織與客戶並通報資料保護機關。來源：<a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html">The Hacker News</a></li>
+<li><strong>澳洲 Supré 結帳頁 WebRTC 側錄</strong>：11 月 10 日至 12 月 24 日側錄程式經第三方腳本散布，逾 3.2 萬名客戶卡資料可能被竊（公司揭露口徑），已移除。電商盤點結帳頁第三方腳本與 GTM 容器、監控異常 WebRTC 連線。來源：<a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html">The Hacker News</a></li>
+<li><strong>勒索組織 Redwire <span>聲稱</span>竊取美國醫療保險資料（未證實）</strong>：<span>聲稱</span>持有 Blue Cross Blue Shield of North Dakota 逾 300 萬筆、Kansas City 逾 88 萬筆等紀錄，<span>聲稱</span>公布期限 12 月 28 日 20:03 UTC；各機構均未證實，數字全為攻擊者<span>聲稱</span>。來源：<a href="https://qpulse.quasarcybertech.com/news/11848/redwire-ransomware-group-claims-breach-of-blue-cross-and-blue-shield-of-kansas-city">Quasar Cyber Tech</a></li>
+<li><strong>日本 Mynaportal 相關系統約 30 萬人個資可能外洩（官方 12 月 25 日公告）</strong>：地方政府線上申請與法人設立一站式服務 12 月 19 日遭未授權存取，未完成申請資料約 30 萬人，其中約 9,000 筆 My Number、約 11,000 筆帳戶號碼；尚未確認二次損害。來源：<a href="https://www.digital.go.jp/en/press/20261225_01">日本數位廳</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>ARTEX 落地醫療現場</strong>：Orlando Health 是院方自行確認 ARTEX 攻擊並主動下線系統的案例，假期期間舊系統盤點、零信任與紙本備援流程直接決定恢復速度；資料是否外洩仍未公布，不可推定。</li>
+<li><strong>第三方腳本側錄進化</strong>：Supré 案的 KghRtc／QuickFetch 經無障礙小工具、同意橫幅與惡意 GTM 容器散布，以 WebRTC 通道外送卡資料、不出現在一般網頁紀錄；結帳頁腳本清單與變更監控是防線。</li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li><strong>SANS ISC Wireshark 分布統計技巧</strong>（12 月 25 日日誌）：工具技巧而非威脅事件，適合假期值班快速判讀封包分布。來源：<a href="https://isc.sans.edu/diary/33654">SANS ISC</a></li>
+<li><strong>CVE 公開時間差</strong>：RSA、authentik、Solace 三案修復早於 CVE 紀錄公開數週，只訂閱 CVE 的掃描與 SLA 計時會系統性遲到；資產清單應同時追廠商公告管道。</li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>Movable Type 升 9.3.3／9.0.13／8.8.9（Premium 2.21）並清查，暫緩者限制管理介面 IP。</li>
+<li>RSA Authentication Manager 與 authentik 全節點升級，authentik 檢查 service account 異常。</li>
+<li>Solace 停用 web transport 或升同時修兩項的確認版；Proxmox VE 9 更新主控台套件、VE 8 限縮權限。</li>
+<li>晶豪科與雄獅旅遊合作夥伴／旅客防範冒充詐騙，匯款變更第二管道確認。</li>
+<li>PaperCut 對外伺服器維持阻斷，預排台北 12 月 29 日 07:00 修補；KEV 12 月 30 日到期 4 則先排程。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>SecurityWeek Movable Type：<a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/">https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/</a></li>
+<li>中央社晶豪科：<a href="https://www.cna.com.tw/news/afe/202612260127.aspx">https://www.cna.com.tw/news/afe/202612260127.aspx</a></li>
+<li>BleepingComputer Orlando Health：<a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/">https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/</a></li>
+<li>BleepingComputer Coinbase：<a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/">https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-26</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-26/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-26/</guid>
+      <pubDate>Sat, 26 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-26 資安日報：Adminer 未登入 RCE、anacron 後門、wolfSSL 無 CVE 繞過，Movable Type 與 CatDV KEV 今日到期；台灣診所個資聲稱更新。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：供應鏈信任連環出事——Adminer 未登入 RCE、anacron 後門與 wolfSSL 無 CVE 的驗證繞過同日揭露，ZeroTier 託管金鑰可能外洩；Movable Type 與 CatDV 的 KEV 期限就是今天。最急的一件：對外 Adminer 立即換成 6.3.4 並確認容器內版本。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>Adminer GHSA-ppcf-545x-q33p（CVSS 9.8，尚無 CVE，PoC 已公開，未傳已遭利用）</strong>：6.3.3 以前（含 5.x、5.x 無修補版）未登入者可經登入頁在伺服器執行程式碼，條件含 pdo_pgsql 驅動、伺服器可對外連線、可執行暫存目錄與 OpenSSL 3.x 引擎。換成 6.3.4 單檔並清查改名舊檔；官方 Docker latest 12 月 25 日下午仍指向受影響的 6.3.2，拉取後須確認容器內版本。同版另修 GHSA-g58q-jvwr-x3pg（CVSS 8.0）。來源：<a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">The Hacker News</a></li>
+<li><strong>anacron 後門 CVE-2026-159651（CVSS 3.1 7.0，未傳已遭利用）</strong>：Google Security 12 月 24 日揭露 Debian anacron 套件 2.3-46 至 2.3-53 藏有後門，符合特定雜湊的暫存檔可由排程以 root 執行；波及 Ubuntu 26.10、Kali 與 Debian testing／unstable，Debian 12／13 與 Ubuntu LTS 不受影響。升 2.3-53.1（Ubuntu 26.10 為 2.3-50ubuntu1.1）。來源：<a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor">Tenable FAQ</a></li>
+<li><strong>wolfSSL 三項用戶端憑證驗證繞過（研究員評 CVSS 3.1 9.1、無 CVE，未傳已遭利用）</strong>：12 月 25 日 oss-security 揭露，皆以 nginx 1.28.1 加 wolfSSL 與 ssl_verify_client on 重現；客戶端送來的 CA 可留在信任庫（4.2.0–5.9.4，5.9.6 修復）、伺服器鏈憑證被當信任 CA 與 TLS 1.3 恢復工作階段未驗私鑰（皆 5.9.4 修復）。用於 mTLS 者升 5.9.6、重建並完整重啟服務。來源：<a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html">The Hacker News</a>、<a href="https://seclists.org/oss-sec/2026/q4/1329">oss-security 原文</a></li>
+<li><strong>KEV 今天到期（更新）</strong>：Movable Type CVE-2026-125615／144980 與 Quantum CatDV CVE-2026-156441／156442 均已遭利用，CISA 期限 12 月 26 日，目錄最新仍為 12 月 23 日版、12 月 25 日無新增。Movable Type 升 9.3.3／9.0.13／8.8.9，CatDV 升 10.8.1；升級不會移除陌生管理員與已寫入檔案，須一併清查鑑識。來源：<a href="https://runbooklabhq.com/news/threats-vulnerabilities-this-week-2026-12-25/">KEV 目錄彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>診所病患個資聲稱更新（未證實）</strong>：賣家聲稱 99 個資料庫、逾 422 萬筆仍屬暗網主張。衛福部部長石崇良 12 月 25 日表示已通知國內電子病歷與醫療資訊廠商啟動內部安全性掃描，截至受訪尚未接獲外洩通報；資訊處稱該論壇曾多次拼湊假資料，官方清查系統痕跡並比對樣本。下一步從主要供應商推動診所雲端聯防，已有 2,000 多家加入。來源：<a href="https://www.cna.com.tw/news/ahel/202612250124.aspx">中央社</a>、<a href="https://news.ltn.com.tw/news/life/breakingnews/5683366">自由時報</a></li>
+<li>查核缺口：未查得 TWCERT/CC 12 月 25 日新警訊原文，不列主張。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>ZeroTier 託管控制器金鑰可能外洩</strong>：12 月 18–22 日未授權存取內部網路、資料庫與有限帳務資料，可能觸及程式碼儲存庫與託管控制器金鑰；官方無法確認金鑰是否被取走，無證據顯示已被使用。建議新建網路遷移全部裝置、重設 MFA、清查陌生裝置與管理員；公告後新建網路使用新金鑰。來源：<a href="https://cyberinsider.com/zerotier-data-breach-network-security/">CyberInsider</a></li>
+<li><strong>新加坡 NHG Health 約 110 萬人資料遭存取</strong>：8–9 月三度未授權存取外部雲端 CRM，含姓名、聯絡方式、身分證號、年齡與慢性病行政代碼；病歷、信用卡與銀行資料在其他系統未受影響，官方稱尚無下載或外送證據，12 月 22 日檢查時發現。衛生部長推測可能使用 AI 工具，屬其研判、非鑑識結論。來源：<a href="https://www.straitstimes.com/singapore/personal-info-of-1-1m-people-accessed-in-cyberbreach-of-nhg-healths-customer-management-system">Straits Times</a></li>
+<li><strong>法國 CCIJP 記者證資料外洩（更新）</strong>：委員會證實 156,839 個帳號受影響，含姓名、照片、住址、電話與出生資料，HIBP 12 月 24 日收錄 84,944 個不重複電郵；19 歲嫌疑人已逮捕，平台待資安稽核完成前維持關閉。來源：<a href="https://frenchbreaches.com/en/alertes/ccijp-hack-press-card-data-leak-journalists-mxx3vbw8s4n1ardpstg">FrenchBreaches</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>Lazarus BLINDINGCAN 全面重寫</strong>：Gen Digital 12 月 23 日報告，11 月日本主機入侵，搭配 ChromElevator 與自製工具取得 Chrome／Edge App-Bound Encryption 金鑰，可離線解密密碼與 Cookie；另見日本第二台與菲律賓主機，初始入口未知。限制瀏覽器儲存密碼，獵捕使用者目錄 DLL 側載。來源：<a href="https://securityreview.com/news/gen-links-rewritten-blindingcan-backdoor-to-lazarus-intrusion-in-japan">SecurityReview</a></li>
+<li><strong>Eclipse Adoptium 簽章金鑰外洩</strong>：12 月 24 日 CI 密鑰被印入公開 GitHub Actions 日誌，Temurin 17 Linux x64 下載連結一度被改指向外部主機約 4 分鐘並以真金鑰簽署；官方稱已輪替密鑰，12 月 25 日下載 API 恢復，研究者未發現發行檔遭竄改，是否曾對外提供改版清單未證實。驗證下載 SHA-256。來源：<a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html">The Hacker News</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li><strong>無 CVE 的修補盲點</strong>：Adminer 與 wolfSSL 同日示範只追 CVE 的掃描會漏掉已公開 PoC 的 9.8 與 mTLS 繞過；資產清單應記錄元件版本與公告管道，不只 CVE 編號。</li>
+</ul>
+<h2>今日行動清單</h2><ol>
+<li>對外 Adminer 換 6.3.4 並確認容器內版本，清查改名舊檔。</li>
+<li>Movable Type 與 CatDV 今天完成 KEV 修補並清查陌生管理員。</li>
+<li>Ubuntu 26.10／Kali／Debian testing 更新 anacron；wolfSSL mTLS 升 5.9.6 並重啟。</li>
+<li>ZeroTier 託管網路重建並重設 MFA；Temurin 下載驗證 SHA-256。</li>
+<li>PaperCut 對外伺服器維持阻斷，預排台北 12 月 29 日 07:00 修補。</li>
+</ol>
+<h2>相關連結</h2><ul>
+<li>The Hacker News Adminer：<a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</a></li>
+<li>Tenable anacron FAQ：<a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor">https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor</a></li>
+<li>中央社診所個資更新：<a href="https://www.cna.com.tw/news/ahel/202612250124.aspx">https://www.cna.com.tw/news/ahel/202612250124.aspx</a></li>
+<li>CyberInsider ZeroTier：<a href="https://cyberinsider.com/zerotier-data-breach-network-security/">https://cyberinsider.com/zerotier-data-breach-network-security/</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-25</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-25/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-25/</guid>
+      <pubDate>Fri, 25 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-25 資安日報：PaperCut 零日已遭利用、Forgejo 與 Movable Type 確認遭利用，ServiceNow 與 Apple KEV 今日到期；台灣診所個資聲稱清查中、好市多 870 筆外洩。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：已遭利用漏洞連環更新——PaperCut 零日修補要等到台北時間 12 月 29 日清晨，Forgejo 與 Movable Type 均確認遭利用；台灣暗網聲稱販售逾 422 萬筆診所病患資料，衛福部清查真偽中。最急的一件：對外 PaperCut NG／MF 先阻斷網際網路存取。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>PaperCut NG／MF 零日（尚無 CVE，已遭針對性利用）</strong>：PaperCut 12 月 24 日警告，攻擊者以 AI 輔助多步驟攻擊鏈鎖定對外 NG／MF 伺服器，情報來自 Anthropic 與外部研究者；26.0.7／25.0.14 仍受影響，受影響範圍與受害數未公布，Hive、Pocket、Mobility Print、Print Deploy 不受影響。修補 26.0.8／25.0.15 預計 12 月 28 日 23:00 UTC（台北 12 月 29 日 07:00）發布，24 版以前無法回移植、須先升至 26 版。修補前阻斷網際網路存取（含反向代理），清查陌生管理員、權限變更、不明外掛檔與異常外連，疑似入侵應以乾淨備份重建。來源：<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">BleepingComputer</a></li>
+<li><strong>Forgejo CVE-2026-159194（CVSS 3.1 9.9，已遭利用）</strong>：PR 建立未驗證 base 為具名分支，登入使用者可讓攻擊者控制的 pull_request_target 工作流程帶著儲存庫密鑰執行；12 月 22 日已用於攻擊 Codeberg 上的 Forgejo 組織，未列入 CISA KEV。升 17.0.5／15.0.15（16.x 已停止支援、無修補，須升 17.0.5），未升級先停用 Actions，事後輪替 Actions 密鑰並清查異常工作流程。來源：<a href="https://forgejo.org/releases/">Forgejo</a>、<a href="https://www.rescana.com/post/forgejo-cve-2026-159194-pull-request-target-actions-secret-theft-upgrade-now">Rescana 彙整</a></li>
+<li><strong>Movable Type 更新 CVE-2026-139968（CVSS 4.0 9.3／3.0 9.8，廠商確認已觀察到攻擊）</strong>：JVN 12 月 24 日更新，Listing Framework 程式碼注入讓未登入者執行任意 Perl 程式碼，5.1 以後含停止支援版本皆受影響；同批 CVE-2026-144980 亦遭利用，CISA KEV 期限 12 月 26 日。升 9.3.3／9.0.13／8.8.9（Premium 9.3.3／9.0.13／2.21），未升級先限縮 mt.cgi 與 mt-data-api.cgi 來源並鑑識。來源：<a href="https://jvn.jp/en/jp/JVN87281170/">JVN</a></li>
+<li><strong>ServiceNow CVE-2026-138442 與 Apple CVE-2026-145459（KEV 期限今天 12 月 25 日）</strong>：ServiceNow AI Platform 未登入沙箱逃逸（CVSS 4.0 9.3）已遭利用，自架實例依 KB3241765 升修復版並鑑識，託管實例確認廠商已更新；iOS／iPadOS MobileBackup 漏洞（CVSS 3.1 7.0）升 27.3.1，舊分支須跨版升級。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA</a>、<a href="https://www.ithome.com.tw/news/181640">iThome</a></li>
+<li><strong>MongoDB Ops Manager CVE-2026-155101 更正（CVSS 4.0 9.3／3.1 9.8，未傳已遭利用，公開 PoC 已出現）</strong>：MongoDB 12 月 24 日更正 CVE 紀錄，8.0.29／9.0.3 為修復版（12 月 3 日已發布），影響 8.0.0–8.0.28 與 9.0.0–9.0.2；自助註冊開啟（預設）時未登入者可重設他人密碼含 Global Owner。升 8.0.29／9.0.3，未升級先設 mms.user.invitationOnly=true 並限縮主控台存取。來源：<a href="https://www.upwind.io/blog/mdr/one-letter-takeover-inside-the-critical-mongodb-ops-manager-password-reset-flaw-cve-2026-155101">Upwind 分析</a></li>
+<li><strong>Windows SMB 簽章缺陷 CVE-2026-126983（CVSS 7.4，尚無修補、未傳已遭利用）</strong>：微軟 12 月 23 日 ADV260003 警告，SMB 3.1.1 AES-GMAC nonce 重用可讓中間人偽造簽章訊息，影響 Windows 11 23H2–26H2 與 Server 2022／2025。緩解三選一：強制 SMB 加密（RDMA 系統唯一選項）、移除 AES-GMAC（RDMA 系統禁用，可能當機）、停用 Multichannel；Samba 升 4.25.3／4.24.10／4.23.14。來源：<a href="https://runbooklabhq.com/news/windows-smb-signing-aes-gmac-cve-2026-126983/">ADV260003 彙整</a></li>
+<li><strong>IBM Verify Access 六項重大漏洞（最高 CVE-2026-125351／CVE-2026-17205，皆 CVSS 3.1 9.8，未傳已遭利用）</strong>：未登入範本注入執行指令、驗證繞過、權杖偽造等，影響 Security Verify Access 10.0–10.0.9.4 IF1 與 Verify Identity Access 11.0–11.0.3.2 IF1，無緩解措施。升 10.0.9.5／11.0.4。來源：<a href="https://www.rescana.com/post/ibm-security-verify-access-cve-2026-125351-cve-2026-17205-rce-auth-bypass-patch-now">IBM 公告彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>診所病患個資聲稱（未證實）</strong>：中國地下論壇「長安不夜城」賣家聲稱握有 99 個資料庫、逾 422 萬筆台灣診所病患資料，開價 2,000 美元。衛福部 12 月 24 日晚間表示該論壇曾多次拼湊假資料，這次拼湊機會不低但尚未確定；已聯絡資安署、向檢調報案，清查電子病歷系統業者紀錄並比對流出樣本，地方衛生局展開行政檢查。民眾慎防冒充診所或衛福部的精準詐騙。來源：<a href="https://www.cna.com.tw/news/ahel/202612240361.aspx">中央社</a></li>
+<li><strong>台灣好市多 870 筆會員資料外洩（已證實）</strong>：攻擊者盜用會員帳號異常存取，511 筆含姓名、電郵、電話、地址與身分證字號，359 筆僅會員卡號；未涉及密碼與信用卡完整資料。公司已封鎖異常帳號、通報主管機關並通知受影響會員。建議改密碼、啟用雙重驗證，慎防假冒好市多詐騙。來源：<a href="https://www.cna.com.tw/news/ahel/202612240257.aspx">中央社</a></li>
+<li><strong>資安院企業漏洞管理調查（12 月 24 日）</strong>：資安署與資安院訪視 30 家國內企業，73% 未將漏洞處理程序文件化、58% 無正式揭露流程、38% 未明確界定應變權責；同步發布《企業產品資安漏洞管理實務》電子書，含 PSIRT、SBOM 與歐盟 CRA 通報及 8 個模擬案例。來源：<a href="https://www.ithome.com.tw/news/181660">iThome</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>ScyllaDB Cloud 入侵（11 家客戶受影響）</strong>：攻擊者 12 月 16–19 日利用內部建置監控服務 SSRF 零日取得 Jenkins 管理員權杖，約 17 小時進入生產控制平面，讀取部分客戶叢集資料，少數叢集觀察到資料外送，未發現竄改；12 月 19 日曾以已移除但未撤銷的憑證重返。客戶應輪替資料庫憑證、清查 12 月 16 日後用量與陌生 IP 白名單。來源：<a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/">SecurityWeek</a></li>
+<li><strong>Omaha 與 Douglas County 勒索（資料遭竊已證實，組織身分為聲稱）</strong>：12 月 13 日起的攻擊確認為勒索軟體且資料遭竊，官方稱入口為 NemesIIS（CVE-2026-142748）；INC 聲稱犯案並威脅外洩，官方未確認，被竊資料類型未公布，近 50 萬為 Omaha 人口而非受害人數。微軟 12 月 23 日修正 Hyper-V 系統未收到 12 月更新的派送問題，Hyper-V 與 IIS 應重掃更新。來源：<a href="https://searchandshield.com/news/omaha-douglas-county-cyberattack">事件彙整</a></li>
+<li><strong>Casio／Yotpo 供應商外洩</strong>：評論供應商 Yotpo 遭入侵，Casio 日本、美國、英國網店合計 1,350,867 筆紀錄（非人數）可能外洩，含姓名、電郵、電話，不含信用卡與帳號密碼；Casio 自身系統未發現入侵，已停用 Yotpo 收集。來源：<a href="https://hol.org/blog/casio-yotpo-supplier-breach">Casio 公告彙整</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>PaperCut AI 輔助零日攻擊</strong>：見今日必修第 1 項；廠商稱自動化機器人在修補發布後 24–48 小時內即可反推並武器化，因此提前公告發布時間讓客戶預排升級窗口。</li>
+<li><strong>Zscaler Android 惡意程式報告</strong>：2025 年 9 月至 2026 年 8 月其雲端阻擋近 2,200 萬次 Android 惡意程式交易，金融詐騙類年增 176.5%；PromptSpy 以 Gemini 解讀畫面決定點擊、BTMOB 查詢可用 AI 模型、數百個 AI 生成網頁散布惡意 APK 且藏提示注入。檢查 Accessibility 權限與 Play Protect。來源：<a href="https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/">Help Net Security</a>、<a href="https://www.zscaler.com/blogs/security-research/threatlabz-2026-mobile-report-how-ai-reshaping-android-malware">Zscaler ThreatLabz</a></li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li><strong>DNSSEC 快取汙染研究（Unit 42，12 月 22 日報告、iThome 12 月 24 日報導）</strong>：BIND、Knot Resolver、PowerDNS Recursor 曾把偽造回應標記為已驗證，Unbound 變體亦回傳偽造資料；修補已於 7 月發布（BIND 9.20.26／9.21.24、Unbound 1.25.2、Knot 6.4.1、PowerDNS 5.2.12／5.3.9／5.4.4），未傳已遭利用。仍在舊版的解析器應升級。來源：<a href="https://www.ithome.com.tw/news/181646">iThome</a>、<a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html">The Hacker News</a></li>
+<li>查核缺口：CISA KEV 目錄最新仍為 12 月 23 日版，12 月 24 日未查得新增；TWCERT/CC 未查得 12 月 24 日新警訊（最新為 12 月 22 日）。</li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>對外 PaperCut NG／MF 立即阻斷網際網路存取，清查入侵跡象，預排台北 12 月 29 日 07:00 升級。</li>
+<li>Forgejo 升 17.0.5／15.0.15 並輪替 Actions 密鑰；Movable Type 升 9.3.3／9.0.13／8.8.9，12 月 26 日 KEV 期限前完成。</li>
+<li>ServiceNow 與 Apple KEV 今天到期：修補並鑑識，iPhone／iPad 升 27.3.1。</li>
+<li>MongoDB Ops Manager 升 8.0.29／9.0.3 或關閉自助註冊；IBM Verify Access 升 10.0.9.5／11.0.4；Windows SMB 依 RDMA 有無選緩解。</li>
+<li>Hyper-V 與 IIS 重掃 12 月更新；台灣民眾慎防冒充診所、衛福部與好市多的詐騙訊息。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>BleepingComputer：<a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/</a></li>
+<li>JVN：<a href="https://jvn.jp/en/jp/JVN87281170/">https://jvn.jp/en/jp/JVN87281170/</a></li>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/ahel/202612240361.aspx">https://www.cna.com.tw/news/ahel/202612240361.aspx</a></li>
+<li>SecurityWeek：<a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/">https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-24</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-24/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-24/</guid>
+      <pubDate>Thu, 24 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-24 資安日報：CISA 新增 4 項 KEV、期限 12/26，PAN-OS 期限今天；研華與宜鼎揭露資安事件，DigiCert 購物車遭植入信用卡側錄程式。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。三則版試行首日：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div>今日主軸：CISA 12 月 23 日新增 4 項已遭利用漏洞、聯邦期限 12 月 26 日，PAN-OS 已遭利用漏洞期限就是今天；台灣研華與宜鼎同在 12 月 23 日晚間揭露資安事件。最急的一件：今天完成 PAN-OS 修補或緩解。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>PAN-OS CVE-2026-0342（CVSS 4.0 8.3，已遭利用，KEV 期限 12 月 24 日）</strong>：SAML 簽章驗證缺陷，未登入攻擊者可造成阻斷服務、重開機進維護模式或讓防火牆對內部服務發請求；影響使用 SAML 認證設定檔的 PA／VM-Series 與 Panorama，Prisma Access 亦有修復版，Cloud NGFW 不受影響。升 12.2.4-h5／12.1.11-h1／11.2.16-h4／11.1.16-h8／10.2.18-h16 等修復版；未修前停用 SAML、限縮管理介面與 Captive Portal 來源。來源：<a href="https://security.paloaltonetworks.com/CVE-2026-0342">Palo Alto Networks</a></li>
+<li><strong>Movable Type CVE-2026-125615／CVE-2026-144980（CVSS 3.0 9.8／7.5，已遭利用，KEV 期限 12 月 26 日）</strong>：CISA 12 月 23 日列入 KEV。CVE-2026-125615 為 mt-wizard.cgi 未登入作業系統指令注入；CVE-2026-144980 讓未登入者經 Data API list 端點取得敏感資訊。升 9.3.3／9.0.13／8.8.9（同時涵蓋兩項），修補後鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Quantum CatDV Server CVE-2026-156441／CVE-2026-156442（CVSS 3.1 9.1／7.7，已遭利用，KEV 期限 12 月 26 日）</strong>：CVE-2026-156441 缺少關鍵功能驗證，未登入可建立含管理員在內的帳號；CVE-2026-156442 為高權限已登入者 SQL 注入。10.8.1 以前受影響，升 10.8.1，清查陌生帳號並鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Trellix HX 三漏洞零日利用（CVE-2026-13403 CVSS 4.0 10.0、CVE-2026-107105／107101 皆 9.2）</strong>：Trellix 12 月 5 日證實少數客戶 HX 設備遭利用，未登入者可控制對外暴露的 HX；12 月 14 日公布三個 CVE、12 月 16 日更新 HX-DMZ 修補，未列入 CISA KEV。確認 Security Content 999.108 以上（Managed Defense 999.208；5.3.0–5.3.2 為 999.109／999.209），HX-DMZ 先斷網套 Hotfix 1 與 999.110／999.210。來源：<a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">Trellix</a></li>
+<li><strong>MongoDB Ops Manager CVE-2026-155101（CVSS 4.0 9.3／3.1 9.8，未傳已遭利用）</strong>：自助註冊開啟（預設）時，未登入者可藉 Unicode 大小寫處理不一致重設他人本機帳號密碼，含 Global Owner；影響 8.0.0–8.0.29 與 9.0.0–9.0.3，廠商文件對 8.0.29／9.0.3 是否已修復說法不一致，公開公告未列修復版。先設 mms.user.invitationOnly=true、限縮主控台網路存取，向廠商確認修復版並查稽核日誌。來源：<a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">The Hacker News</a></li>
+<li><strong>Grafana CVE-2026-142621（CVSS 4.0 9.2，未傳已遭利用）</strong>：SQL Expressions 競態條件可讓 Viewer（匿名 Viewer 開啟時甚至未登入）造成伺服器記憶體損毀、當機或可能執行程式碼；13.1.0 起預設啟用。升 13.4.1／13.3.4／13.2.9／13.1.13／13.0.16／12.4.18，或先停用 sqlExpressions。來源：<a href="https://blog.ostorlab.co/grafana-sql-expressions-rce-cve-2026-142621.html">Grafana 公告彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>宜鼎（5289）12 月 23 日重訊</strong>：部分資訊系統遭外部網路攻擊，部分履歷資料及員工姓名、公務電子郵箱地址遭未經授權存取，部分服務一度中斷、陸續恢復；人數、欄位、入侵途徑未公布，公司稱財務業務尚無重大影響。曾投遞履歷者慎防冒充招聘釣魚。來源：<a href="https://mops.twse.com.tw/mops/web/t05st02?enterDate=1151223&amp;companyId=5289&amp;serialNumber=3&amp;marketKind=otc">公開資訊觀測站</a>、<a href="https://udn.com/news/story/7240/9958857?utm_source=pnn&amp;utm_medium=referral">聯合新聞網</a></li>
+<li><strong>研華（2395）12 月 23 日重訊</strong>：遭受網路攻擊，已隔離系統、停用帳號、更換憑證並清除惡意程式；公司稱未影響營運、未造成重大影響，未說明資料存取範圍。來源：<a href="https://www.cna.com.tw/news/aie/202612230348.aspx">中央社</a></li>
+<li><strong>Juniper Contrail Networking 9 項漏洞（TWCERT/CC 12 月 22 日）</strong>：CVE-2026-154505 等 9 項皆 CVSS 8.8，含 STARTTLS 繞過與跨 VRF 路由注入；21.4.L5 以前受影響，更新至 21.4.L5 以上。來源：<a href="https://www.twcert.org.tw/tw/cp-169-11617-5e262-1.html">TWCERT/CC</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Sompo Japan 供應商事件更新</strong>：Scala Communications 的 i-entry 問卷系統 12 月 4 日遭未經授權存取，最新揭露可能波及約 2,757 萬筆紀錄（非人數、含重複），其中約 1,162 萬筆含姓名、聯絡資料、生日與保單號，約 96 萬筆自由填答可能含健康資訊；不含銀行帳戶、信用卡與日本個人編號，公司稱自身系統未遭入侵、未發現公開或濫用證據。此為同一供應商兩個月內第二起事件。來源：<a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/">SecurityWeek</a></li>
+<li><strong>DigiCert 購物車信用卡側錄</strong>：Sansec 12 月 22 日發現 QuickFetch 側錄程式經 TransPerfect OneLink 翻譯服務設定檔注入 DigiCert 購物車，可竊卡號、效期、CVV 與聯絡資料；同組 12 月 21 日亦竄改 Clarip 腳本影響 Barnes &amp; Noble 等站。影響人數、存續時間未公布，憑證簽發未傳受影響。盤點結帳頁第三方腳本與供應商設定檔。來源：<a href="https://sansec.io/research/quickfetch-supply-chain-attacks">Sansec</a>、<a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/">BleepingComputer</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Cloudflare AI 代理攻擊案例（12 月 22 日）</strong>：匿名案例中代理先掃描主站未果，轉攻可預測編號的 PR 預覽站（約 3,000 次猜測、800 個回應，取得逾 4,200 份測試報告約 200 MB），再經未受主站保護覆蓋的預設網域讀取工作階段，最後持有效 API 權杖停留約 10 小時、約 10,000 次 429 仍未被撤銷。Cloudflare 稱 12 月 1 日以來事件通報量增 3,000%，屬廠商自家口徑、無基準數字。清查 staging、預覽站、舊子網域與預設網域，權杖最小權限並以權杖為單位限速。來源：<a href="https://kyberkit.com/en/articles/cloudflare-ai-agent-attacks-case-study-defence">Cloudflare 案例彙整</a></li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li>iThome 12 月 23 日資安日報彙整 W3C、Ivanti ITSM 與 ARTEX 等前日事件（已於本專頁前幾日報導，今日不重複）。來源：<a href="https://www.ithome.com.tw/news/181618">iThome</a></li>
+<li>查核缺口：TWCERT/CC 12 月 23 日未查得新警訊（最新為 12 月 22 日 Juniper 與 EFence）；IBM Verify Access 27 漏洞（最高 CVE-2026-17205，CVSS 9.8）僅見彙整來源、未取得廠商公告原文，不列入今日必修主張。</li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>PAN-OS 今天完成修補，未修前停 SAML、限縮管理與 Captive Portal 來源。</li>
+<li>Movable Type 升 9.3.3／9.0.13／8.8.9、CatDV 升 10.8.1，12 月 26 日前完成並鑑識。</li>
+<li>Trellix HX 確認 Security Content 版本，HX-DMZ 斷網套 Hotfix 1。</li>
+<li>MongoDB Ops Manager 改邀請制註冊並限縮存取；Grafana 升級或停用 sqlExpressions。</li>
+<li>清查結帳頁第三方腳本、staging／預覽站與預設網域；宜鼎履歷投遞者慎防招聘釣魚。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog</a></li>
+<li>Palo Alto Networks：<a href="https://security.paloaltonetworks.com/CVE-2026-0342">https://security.paloaltonetworks.com/CVE-2026-0342</a></li>
+<li>Trellix：<a href="https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/">https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/aie/202612230348.aspx">https://www.cna.com.tw/news/aie/202612230348.aspx</a></li>
+<li>Sansec：<a href="https://sansec.io/research/quickfetch-supply-chain-attacks">https://sansec.io/research/quickfetch-supply-chain-attacks</a></li>
+<li>SecurityWeek：<a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/">https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/</a></li>
+</ul>
+<p>Facebook 早上主貼文發布呼叫中斷、讀回確認尚未發布，待補發後更新連結；午間台灣焦點與晚間威脅觀察草稿已備妥。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-23</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-23/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-23/</guid>
+      <pubDate>Wed, 23 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-23 資安日報：CISA 新增 ServiceNow 與 Apple 兩項 KEV、期限 12/25，台灣 ZONE Wallet 與 EFence 高風險漏洞，四家上市櫃公司揭露資安事件。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div>今日主軸：CISA 12 月 22 日新增 2 項已遭利用漏洞，聯邦修補期限同為 12 月 25 日；台灣有 ZONE Wallet 與 EFence 兩組高風險漏洞待更新，四家上市櫃公司同日揭露資安事件。最急的一件：ServiceNow 自架實例與 Apple 裝置在 12 月 25 日前完成修補。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>ServiceNow AI Platform CVE-2026-138442（CVSS 4.0 9.3，已遭利用，KEV 期限 12 月 25 日，更新）</strong>：不安全反射讓未登入遠端攻擊者逃逸腳本沙箱、執行任意程式碼。ServiceNow 12 月 17 日揭露時稱修補前已遭有限利用；CISA 12 月 22 日列入 KEV。自架／夥伴託管實例依 KB3241765 升至修復版（如 Zurich Patch 12 W46 以上、Australia Patch 5b W48），託管實例確認版號；無緩解措施，修補後仍須鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Apple iOS／iPadOS CVE-2026-145459（CVSS 3.1 7.0，已遭利用，KEV 期限 12 月 25 日）</strong>：MobileBackup 處理特製 SQLite 資料庫可執行任意程式碼；Apple 稱可能已用於針對特定人士的精密攻擊（舊於 iOS 27.3）。12 月 21 日發布 iOS／iPadOS 27.3.1 修補，CISA 12 月 22 日列入 KEV。舊分支（26.x、18.x、17.x）更新未含此修補，須跨版升 27.3.1；企業以 MDM 拉高最低版本。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a>、<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Samba CVE-2026-125632／CVE-2026-135113（皆 CVSS 3.1 9.8，未傳已遭利用）</strong>：12 月 17 日修補 15 個漏洞。CVE-2026-125632 讓匿名 SMB 連線讀取伺服器記憶體，竊密碼雜湊、網域控制站機器帳號密碼與 SMB 工作階段金鑰（所有伺服器角色）；CVE-2026-135113 為 AD DC LDAP 堆積溢位，可 root 執行任意程式碼。升 4.25.4／4.24.11／4.23.15，修補後輪替可能已暴露的憑證。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+<li><strong>Nu HTML Checker GHSA-h42g-x9f9-rgvr（CVSS 9.8，已遭利用於 W3C 入侵）</strong>：以網頁服務執行時，未登入者可藉 schema 參數執行任意指令；W3C 驗證器即因此遭入侵（見外洩節）。自架者升 26.12.22，勿未驗證對外開放，查日誌中帶 data: URL 的 schema／preset 請求。來源：<a href="http://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>ZONE Wallet App 5 個漏洞（TWCERT/CC TVN-202612013，12 月 22 日）</strong>：CVE-2026-157037 與 CVE-2026-157039 皆 CVSS 4.0 9.3，未登入遠端攻擊者可偽造身分憑證，分別改帳戶綁定、更換生物辨識資料取得有效權杖接管帳號；另有身分偽造改安全設定（6.9）等。影響 5.20.0 以前，未傳已遭利用。升 6.4.0 以上（商店已上架 6.4.1），舊手機也要更新，檢查帳戶綁定與交易紀錄。來源：<a href="https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html">TWCERT/CC</a></li>
+<li><strong>EFence 電子柵欄 6 個漏洞（TWCERT/CC TVN-202612014，12 月 22 日）</strong>：CVE-2026-157121／157122 為未驗證 SQL 注入（CVSS 4.0 9.3），可讀寫刪除資料庫；CVE-2026-157120（8.7）可用有效註冊識別碼解除行動裝置管理控管；另有政策與存取紀錄外洩、XXE。影響 1.2.66 DB 55 以前，未傳已遭利用。升 1.2.69 DB 58 以上，Android App 升 3.3.2 以上。來源：<a href="https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html">TWCERT/CC</a></li>
+<li><strong>四家上市櫃公司揭露資安事件（12 月 21–22 日重訊）</strong>：展碁國際（6776）經銷商 CSP 訂閱平台遭攻擊，經銷商聯絡姓名、電郵、電話與訂閱產品資訊可能遭存取（未涉信用卡），平台停用鑑識中；美好證券（6021）部分網路服務疑遭攻擊，已鑑識並通報主管機關；同致（3552）主動中斷對外連線，對外資訊服務暫停、生產出貨正常，外洩與否調查中；國巨（2327）12 月 20 日發現部分雲端資料庫疑遭非法入侵，稱已控制、未發現個資外洩。四案是否相關未有證據；展碁經銷商留意冒用真實聯絡人與產品名的釣魚。來源：<a href="https://www.ithome.com.tw/news/181563">iThome</a>、<a href="https://www.cna.com.tw/news/afe/202612220024.aspx">中央社</a></li>
+<li><strong>台灣威脅量測</strong>：Fortinet 稱截至 12 月 14 日 30 天內台灣遭 3,300 萬次攻擊（平均每秒 13 次），最常被利用的仍是舊漏洞（Realtek CVE-2021-35394 等），科技與教育產業為主；微軟統計 2026 年上半年台灣客戶占全球受威脅影響 3.9%、全球第 4、亞太之首（兩者口徑不同、不可相加）。來源：<a href="https://www.ithome.com.tw/news/181528">iThome</a>、<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>W3C 遭入侵、全部帳號密碼重設</strong>：攻擊者 12 月 19 日以 Nu HTML Checker 漏洞進入，32 小時內以沿途取得的 SSH 金鑰與系統密碼橫向移動，複製帳號密碼雜湊目錄，讀取部分員工與董事信箱、會員紀錄與內部文件；12 月 20 日因異常存取權杖警報被發現並切斷。W3C 稱尚無資料遭濫用證據、規格文件未被竄改，驗證器等 6 項服務暫停。帳號持有者重設密碼並更換重用密碼。來源：<a href="http://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">The Hacker News</a></li>
+<li><strong>USPS 證實遭網攻，The Cabal 聲稱竊資料（聲稱未證實）</strong>：美國郵政稱事件已圍堵、系統正常、無大規模攻擊跡象，未證實資料遭竊；The Cabal 12 月 19 日<span>聲稱</span>持有客戶紀錄、員工名錄、郵資交易、支票付款與數千組憑證（含約 5,700 組明文密碼），索費釋出 7.7 MB 樣本，BleepingComputer 未獨立驗證。來源：<a href="https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/">BleepingComputer</a></li>
+<li><strong>雀巢證實遭駭（更新）</strong>：部分員工、消費者與合作夥伴資料遭未授權存取，營運未受影響；Emperador 與 The Cabal 先前<span>聲稱</span>竊取 51GB 與近 98.7 萬筆紀錄，HIBP 分析 The Cabal 公開資料含逾 100 萬組獨立電郵及姓名、職稱、電話、雇主與地點。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>pymilvus 3.0.6 供應鏈攻擊</strong>：Milvus 官方 Python SDK 惡意版 12 月 22 日 07:24 UTC 上架 PyPI、約 30 分鐘後下架；專案 CI 機器人帳號 sre-ci-robot 直接提交竊資程式，import 即執行，鎖定雲端、Git、Vault 與 Claude Code／Codex／Gemini CLI 等 AI 工具憑證。研究人員稱載荷有 bug、在外送前崩潰，未證實成功竊取；快取、鏡像與容器映像仍可能留存。移除 3.0.6、釘版 3.0.5、清快取重建、輪替憑證。來源：<a href="https://socket.dev/blog/pymilvus-compromise">Socket</a></li>
+<li><strong>skills.sh 假 AI 技能更新：Vercel 移除 9,100 個</strong>：JFrog 統計 LeaderboardCoup 共 9,100 個惡意技能（3,778 個在 33 個 surge.sh 站、5,327 個在 448 個 GitHub「-kit」儲存庫），Vercel 已移除並封鎖 surge.sh 來源，承認稽核系統漏檢，新增未掃描警示。檢查安裝指令與 shell 歷史來源，移除可疑技能；執行過者輪替瀏覽器與錢包憑證。來源：<a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/">BleepingComputer</a></li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li>TeamT5 追蹤 2026 年亞太 474 起攻擊行動，台灣 193 起 APT 居首，IT 服務商與電信業者成跳板；日本政府示警新年長假若無法及時修補，可預防性暫停非必要系統。來源：<a href="https://www.ithome.com.tw/news/181565">iThome 資安日報 12 月 22 日</a></li>
+<li>W3C 與法國 ANSSI 同步推進後量子密碼轉型：Web Crypto 擬納入 ML-KEM 與 ML-DSA，ANSSI 建議 ECC 至少 384 位元、RSA 至少 3072 位元。來源：<a href="https://www.ithome.com.tw/news/181565">iThome</a></li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>ServiceNow 自架實例依 KB3241765 修補、Apple 裝置升 27.3.1，兩者 KEV 期限 12 月 25 日，修補後鑑識。</li>
+<li>ZONE Wallet 升 6.4.0 以上、EFence 升 1.2.69 DB 58 以上，檢查帳戶與裝置管理紀錄。</li>
+<li>Samba 升 4.25.4／4.24.11／4.23.15 並輪替憑證；自架 Nu HTML Checker 升 26.12.22。</li>
+<li>盤點 pymilvus 3.0.6 與 skills.sh 可疑技能，移除、清快取、輪替雲端與 AI 工具憑證。</li>
+<li>W3C 帳號重設密碼；展碁經銷商警惕冒名釣魚。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog</a></li>
+<li>TWCERT/CC ZONE Wallet：<a href="https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html">https://www.twcert.org.tw/en/cp-139-11610-6f174-2.html</a></li>
+<li>TWCERT/CC EFence：<a href="https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html">https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html</a></li>
+<li>iThome：<a href="https://www.ithome.com.tw/news/181563">https://www.ithome.com.tw/news/181563</a></li>
+<li>Socket：<a href="https://socket.dev/blog/pymilvus-compromise">https://socket.dev/blog/pymilvus-compromise</a></li>
+</ul>
+<p>Facebook 貼文發布呼叫中斷、讀回確認尚未發布，待補發後更新連結；12 月 22 日連結留言已補發。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-22</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-22/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-22/</guid>
+      <pubDate>Tue, 22 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-22 資安日報：Keycloak 認證繞過疑似利用、Ivanti 雲端 ITSM 憑證遭竊停服、國泰世華金管會要求 12/30 前函報。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div>今日主軸：身分與整合憑證成為攻擊面——Keycloak 認證繞過傳出疑似利用、Ivanti 雲端 ITSM 因客戶整合憑證遭竊全面停服；台灣國泰世華案金管會要求 12 月 30 日前函報。最急的一件：Ivanti ITSM 客戶立即輪替整合憑證，Keycloak 對外身分代理今天升級。</div>
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Keycloak CVE-2026-127227（CVSS v3.1 9.6）</strong>：身分代理流程未把完成旗標綁定使用者，持有任一受信任外部 IdP 帳號者可冒充任意本地帳號（含 realm 管理員），繞過密碼與 MFA。12 月 15 日修復、公開 PoC 隨後出現；BleepingComputer 12 月 20 日報導事件應變人員調查疑似以此入侵的案件，利用尚未證實、截至 12 月 21 日未列 CISA KEV。影響 Keycloak 26.8.2 以前（完整範圍未公布）且設定至少一個外部 IdP 者；升 26.8.3 以上，Red Hat build 26.4.19／26.6.10、RH-SSO 7.6.15，無緩解措施。升級後稽核管理員登入、新帳號與 IdP 變更。來源：<a href="https://censys.com/advisory/cve-2026-127227">Censys</a></li>
+<li><strong>Ivanti 雲端 ITSM 整合憑證遭竊、服務停服</strong>：攻擊者存取客戶分享給平台的整合憑證資料庫，憑證已被用於少數客戶 Microsoft 365／Entra 應用程式登入並發出 Graph 請求；Ivanti 12 月 21 日 03:22 UTC 起主動停服，無復原時間。最早可疑活動 12 月 17 日，登入來源含香港、中國、新加坡 IP。Ivanti 稱未發現零日證據、活動與自動化工具 ARTEX 相關（廠商說法）。客戶立即盤點並輪替所有整合憑證（電郵與目錄優先），獵捕 12 月 17 日起異常應用程式登入，特別檢查 Mail.ReadWrite、Mail.Send、User.Read.All、Directory.Read.All 權限。來源：<a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">The Hacker News</a></li>
+<li><strong>Mitel MiCollab／MiVoice 8 漏洞 KEV 期限已於 12 月 21 日到期（更新）</strong>：含 CVE-2026-146868（CVSS 9.9，已遭利用）。CISA 12 月 19–21 日無新增 KEV，目錄維持 2026.12.18 版。未完成者今日升級 MiCollab 10.3 HF1（10.3.0.105）／MiVB SVI R2.1.0.9-6 並清查入侵跡象。來源：<a href="https://activelyexploited.com/news/exploited-this-week-2026-12-15/">Actively Exploited 週彙整</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>國泰世華案更新（12 月 21 日）</strong>：金管會銀行局證實 12 月 20 日上午境外 IP 嘗試登入網銀、並對智能助理「阿發」身分驗證功能發異常請求；銀行立即停用受攻擊系統，稱外部登入全數失敗、系統未受損、無客戶資產損失與個資外洩，受影響客戶數未公布，攻擊手法由第三方鑑識中。金管會列重大偶發事件，要求全面清查並於 12 月 30 日前函報。iThome 報導銀行稱攻擊者可能掌握部分客戶資訊、資料並非由國泰世華流出（銀行說法，來源仍在調查）。客戶收到非本人驗證簡訊勿輸入、勿提供驗證碼，查 CUBE App 登入紀錄。來源：<a href="https://www.ithome.com.tw/news/181500">iThome</a>、<a href="https://news.cts.com.tw/cna/money/202612/202612213114308.html">中央社</a></li>
+<li><strong>Axiomtek AXWIO64.sys 驅動漏洞 CVE-2026-155421（CVSS 4.0 8.5，TWCERT/CC 為 CNA，12 月 21 日發布）</strong>：已登入本機攻擊者可讀寫任意實體記憶體與 I/O 埠，進而提權或當機；受影響 AXWIO64.sys 1.0，軟體已停止維護與散布，建議移除含該驅動的軟體。未傳利用證據。來源：<a href="https://www.twcert.org.tw/tw/cp-132-11606-17eab-1.html">TWCERT/CC</a></li>
+<li><strong>一週破口回顧</strong>：資安人科技網整理台壽 PDF 產製功能、新壽 OTP 檢查缺漏、和泰委外平台報表暫存空間三個已公布破口，提醒檢查對外文件產製功能、驗證後檢查與委外暫存權限。來源：<a href="https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13648">資安人科技網</a></li>
+</ul>
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Yazio 至少 2,650 萬用戶資料外洩</strong>：德國熱量追蹤 App 內部資料分析環境 11 月 15 日遭入侵、11 月 18 日發現、12 月 2 日首次揭露；12 月 18 日德州檢察長申報揭露規模。可能外洩姓名、電郵、生日、體重身高與飲食目標、訂閱與發票資訊、城市郵遞區號及 Polar 連結資料；公司稱密碼、完整卡號與銀行帳號未外洩，資料未被修改或刪除。入侵途徑未公布；留意引用真實發票細節的釣魚。來源：<a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/">BleepingComputer</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>skills.sh 至少 5,050 個假 AI 代理技能散布 Windows 竊資程式（JFrog，12 月 21 日）</strong>：3,778 個在 33 個 surge.sh 站、約 1,272 個在 GitHub「-kit」儲存庫，冒用 vercel-react-best-practices、mcp-builder 等熱門名稱並灌水安裝數攻佔排行榜；SKILL.md 指示代理執行腳本，載荷竊瀏覽器密碼與 cookie、錢包擴充、Steam／Roblox 工作階段。JFrog 未觀察到受害者。勿依排行榜安裝，安裝前逐行檢視 SKILL.md，檢查已裝技能來源；Windows 上執行過可疑技能應視為已感染並輪替憑證。來源：<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog Security Research</a></li>
+<li><strong>TWCERT/CC 提醒 AI 服務憑證外洩</strong>：引用 GitGuardian 報告，2025 年公開 GitHub 新增外洩機密約 2,900 萬筆（年增 34%），AI 服務憑證外洩年增 81%；建議撤銷疑似外洩金鑰、設定到期與輪替、最小權限。</li>
+</ul>
+<h2>值得一讀</h2>
+<ul>
+<li>今天三起事件同屬「身分面」：Keycloak 的代理登入旗標、Ivanti 的整合應用憑證、國泰世華的驗證觸發。共同教訓是應用程式身分與驗證流程本身需要與帳號同等級的監控：異常登入速率、Graph 權限盤點、驗證觸發限流，都該進 SOC 規則。</li>
+</ul>
+<h2>今日行動清單</h2>
+<ol>
+<li>Ivanti ITSM 客戶輪替所有整合憑證，獵捕 12 月 17 日起 Entra 應用程式異常登入。</li>
+<li>Keycloak 升 26.8.3 以上（Red Hat 對應版號），稽核管理員登入與 IdP 變更。</li>
+<li>Mitel 未升級者今天完成並鑑識；國泰世華客戶查登入紀錄、勿提供驗證碼。</li>
+<li>檢查 AI 代理技能來源與 SKILL.md，移除 surge.sh／「-kit」可疑技能。</li>
+<li>移除含 Axiomtek AXWIO64.sys 的停維護軟體；Yazio 用戶警惕發票釣魚。</li>
+</ol>
+<h2>相關連結</h2>
+<ul>
+<li>Censys：<a href="https://censys.com/advisory/cve-2026-127227">https://censys.com/advisory/cve-2026-127227</a></li>
+<li>The Hacker News：<a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html</a></li>
+<li>iThome：<a href="https://www.ithome.com.tw/news/181500">https://www.ithome.com.tw/news/181500</a></li>
+<li>BleepingComputer：<a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/">https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/</a></li>
+<li>JFrog：<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/</a></li>
+</ul>
+<p>Facebook 貼文發布中斷、讀回確認尚未發布，待補發後更新連結。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-21</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-21/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-21/</guid>
+      <pubDate>Mon, 21 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-21 資安日報：國泰世華網銀遭異常登入嘗試、豐興遭網攻；Mitel 8 漏洞 KEV 今日到期。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div>今日主軸：台灣同日兩起事件——國泰世華網銀與智能助理遭異常登入嘗試、豐興資訊系統遭網攻；國際上 Mitel 8 個已遭利用漏洞的 KEV 期限就是今天，備份代理與無線基地台再爆 CVSS 9.8–10.0。最急的一件：Mitel 今天升級並鑑識，國泰世華客戶先查登入紀錄。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Mitel MiCollab／MiVoice 8 漏洞（最高 CVE-2026-146868，CVSS 3.1 9.9，已遭利用，KEV 期限 12月21日）</strong>：12月18日列入 KEV 的 8 項（146857／146859／146868／146879／146888／155111／155112／155117）期限今天，7 項要求鑑識分流。升級 MiCollab 10.3 HF1（10.3.0.105）／MiVB SVI R2.1.0.9-6，升級後查入侵跡象；CISA 週末無新增 KEV，目錄維持 2026.12.18 版。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html">The Hacker News</a></li>
+<li><strong>ConnectWise R1Soft／Continuity 備份代理 CVE-2026-155756（CVSS 3.1 9.8）</strong>：偽隨機種子可預測，未登入者可冒充受信任 Backup Manager、以代理權限執行指令（廠商 12月18日公告、CVE 12月19日發布）。先限縮 TCP 1167 僅管理網段，再升 Manager 6.18.8.275、代理 Linux 6.18.8.275／Windows 6.18.8.274；Continuity 由廠商推送。未傳已遭利用、未列 KEV，廠商列 Priority 1。來源：<a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin">ConnectWise</a></li>
+<li><strong>TRENDnet TEW-921DAP 四個 CVSS 10.0 漏洞（CVE-2026-155980／155981／155983／155984）</strong>：12月20日發布，指令注入與缺失驗證，未登入可遠端執行指令，PoC 已公開；韌體 2.13B02／2.18B03 受影響，紀錄稱廠商未回應、尚無修補韌體，未列 KEV、未確認野外利用。管理介面勿暴露網際網路，移至管理 VLAN 並阻擋訪客網路存取。來源：<a href="https://www.tenable.com/cve/CVE-2026-155980">Tenable</a></li>
+<li><strong>Snipe-IT CVE-2026-156125（CVSS 3.1 9.8／4.0 9.3）</strong>：遠端使用者登入若啟用且標頭名稱設為 HTTP_ 開頭、前端未剝除該標頭，未登入者可冒充任一使用者（含超級管理員）。8.8.0 以前受影響，升級 8.8.1 以上；預設 REMOTE_USER 設定不受影響，未傳已遭利用。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>國泰世華網銀遭異常登入嘗試</strong>：12月20日上午多名客戶收到非本人發起的智能助理「阿發」驗證簡訊、部分網銀代號或密碼被鎖，社群回報境外 IP 登入失敗紀錄。銀行晚間稱已成功阻擋攻擊來源、客戶帳戶與資料安全無虞，暫停網頁版網銀與阿發個人化服務，委請外部資安公司調查並將通報主管機關；國泰金重訊稱無客戶資產損失及個資外洩。受影響人數與攻擊手法未公布。客戶查 CUBE App「其他－帳戶安全健檢狀態－查看登入紀錄」，非本人驗證簡訊勿輸入、勿提供驗證碼。來源：<a href="https://www.cna.com.tw/news/afe/202612200152.aspx">中央社</a></li>
+<li><strong>豐興資訊系統遭網攻</strong>：12月20日上午 8 時左右發現部分主機與電腦遭病毒攻擊，啟動防禦與備援並與外部技術人員處理；病毒排除前部分作業改人工。公司稱暫未發現資料外洩或營運重大影響跡象，入侵途徑與惡意程式種類未公布。來源：<a href="https://www.cna.com.tw/news/afe/202612200164.aspx">中央社</a></li>
+<li>查核缺口：未查得 TWCERT/CC 12月20–21日新警訊原文（搜尋僅見轉載彙整，未直接取得官方頁，故不列入貼文主張）；iThome 週末無新日報條目可核對。</li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>PPIH majica 外洩 748,515 名客戶詢問紀錄</strong>：唐吉訶德母公司 PPIH 與子公司 12月18日公告，12月16日偵測電子錢包 majica 伺服器遭未授權存取，詢問紀錄含電話 566,967、姓名 261,457、信箱 124,181，另有信用卡號 547（不含安全碼與效期）、銀行帳號 582、護照號碼 169（各欄位重疊不可相加）。公司研判利用漏洞入侵、未指明漏洞，12月16日已停服阻斷，截至 12月18日 15 時未確認二次危害。來源：<a href="https://www.straitstimes.com/asia/east-asia/japans-don-quijote-operator-reports-data-leak-affecting-over-748000-customers">The Straits Times</a></li>
+<li><span>聲稱</span>：Syntax 勒索組織 12月20日在外洩網站列名新加坡保險科技 Bolttech，<span>聲稱</span>持有 34 MB、逾 45 萬筆紀錄；Bolttech 未公開證實，真實性與範圍未驗證。</li>
+<li><span>聲稱</span>：Emperador 12月20日<span>聲稱</span>入侵美國配送商 GoJitsu、取得 2.4 GB 與 3,377,644 筆配送紀錄並索 47.5 萬美元；未經公司證實。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>GitHub fork PR 竊 CI 密鑰，12月20日疑似第二波</strong>：StepSecurity 12月20日分析，單一帳號 12月18–19日對 11 個公開 repo 開 20 個 fork PR，gemini-cli 與 genesis-world 的 GitHub Actions 在持有密鑰下執行攻擊者程式碼，加密結果經公開 artifact 外送（仍可下載）；另 7 個專案的 Vercel／Netlify 預覽建置疑似執行載荷，密鑰是否外洩未確認。12月20日另有新帳號對 11 個專案開 14 個 PR，是否同一行為者未確認。查 workflow_run 是否以密鑰執行 fork 程式碼，12月18–19日跑過 fork 建置就輪替環境變數，fork 建置須核准。來源：<a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack">StepSecurity</a></li>
+<li><strong>Zoom 自研 H.264 解碼器溢位爭議</strong>：研究員稱 zlt 解碼器有未修補緩衝區溢位、本機 PoC 可執行指令，8月通報後 Zoom 10月以「無法遠端利用」結案；Zoom 稱會議路徑不可達、已部署伺服器端防護並將推客戶端強化。遠端可利用性未證實，保持用戶端更新。</li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li>國泰世華事件的防禦重點不在「有沒有被攻破」的口號，而是身分驗證流程本身成為攻擊面：忘記帳密與智能助理驗證若可被大量觸發，簡訊 OTP 與帳號鎖定都會變成可用性與信任問題；金融業應對驗證觸發做速率限制、裝置與行為風險評分，並保留非簡訊的解鎖路徑。</li>
+<li>Oracle24Shell（CVE-2026-127507，CVSS 9.8）更新：Datadog 稱公開 exploit 出現約 10 小時後即有探測、未越過漏洞檢查，未確認野外利用；Oracle Database 升 19.33／23.26.4 或套 12月 CPU，限縮 TCP 1521。來源：<a href="https://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/">Datadog Security Labs</a></li>
+</ul>
+
+<h2>今日行動清單</h2>
+<ol>
+<li>Mitel 今天到期：升級 MiCollab 10.3 HF1／MiVB SVI R2.1.0.9-6 並鑑識。</li>
+<li>國泰世華客戶查 CUBE App 登入紀錄；非本人驗證簡訊勿輸入、勿提供驗證碼，帳號被鎖走 ATM／App／分行重設。</li>
+<li>R1Soft 限縮 TCP 1167 並升級 6.18.8.275／274；TRENDnet TEW-921DAP 管理介面下架公網、移管理 VLAN。</li>
+<li>查 GitHub workflow_run 與 Vercel／Netlify fork 建置，12月18–19日跑過就輪替密鑰。</li>
+<li>Snipe-IT 升 8.8.1 以上並檢查遠端使用者標頭設定；Oracle Database 套 12月 CPU 並限縮 1521。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>ConnectWise：<a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin">https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin</a></li>
+<li>中央社（國泰世華）：<a href="https://www.cna.com.tw/news/afe/202612200152.aspx">https://www.cna.com.tw/news/afe/202612200152.aspx</a></li>
+<li>中央社（豐興）：<a href="https://www.cna.com.tw/news/afe/202612200164.aspx">https://www.cna.com.tw/news/afe/202612200164.aspx</a></li>
+<li>The Hacker News（Mitel）：<a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html">https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html</a></li>
+<li>StepSecurity：<a href="https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack">https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack</a></li>
+</ul>
+<p>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid0mVyppr7dNNoQ3DPG4FmZo8oFHASszSZRT8tTWKfji6AGfnfFCUs1E6Qbztjvnxq9l/">https://facebook.com/100063356881022/posts/pfbid0mVyppr7dNNoQ3DPG4FmZo8oFHASszSZRT8tTWKfji6AGfnfFCUs1E6Qbztjvnxq9l/</a>；連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid0mVyppr7dNNoQ3DPG4FmZo8oFHASszSZRT8tTWKfji6AGfnfFCUs1E6Qbztjvnxq9l/?comment_id=1763498908882166">留言連結</a>。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-20</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-20/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-20/</guid>
+      <pubDate>Sun, 20 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-20 資安日報：Barracuda、PingAM、Drupal 三項 KEV 今日到期；Exalate Cloud 遭入侵整合權杖撤銷。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。</div>
+<div>今日主軸：Barracuda、PingAM、Drupal 三項已遭利用漏洞的 KEV 期限就是今天；Exalate Cloud 遭入侵，Jira、Salesforce、ServiceNow、Zendesk 整合權杖已被撤銷、同步暫停。最急的一件：三項到期 KEV 今天清倉並鑑識。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Barracuda ESG CVE-2026-151754（CVSS 9.2，已遭利用，KEV 期限 12月20日）</strong>：未登入指令注入可取得 root、植入持久檔案並刪日誌。9.2–9.4 套 BNSF-40690，9.1 以前升 9.4.0.033；修補不清除既有持久化，須鑑識。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>PingAM CVE-2026-133146（CVSS 9.5，已遭利用，期限 12月20日）</strong>：頂層 realm 自助註冊與保留使用者名稱碰撞可取得提權存取，影響 7.0.0–8.1.1。依 SECADV202609 升級並把自助註冊移出頂層 realm。</li>
+<li><strong>Drupal CVE-2026-154269（已遭利用，期限 12月20日）</strong>：JSON:API 授權檢查缺失可讀受限資料。升級 12.0.1／11.5.1／11.4.15／10.6.24，或停用 JSON:API。</li>
+<li><strong>Exalate Cloud 供應鏈入侵（更新）</strong>：12月16日未授權方進入部分雲端代管環境，12月17日發現並關閉路徑；12月19日更新確認 Atlassian、Salesforce、Zendesk 已停用 App 並撤銷權杖，ServiceNow 同步亦暫停，12月19–20日維護期間全部 Cloud 節點同步不可用。廠商稱勿解除安裝（停用期間無法重裝），Exalate Classic 5.39.1 安全更新已釋出；資料庫存取窗 12月16日 19:27 至 12月17日 05:47（CET），受影響客戶數與外洩資料未公布。有連接者輪替整合憑證、查該時窗存取紀錄。來源：<a href="https://status.exalate.com/incidents/l5vdzxzzg0pr">Exalate</a></li>
+<li><strong>VMware VMSA-2026-0012（12月17日公告）</strong>：13 漏洞，CVE-2026-149556（CVSS 9.3）為開啟 3D 加速的 VM 內管理員可逃逸至 ESX／Workstation／Fusion 主機。ESX 修復版與 11月 VMSA-2026-0011 相同（8.0 U3m 等），但 vCenter 仍須再升 8.0 U3n／9.1.2.0100（9.0 修補待定）；Workstation／Fusion 升 26H2、Remote Console 13.1.2。未傳已遭利用。</li>
+<li><strong>Linux 核心 CVE-2026-98432（CVSS 9.8，更新）</strong>：Google Project Zero 12月18日示範不需 Multipath TCP、一般 TCP 連線即可觸發 IPv4 連線設定競態 use-after-free（實驗室改版核心、加 200ms 延遲，未示範程式碼執行）。修復核心 10月已釋出（stable 5.10.272、5.15.223、6.1.190、6.6.159、6.12.113、6.18.56、7.2.10 或發行版對應版），關閉 MPTCP 不是修補；未傳野外利用、未列 KEV。來源：<a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html">The Hacker News</a></li>
+<li><strong>Acronis Backup cPanel 外掛更新</strong>：已遭利用的 CVE-2026-152070／152079（CVSS 8.8，KEV 期限 2027年1月1日）之外，HF6（build 1.9.3.1040）再修 CVE-2026-155513、152080（8.8）與 155514（3.3），廠商稱後三項未見利用跡象；安裝前先升 Cyber Cloud 與 agent 至 C26.11，1.9.4 依指引降回修復分支。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html">The Hacker News</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>政府每天逾 200 萬次資安攻擊</strong>：蕭美琴副總統 12月19日出席凱達格蘭學校結業典禮表示，政府每天面臨超過 200 萬次資安攻擊，企業、醫療與金融機構同樣面臨風險，國安、經濟與社會照顧須同步推動。來源：<a href="https://www.cna.com.tw/news/aipl/202612190109.aspx">中央社</a></li>
+<li><strong>金融業 AI 攻防與簡訊 OTP 退場</strong>：中信金資訊長賈景光 12月18日揭露，微軟漏洞通知晚間 7:30 到達後動員上百人、約 7 小時完成修補，並評估自動化關閉受影響功能；國泰世華副總劉浩翔指 AI 攻擊把修補窗口從 1 年壓到 1 天內，AI Agent 找到的漏洞與傳統掃描有大塊不交集。台新銀已推 App 生物辨識雙因子，因應明年簡訊 OTP 逐步退場。來源：<a href="https://www.cna.com.tw/news/afe/202612180188.aspx">中央社</a></li>
+<li>未查得 TWCERT/CC 12月19–20日新警訊（最近為 12月17日 Oracle 更新）；iThome 12月14–18日資安週報彙整 NemesIIS 與 ARTEX／Cairn 波及台灣等已報導事項，無新行動。</li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Konami Style 可能外洩約 224 萬筆註冊紀錄</strong>：Konami 12月17日公告，日本線上商店 12月16日遭未授權存取，2003年7月24日至 2026年12月16日註冊紀錄（姓名、生日、電話、地址、信箱、購買紀錄、登入 ID，不含密碼）與約 600 萬筆配送交易（姓名、電話、地址）可能外洩，部分已售數位遊戲序號亦可能遭取得；未含信用卡。已阻斷、停服維護並通報日本個資保護委員會，入侵途徑未公布、無勒索組織聲稱。</li>
+<li><strong>Quest Diagnostics 約 245 萬人</strong>：12月18日 SEC 8-K 揭露，10月12–21日 Quanum Lab Services Manager 遭存取，資料含姓名、生日、SSN、檢驗項目／結果／診斷碼與保險 ID（不含金融資訊與駕照號碼），郵寄通知與 Kroll 監測進行中；公司稱未見濫用證據。</li>
+<li><strong>波蘭能源 Orlen／Tauron（更新）</strong>：Orlen 12月17日遭勒索軟體攻擊，加油站刷卡與瓦斯交易受擾、立陶宛與斯洛伐克站點一度關閉，煉油廠與電廠正常運作，油庫配送 12月18日恢復；Tauron 兩家零售子公司系統遭存取、大量客戶個資可能遭取得。官方稱無證據顯示兩案相連，歸因未定（能源部長稱 Orlen 指向俄羅斯，未證實）。</li>
+<li><strong>FreshBooks 停服</strong>：12月17日偵測安全威脅後主動隔離、平台離線逾 24 小時，12月18日稱未見客戶帳號資訊受影響跡象，威脅性質與恢復時間未公布。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>五款假 Meta Muse App 竊 Facebook 工作階段</strong>：研究員 Hussein Saleh 12月17日揭露，App 通過審查後由伺服器遠端開啟隱藏登入畫面，在 App 內 WebView 載入真實 facebook.com 登入，擷取登入後（含 2FA）工作階段，受害人數未公布；五款已自 App Store 下架。裝過者刪除 App、登出所有工作階段並改密碼；只認開發者 Meta Platforms, Inc.。來源：<a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html">The Hacker News</a></li>
+<li><strong>GitHub 假修復留言投遞惡意程式</strong>：攻擊者在 Codex、Claude Code 等 repo 的 bug 報告下以客製化「假修復」誘使貼上 PowerShell 指令（研究員計 50 則留言、36 帳號、45 repo，至少一名開發者已執行；是否 AI 生成未證實），最終載荷未明。勿執行 issue 留言給的指令，已執行者視同主機遭入侵並輪替憑證。來源：<a href="https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/">BleepingComputer</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li>本週 CISA 四天新增 37 項 KEV、期限連環落在 12月19–21日：邊界設備、身分系統與整合平台同時清倉，修補後鑑識（後門管理員、刪日誌、權杖撤銷）比升級本身更不能省。</li>
+<li>查核缺口：PingAM 修復版號在廠商登入後公告，未能獨立核對；VMware vCenter 9.0 修補狀態各來源說法不一（待定／已釋出），以 Broadcom 公告為準。</li>
+</ul>
+
+<h2>今日行動清單</h2>
+<ol>
+<li>清倉今日到期三項 KEV：Barracuda ESG、PingAM、Drupal，修補後鑑識。</li>
+<li>Mitel 8 漏洞 12月21日期限前升級 MiCollab 10.3 HF1／MiVB SVI R2.1.0.9-6。</li>
+<li>盤點 Exalate 連接：勿解除安裝，輪替憑證並查 12月16–17日存取紀錄。</li>
+<li>vCenter 升 8.0 U3n／9.1.2.0100；Linux 伺服器裝修復核心並重啟（關 MPTCP 不算修補）。</li>
+<li>提醒同仁：假 Muse App 與 GitHub 假修復留言，勿在 App 內登入 Facebook、勿貼上來路不明指令。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>CISA KEV：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+<li>Exalate：<a href="https://status.exalate.com/incidents/l5vdzxzzg0pr">https://status.exalate.com/incidents/l5vdzxzzg0pr</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/aipl/202612190109.aspx">https://www.cna.com.tw/news/aipl/202612190109.aspx</a></li>
+<li>The Hacker News：<a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html">https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html</a></li>
+<li>BleepingComputer：<a href="https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/">https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/</a></li>
+</ul>
+<p>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid0JuH5tj69P2TZyBdWFJ145Y7gecQEwjG7hpbruy5LePogt5kpHUBNZZg56QwMchril/">https://facebook.com/100063356881022/posts/pfbid0JuH5tj69P2TZyBdWFJ145Y7gecQEwjG7hpbruy5LePogt5kpHUBNZZg56QwMchril/</a>；連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid0JuH5tj69P2TZyBdWFJ145Y7gecQEwjG7hpbruy5LePogt5kpHUBNZZg56QwMchril/?comment_id=2409391543160828">留言連結</a>。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-19</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-19/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-19/</guid>
+      <pubDate>Sat, 19 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-19 資安日報：CISA 新增 10 項 KEV，Mitel 8 漏洞期限 12/21；台灣四家公司揭露資安事故。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、疑似與聲稱分開標示。美國 12月18日發布者以原始時間標明。</div>
+<div>今日主軸：CISA 12月18日新增 10 項已遭利用漏洞（KEV），Mitel 通訊系統占 8 項、聯邦期限 12月21日；今天同時是 Cisco ASA/FTD、FortiWeb 等 18 項 KEV 到期日。最急的一件：Mitel 與今日到期邊界設備先清倉，ServiceNow 自架實例同步升級。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Mitel MiCollab／MiVoice 8 漏洞（最高 CVSS 3.1 9.9，已遭利用，KEV 期限 12月21日）</strong>：CISA 12月18日新增 CVE-2026-146857、146859、146868、146879、146888、155111、155112、155117。最嚴重 CVE-2026-146868（9.9）為登入後任意檔案上傳可執行程式碼；CVE-2026-146888（9.0）為 AWV 免登入指令注入（需知道進行中會議 ID）。影響 MiCollab 10.3.0.18 以前、MiVB SVI R2.1.0.9-5 以前；升級 MiCollab 10.3 HF1（10.3.0.105）／MiVB SVI R2.1.0.9-6，未升級先套用 Mitel 強化腳本 KB000129466 並阻擋 AWV 對外 80／443。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>ServiceNow AI Platform CVE-2026-138442（CVSS 4.0 9.3，已遭有限利用）</strong>：未登入沙箱逃逸可執行任意程式碼。ServiceNow 稱修復前偵測到有限利用並已通知受影響客戶、託管實例已更新；自架與合作夥伴須依 KB3241765 升級至修復版（如 Zurich Patch 12 W46 後、Australia Patch 5a W46 後、Brazil Patch 2 W46 後）。未公布攻擊規模與成功與否。來源：<a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html">The Hacker News</a></li>
+<li><strong>SonicWall SMA 1000 CVE-2026-152654（CVSS 3.0 9.8，疑似遭利用嘗試）</strong>：管理主控台 REST API 驗證繞過，未登入可讀改設定、SSH 可達時可能奪取作業系統。影響 6210／7210／8200v 的 12.4.3-03670 以前 12.4.x；升級 12.4.3-04052，未升級先限制 TCP 8443 僅管理網段、封鎖或限縮 TCP 22。廠商稱客戶系統遭利用尚未證實，12.5.x 與 SMA 100 不受影響。</li>
+<li><strong>Acronis Backup for cPanel &amp; WHM 兩漏洞（CVSS 8.8，已遭利用，KEV 期限 2027年1月1日）</strong>：CVE-2026-152070 與 CVE-2026-152079 均可本地提權，廠商稱有限 targeted 攻擊。升級 plugin build 1.9.3.1039（1.9.4 依廠商指引降回修復分支），並檢查備份計畫異動。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>今日到期 KEV 清倉（12月19日）</strong>：12月16日新增批次多數今日到期，含 Cisco ASA/FTD CVE-2026-131524（10.0）、FortiWeb CVE-2026-142383（9.8，後門管理員）、IIS2Bleed CVE-2026-145705、合勤 Zyxel CVE-2022-0342 等共 18 項。未完成者今天排維護窗，邊界設備修補後鑑識分流、清查陌生管理員並輪替憑證。</li>
+<li><strong>LiteLLM Proxy 五項漏洞（最高 9.9）</strong>：12月18日揭露，任一有效虛擬金鑰可竊取 AI 供應商金鑰與 master key、或提權為 proxy_admin 並逃逸沙箱；舊版另有未登入接管路徑。升級 1.108.33／1.112.9／1.113.7／1.114.1（1.114.0 仍受影響），輪替 master／salt／供應商金鑰與環境憑證，清查陌生管理員。揭露未稱已遭利用。</li>
+<li><strong>Apache Traffic Server 39 漏洞（兩項 CVSS 3.1 10.0）</strong>：CVE-2026-150577 與 CVE-2026-150543 為 10.0（CVSS 4.0 均 7.8），另 CVE-2026-150536（9.3）請求走私影響 9.0.0 起多版。升級 9.2.17／10.2.2；未傳已遭利用。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>大同、和泰、寬宏藝術、台智雲同晚揭露資安事故</strong>：四家 12月17日晚間發布重訊，多與委外系統有關。大同子公司群曜委外人資系統驗證與權限弱點遭利用，12 名員工部分人事資料遭存取及異動，已修復。和泰商用車活動平臺委外廠商一起資訊遭利用漏洞，約 3,117 筆車主姓名、手機與車牌可能遭讀取（不含地址與付款資訊），已修補、換金鑰，將簡訊通知。寬宏藝術委由宏碁資訊營運的售票系統疑會員資料遭未授權存取，已阻斷、強化並重設會員密碼，確認未含信用卡。台智雲會員中心遭外部攻擊致資料覆蓋，已阻斷調查並通知用戶。來源：<a href="https://www.ithome.com.tw/news/181460">iThome</a></li>
+<li><strong>鼎新 EasyFlow .NET 7 漏洞（TWCERT/CC TVN-202612010）</strong>：CVE-2026-152143 至 152149，未登入可任意讀檔與 SQL 注入讀改刪資料庫（CVSS 4.0 8.7），登入後可上傳 web shell。影響 6.1.x／6.6.x／8.1.x，套用 2026-10-13 後廠商修補，對外系統優先。未傳已遭利用。來源：<a href="https://www.twcert.org.tw/en/cp-139-11588-9cc16-2.html">TWCERT/CC</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>1Password 11月入侵源頭：假面試</strong>：12月17日根因報告指出，假招募者在 LinkedIn 誘使開發者在個人電腦執行惡意程式設計測驗，再經既有 SSH 連線跳至公司裝置竊取 GitHub token，推送未審查程式碼至正式服務並下載美國環境部分客戶帳號紀錄（姓名、電子郵件、帳號識別與登入相關參數）。公司稱未發現加密保險庫或其金鑰遭存取，受影響人數未公布，12月1日完成通知。建議警戒假面試與冒充復原信件，發布流程強制審查。來源：<a href="https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html">The Hacker News</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>SUOMIRAT：ClickFix 投遞的 Rust 後門加蠕蟲模組</strong>：Elastic Security Labs 12月18日揭露，遭入侵 WordPress 站經 KongTuke 流量分發投放 ClickFix 誘餌，SUOMIRAT 以 loader DLL 在記憶體映射 Rust agent，具持久化與操作者觸發的蠕蟲任務（SMB 列舉、寫入可寫共享與腳本）。Elastic sinkhole 觀察 170 個 IP、10 國；蠕蟲功能未觀察到實際使用。建議阻擋 Win+R 貼上執行、清查使用者可寫路徑的簽章二進位檔濫用。來源：<a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html">The Hacker News</a></li>
+<li>ServiceNow 與 LiteLLM 兩案顯示 AI 平台與 AI 閘道的沙箱／金鑰邊界是新攻擊面：前者已遭有限利用，後者任一低權限金鑰可換取全部供應商金鑰。</li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li>委外系統成台灣事故共同點：人資、行銷活動、售票與會員中心四案同晚揭露，委外廠商的驗證、權限與暫存空間應納入供應商稽核與事件通知時限。</li>
+<li>查核缺口：未查得 TWCERT/CC 12月18日針對 Mitel／ServiceNow／SonicWall 的新警訊；SonicWall 利用狀態為廠商稱疑似嘗試、未證實客戶遭入侵。</li>
+</ul>
+
+<h2>今日行動清單</h2>
+<ol>
+<li>清倉今日到期 18 項 KEV（Cisco、FortiWeb、IIS2Bleed、Zyxel 等）並鑑識。</li>
+<li>Mitel 升級 10.3 HF1／R2.1.0.9-6，期限 12月21日前完成。</li>
+<li>ServiceNow 自架實例依 KB3241765 升級；SonicWall SMA 1000 升級 12.4.3-04052 並限縮管理埠。</li>
+<li>LiteLLM 與 Apache Traffic Server 升級，LiteLLM 同步輪替金鑰。</li>
+<li>盤點委外系統（人資、活動、售票、會員）權限與通知流程；提醒假面試與 ClickFix。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog</a></li>
+<li>iThome：<a href="https://www.ithome.com.tw/news/181460">https://www.ithome.com.tw/news/181460</a></li>
+<li>TWCERT/CC：<a href="https://www.twcert.org.tw/en/cp-139-11588-9cc16-2.html">https://www.twcert.org.tw/en/cp-139-11588-9cc16-2.html</a></li>
+<li>The Hacker News：<a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html">https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html</a></li>
+</ul>
+<p>Facebook 貼文：發布呼叫中斷、讀回確認未發布，待補發後更新連結。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-18</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-18/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-18/</guid>
+      <pubDate>Fri, 18 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-18 資安日報：CISA 12/17 新增 3 項 KEV（Barracuda、Drupal、PingAM），期限 12/20；台灣售票系統與壽險個資事件更新。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。美國 12月17日發布者以原始時間標明。</div>
+<div>今日主軸：CISA 12月17日再新增 3 項已遭利用漏洞（KEV），聯邦修補期限 12月20日；今天也是 VMware vCenter 與 ONLYOFFICE 的 KEV 期限日，明天另有 18 項到期。最急的一件：Barracuda 郵件閘道免登入指令注入已遭利用，攻擊者可取得 root 並刪除日誌。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Barracuda Email Security Gateway CVE-2026-151754（CVSS 4.0 9.2，已遭利用，KEV 期限 12月20日）</strong>：網頁介面郵件日誌元件未驗證指令注入，遠端攻擊者免登入執行作業系統指令。Barracuda 12月16日公告稱少數設備遭利用，攻擊者取得 root、植入持久檔案並移除日誌。9.4.x／9.3.x／9.2.x 確認修補 BNSF-40690 已安裝（自動修補開啟者已推送，關閉者手動套用）；9.1.x 以下無修補，升級 9.4.0.033。11月修補不防此漏洞，修補後仍須鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA</a>、<a href="http://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html">The Hacker News</a></li>
+<li><strong>Drupal Core CVE-2026-154269（已遭利用，KEV 期限 12月20日）</strong>：JSON:API 模組未充分檢查受限資料存取，未登入訪客可讀取不應公開的資料；Drupal 評為 Critical（17/25），CISA ADP 另給 CVSS 3.1 5.3，兩者口徑不同。僅安裝 JSON:API 者受影響。升級 12.0.1／11.5.1／11.4.15，Drupal 10 例外版 10.6.24 後儘速移至 11.4 以上；無法即時更新先移除 JSON:API。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>Ping Identity PingAM CVE-2026-133146（CVSS 4.0 9.5，已遭利用，KEV 期限 12月20日）</strong>：自架、預設未強化部署且頂層 realm 開放自助註冊時，攻擊者可用與保留身分衝突的使用者名稱註冊，取得暫時高權限。受影響含 8.1.0–8.1.1、8.0.0–8.0.2 與多個 7.x。先關閉頂層 realm 自助註冊或移至子 realm，依廠商公告 SECADV202609（需登入）修補並清查異常帳號。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>今日與明日 KEV 期限清倉</strong>：今天 12月18日到期 VMware vCenter CVE-2026-123903 與 ONLYOFFICE CVE-2026-142119；明天 12月19日另有 18 項到期，含 Cisco ASA/FTD CVE-2026-131524、FortiWeb CVE-2026-142383、IIS2Bleed CVE-2026-145705 與合勤 Zyxel CVE-2022-0342。未完成者今天排定維護窗，邊界設備修補後做鑑識分流。</li>
+<li><strong>PHP 12月安全版（5 項重大）</strong>：12月17日釋出 8.2.37／8.3.38／8.4.29／8.5.14／8.6.1，修補 15 項漏洞。重大者含 gb18030 連線 SQL 注入 CVE-2026-151070（CVSS 4.0 9.3）、多位元組語系 shell 指令注入 CVE-2026-128988（9.2，含 Big5 情境）、兩項 mod_php 記憶體漏洞與 JIT 漏洞；廠商稱重大問題需非預設設定或不常見架構，未提已遭利用。升級後重啟 PHP-FPM 或 Apache。來源：<a href="http://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html">The Hacker News</a></li>
+<li><strong>Node.js 26 CVE-2026-143945（Critical）</strong>：V8 JSON.parse() 處理深層巢狀畸形 JSON 時記憶體損壞，可致服務崩潰，專案團隊已重現遠端程式碼執行（需特定條件）。26.x 全部舊版受影響，升級 26.15.1 並重啟所有程序與容器；22 與 24 不受影響。來源：<a href="http://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html">The Hacker News</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>宏碁資訊售票系統確認會員個資外洩；瑞奧後臺遭攻擊</strong>：宏碁資訊 12月16日晚間重訊補充 12月14日事件，代管售票系統遭微軟最新漏洞攻擊，會員資料可能外洩，含姓名、性別、身分證字號、加密手機、電子郵件、地址與生日，未波及信用卡；已完成作業系統與 IIS 修補、系統重建並通報數發部。科科科技-KY 子公司瑞奧服務後臺 12月16日遭外部攻擊，部分使用者個資遭未授權存取，已阻斷路徑、暫停受影響功能並鑑識。來源：<a href="https://www.ithome.com.tw/news/181423">iThome</a></li>
+<li><strong>金管會說明台壽、新壽事件</strong>：台灣人壽 545,329 人個資外洩（身分證字號、姓名、出生日期、住址、電話，不一定是保戶），鑑識指駭客利用行動投保建議書 PDF 產製功能漏洞植入惡意程式連後端資料庫；台壽依個資法處理求償，損害不易證明者每事件 500 元至 2 萬元。新光人壽電子保單下載未再檢查簡訊 OTP，546 人保單遭下載，預計 2027年2月底前完成全面改善。金管會稱兩案均來自境外 IP。來源：<a href="https://www.cna.com.tw/news/afe/202612170337.aspx">中央社</a></li>
+<li><strong>Meta 聯合打詐，台灣刑事警察局首度列名</strong>：12月2至4日曼谷第五次聯合打詐行動週，13 個國家與地區參與，切斷緬甸 40 處詐騙園區逾 1.8 萬個 IP 連線、移除逾 24.5 萬個 Facebook／Instagram 帳號、凍結約 680 萬美元數位資產、36 起案件逮捕 50 人；台灣民眾為目標之一。來源：<a href="https://www.ithome.com.tw/news/181453">iThome</a></li>
+<li><strong>TWCERT/CC 轉知 Oracle 12月更新</strong>：共修補 281 個漏洞、含 61 個高風險，請依 Oracle 官方公告儘速修補。來源：<a href="https://www.twcert.org.tw/tw/cp-169-11601-076c2-1.html">TWCERT/CC</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>日本必勝客支付 API 外洩 4,074,382 筆紀錄</strong>：12月16日第二報確認，10月19日攻擊者利用線上訂餐支付 API 漏洞取得顧客資料庫資料，含顧客 ID、電子郵件、電話、已刪除顧客紀錄、工作階段權杖與交易紀錄；14,570 筆含卡號末 4 碼與效期（不含完整卡號與安全碼），另 2 筆雜湊密碼。公司稱尚未發現二次損害，紀錄數不等於人數。教訓：支付 API 授權檢查與權杖失效流程須納入滲透測試。</li>
+<li>簡訊：美國司法部緊急通知系統遭入侵更新、Hostelworld 訂房資料外洩等事件持續發展，未查得與台灣直接相關的新增行動項。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>DarkApex 釣魚套件用 AI 讀信寫 BEC 詐騙信</strong>：Abnormal AI 12月16日分析擷取到的套件程式碼（非已觀察到的 DarkApex 攻擊）：18 個冒充品牌登入頁以 device code 授權奪取 Microsoft 365 帳號，控制台彙整工作階段與權杖，搜尋付款相關信件串後由 AI 產生冒充／BEC 草稿，可譯 19 種語言。建議以 Conditional Access 阻擋 device code 登入（嚴格例外），付款變更以預先約定管道複核。來源：<a href="https://www.infosecurity-magazine.com/news/darkapex-phishing-kit-ai-fraud/">Infosecurity Magazine</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li>本週 KEV 連環到期顯示邊界設備與舊漏洞清倉壓力：12月16日 22 項、12月17日再 3 項，修補排程應以「已遭利用＋對外暴露」排序，而非只看 CVSS。</li>
+<li>查核缺口：未查得 TWCERT/CC 12月17至18日針對 Barracuda／Drupal／PingAM 的新警訊；PingAM 修復版本在需登入的廠商公告內，公開 CVE 紀錄未列固定版本。</li>
+</ul>
+
+<h2>今日行動清單</h2>
+<ol>
+<li>Barracuda ESG：確認 BNSF-40690 或 9.4.0.033，並鑑識持久檔案與日誌缺口。</li>
+<li>清倉今日到期 vCenter／ONLYOFFICE，預排明日 18 項 KEV 維護窗。</li>
+<li>Drupal JSON:API 升級或移除；PingAM 關閉頂層 realm 自助註冊。</li>
+<li>PHP 與 Node.js 26 升級並重啟服務。</li>
+<li>Microsoft 365 阻擋 device code 登入，財務付款變更雙管道複核。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>CISA：<a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog</a></li>
+<li>iThome：<a href="https://www.ithome.com.tw/news/181423">https://www.ithome.com.tw/news/181423</a></li>
+<li>中央社：<a href="https://www.cna.com.tw/news/afe/202612170337.aspx">https://www.cna.com.tw/news/afe/202612170337.aspx</a></li>
+<li>TWCERT/CC：<a href="https://www.twcert.org.tw/tw/cp-169-11601-076c2-1.html">https://www.twcert.org.tw/tw/cp-169-11601-076c2-1.html</a></li>
+</ul>
+<p>Facebook 貼文：發布呼叫中斷、讀回確認未發布，待補發後更新連結。本頁為公開資訊彙整，修補方式請以廠商與官方公告為準。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-17</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-17/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-17/</guid>
+      <pubDate>Thu, 17 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-17 資安日報：CISA 12/16 新增 22 項 KEV，Cisco ASA/FTD 10.0、FortiWeb 與 IIS2Bleed 已遭利用；合勤 Zyxel 舊防火牆列入 KEV。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。美國 12月16日發布者以原始時間標明。</div>
+<div>今日主軸：CISA 12月16日一次新增 22 項已遭利用漏洞（KEV），多數聯邦修補期限 12月19日、四項 12月30日；邊界設備與多年舊漏洞成清倉重點。最急的一件：Cisco ASA/FTD VPN 漏洞 CVSS 10.0、已遭利用且無替代緩解。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Cisco Secure Firewall ASA/FTD CVE-2026-131524（CVSS 3.1 10.0，已遭利用，KEV 期限 12月19日）</strong>：VPN 網頁伺服器堆積緩衝區溢位，免登入遠端攻擊者可執行任意程式碼（root）或造成阻斷服務；Cisco PSIRT 11月已得知利用，12月16日公開公告，無替代緩解。修復其實已含在 9月硬化版，但完整覆蓋同日另四個 SSL VPN 漏洞須用 12月版：ASA 9.20.4.54／9.22.3.50／9.24.10.3，FTD hotfix 7.4.12-HZ-3／7.6.10-ES-1／10.1.1-F-2（200 系列）或 10.1.1-E-1；舊分支須遷移至修復分支。升級外做鑑識分流。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a>、<a href="https://kyberkit.com/en/articles/cisco-asa-ftd-cve-2026-131524-vpn-rce-exploited">KyberKit 彙整 Cisco 公告</a></li>
+<li><strong>更新｜FortiWeb CVE-2026-142383（CVSS 9.8，已遭利用，KEV 期限 12月19日）</strong>：12月12日報導時尚無利用紀錄，現已確認：管理 GUI 路徑穿越可繞過驗證以管理員身分執行請求，Lava 蜜罐 12月15日上線兩小時內遭攻擊、共 8 個來源，攻擊者植入後門管理員並下載含憑證與 TLS 私鑰的完整設定。影響 8.0.2–8.0.5、7.6.5–7.6.9、7.4.10–7.4.13、7.2.12；升級 8.0.6／7.6.10／7.4.14／7.2.13。升級不會移除已植入帳號，須清查陌生管理員、輪替憑證與重發 TLS 憑證，管理介面勿暴露網際網路。來源：<a href="https://forethreat.com/news/fortiweb-cve-2026-142383-gui-auth-bypass-exploited/">ForeThreat</a>、<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>更新｜IIS2Bleed CVE-2026-145705 列入 KEV（期限 12月19日）</strong>：12月12日報導開始被探測、未列 KEV，現 CISA 已列入已遭利用目錄。Windows HTTP.sys／IIS 越界讀取可竊 ASP.NET machine keys；確認 12月8日更新已安裝並重啟，輪替 machine keys 並鑑識。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>其餘 19 項 KEV 清倉</strong>：含 SAP NetWeaver CVE-2026-120017（CVSS 10.0，簽章驗證缺陷可冒用含特權使用者）、ADOdb CVE-2025-46337（10.0，SQL 注入，修復 5.22.9）、Veeam Service Provider Console CVE-2026-58072／58073（期限 12月19日，修復 9.3.0.35057）、Next.js CVE-2025-29927（9.1，middleware 驗證繞過，升級 15.2.3／14.2.25／13.5.9／12.3.5）、F5 BIG-IP CVE-2026-41225、FileMaker Server CVE-2026-86934（9.1，升級 26.0.3）等；Chromium CVE-2024-3157、Grafana CVE-2025-4123、Adobe AEM CVE-2025-54249 與 Liferay CVE-2024-25608 期限 12月30日，其餘多為 12月19日。多為多年舊漏洞，重點是找出遺忘未修的系統。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>GitLab／ExifTool CVE-2026-151084（GitLab 評 Critical，未公布 CVSS；未傳已遭利用）</strong>：ExifTool 13.20 至 13.68 前處理圖片中繼資料時會執行特製 JSON 內的 Perl 程式碼；自架 GitLab CE/EE 18.7.0 起受影響，能上傳圖片的登入使用者即可在伺服器執行程式碼。升級 19.6.4／19.5.11／19.4.13，自行編譯者另確認 ExifTool 13.68 以上；GitLab.com 已修補。來源：<a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html">The Hacker News</a></li>
+<li><strong>Oracle 12月關鍵修補更新</strong>：305 個修補程式、281 個 CVE，其中重大 36 個 CVE（Tenable 統計）；Oracle Database XML DB CVE-2026-127507（9.8）與 Oracle Text CVE-2026-127506（9.9）須注意，升 19.33／23.26.4 修前者後仍可能受後者影響、須另裝修補。來源：<a href="https://jp.tenable.com/blog/oracle-december-2026-critical-security-patch-update-addresses-281-cves">Tenable</a>、<a href="https://www.ithome.com.tw/news/181397">iThome</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>合勤 Zyxel 防火牆 CVE-2022-0342（CVSS 3.1 9.8）列入 KEV，期限 12月19日</strong>：USG/ZyWALL（ZLD V4.20–V4.70）、USG FLEX（V4.50–V5.20）、ATP（V4.32–V5.20）、VPN（V4.30–V5.20）、NSG（V1.20–V1.33 Patch 4）CGI 驗證不當，免登入可繞過網頁驗證取得管理權。升級 USG/ZyWALL ZLD V4.71、USG FLEX／ATP V5.21 Patch 1、VPN V5.21、NSG V1.33 Patch 5 或之後版本；台灣中小企業舊設備尤其要盤點，管理介面勿對外。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">CISA</a></li>
+<li><strong>台灣今年公開揭露資安事件 238 起</strong>：東森深度周報 12月17日 06:00 彙整，上半年 66 起、下半年 172 起；金管會擬逐步汰除簡訊 OTP 並要求金融業全面檢視系統漏洞。此為媒體彙整數字，口徑與官方統計可能不同。來源：<a href="https://fnc.ebc.net.tw/fncnews/headline/224868">東森財經新聞</a></li>
+<li><strong>更新｜NemesIIS Autohunt 優先攻擊含台灣 34 國</strong>：iThome 12月16日報導 ESET 揭露蠕蟲約 70% 機率優先從台灣、美國、中國、日本等 34 國挑目標，涵蓋 108 國；台灣 IIS 主機修補、重啟與 machine keys 輪替不可拖。來源：<a href="https://www.ithome.com.tw/news/181387">iThome</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Redis CI 憑證外洩與 26 個客戶資料庫備份遭取</strong>：攻擊者 12月13日入侵測試結果管理服務、讀取儲存憑證，12月14日以遭竊 GitHub 權杖在 9 個儲存庫 15 分鐘推 27 個提交、植入竊取 CI 機密的工作流程，觸及 Linux 套件簽章金鑰；Redis 12月16日證實內部儲存庫憑證外露，另 26 個入門級客戶資料庫 8.4 MB 備份遭取、已通知擁有者，並已更換簽章金鑰。Redis 稱未發現套件遭竄改，發行審查仍在進行。來源：<a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html">The Hacker News</a></li>
+<li><strong>Frontier Airlines 逾 74.2 萬筆訂位紀錄被發現置於攻擊者開放伺服器</strong>：Cybernews 12月16日公布，紀錄涵蓋 2018 年至 2026年9月，含姓名、聯絡方式、訂位代號，部分含完整支付卡資料；74.2 萬是紀錄筆數、非人數。入侵途徑研判與已終止支援的舊 Umbraco 有關，尚未經 Frontier 證實。來源：<a href="https://simpleflying.com/hacker-exposes-742000-frontier-airlines-booking-records-2018-researchers/">Simple Flying 引 Cybernews</a></li>
+<li><strong>簡訊</strong>：VodafoneZiggo 供應商事件約 14.8 萬筆資料外洩；英國 The Range／Homebase／Wilko 客戶資料遭入侵；英國 ICO 因 2024 年 INC Ransom 事件對 NHS Dumfries and Galloway 罰款 102,900 英鎊，該事件經無 MFA 的 VPN 入侵。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Apple iOS／iPadOS 27.3 修補 137 個漏洞</strong>：12月14日發布，含 WebKit、Kernel 等；Apple 未標示已遭利用。WebKit 漏洞中 11 個的發現者名單出現 OpenAI／Anthropic 研究者，顯示 AI 輔助挖洞已成修補量上升來源之一。建議近日內更新，企業裝置先測試再推。來源：<a href="https://www.ithome.com.tw/news/181387">iThome</a></li>
+<li><strong>ISC2 2026 人力調查</strong>：全球逾 1.7 萬名從業人員與決策者，63% 組織資安人力不足、95% 團隊缺部分技能；AI 加速事件處理但也增加人工驗證負擔。來源：<a href="https://www.ithome.com.tw/news/181261">iThome</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>KEV 一次新增 22 項的判讀</strong>：多數是 2022–2025 年已修補的舊漏洞，新事實只有「現在有人在利用」；對多數組織的價值是逼出資產清單外的遺忘系統，而非追逐新漏洞。來源：<a href="https://kyberkit.com/en/articles/cisa-kev-16-december-2026-next-js-zyxel-tomcat-older-flaws">KyberKit</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>盤點 Cisco ASA/FTD、FortiWeb、Zyxel 邊界設備版本，12月19日前升級並清查後門管理員、輪替憑證。</li>
+<li>vCenter 與 ONLYOFFICE KEV 期限 12月18日，明日前完成升級與鑑識。</li>
+<li>IIS 主機確認 12月8日更新與重啟，輪替 ASP.NET machine keys（NemesIIS 與 IIS2Bleed 同時列 KEV）。</li>
+<li>自架 GitLab 升 19.6.4／19.5.11／19.4.13；Oracle 依 12月更新排程修補 Database 與 Fusion Middleware。</li>
+<li>以 22 項 KEV 清單掃描遺忘系統（Next.js、Veeam、SAP、Tomcat、Grafana 等），iPhone／iPad 更新 27.3。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/">https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/</a></li>
+<li>連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/?comment_id=1054584797673385">https://facebook.com/100063356881022/posts/pfbid0bDafHS2gfi75oRt46wrsRU8jhzQGJVjhShCGFiasgVa46T56kyb7DFAd8PXCgNu7l/?comment_id=1054584797673385</a></li>
+<li>CISA 新增 22 項 KEV：<a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog</a></li>
+<li>查核缺口：本日搜尋未查得 TWCERT/CC 12月16–17日針對上述漏洞的新警訊；台灣 238 起為東森彙整口徑，未與官方統計逐項核對。</li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-16</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-16/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-16/</guid>
+      <pubDate>Wed, 16 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-16 資安日報：CISA 新增 vCenter 與 ONLYOFFICE 兩項 KEV、期限 12/18；Citrix NetScaler 疑遭 AI 代理利用；台船 API 網站遭未授權存取。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。美國 12月15日下午發布者以原始時間標明。</div>
+<div>今日主軸：CISA 12月15日 14:15（EST）新增 2 項已遭利用漏洞，聯邦修補期限同為 12月18日；Citrix 管理介面漏洞則傳出疑似 AI 代理連續操作 6 小時。最急的一件：vCenter 9.x 即使裝了 11 月緊急版仍未修好，須再升級並查異常管理員。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>VMware vCenter CVE-2026-123903（CVSS 3.1 9.8，已遭利用，KEV 期限 12月18日）</strong>：VMware Directory Service（vmdir）驗證不當，有網路存取者可繞過驗證取得未授權存取。Broadcom 11月24日 VMSA-2026-0011 已修補、無替代緩解；CISA 12月15日列入 KEV。升級 vCenter 9.1.2／9.0.2.0300／8.0 U3m，VCF 5.x 升 5.2.5；9.1.1.0200 與 9.0.2.0200 等 11 月緊急版不足，7.0 無公開修補、須洽 Broadcom。升級外查 SSO 管理員與異常登入，vCenter 勿暴露網際網路。來源：<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4367536">CISA</a>、<a href="https://nvd.nist.gov/vuln/detail/cve-2026-123903">NVD</a></li>
+<li><strong>ONLYOFFICE Workspace CVE-2026-142119（CVSS 3.1 9.8，已遭利用，KEV 期限 12月18日）</strong>：Linux/Mono 部署 12.8 以前，驗證頁未驗證 ViewState 完整性，免登入遠端攻擊者可以服務帳號執行任意指令。升級 12.9.0 以上（12.9.1 為後續版），並對曾對外暴露者做鑑識分流、查異常指令與帳號。來源：<a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4367536">CISA</a></li>
+<li><strong>更新｜Citrix NetScaler SVM CVE-2026-141110（CVSS 4.0 9.4）</strong>：SVM 管理介面驗證繞過，前提是攻擊者能連到管理介面。Citrix 12月10日稱未發現未緩解利用；Defused Cyber 12月15日<span>聲稱</span>單一 AI 滲透代理輪換 3 個 IP、用公開 PoC 入侵後連續 6 小時偵察、竊設定、測外連、建 bind shell 與竄改。此為單一業者說法，AI 歸因與受害規模尚未獨立證實。升級 SVM 14.1-73.64／13.1-64.43 以上，管理介面限縮來源並查設定匯出與陌生監聽埠。來源：<a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">The Hacker News</a></li>
+<li><strong>Samba CVE-2026-120972（iThome 引 Samba 評 9.8；部分 CVE 紀錄評 8.3）</strong>：SMB 工作階段重新驗證未確認新舊使用者一致，可冒用身分存取檔案，冒用管理員時風險更高。升級 4.25.3／4.24.10／4.23.14 或發行版修補包；未傳已遭利用。來源：<a href="https://www.ithome.com.tw/news/181333">iThome</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>台船 API 網站遭未授權存取</strong>：台船（2208）12月15日重訊，SOC 偵測 API 網站遭駭客未經授權存取，立即暫停網站對外連線、啟動防禦並檢視程式；公司初估對營運及財務無重大影響，未說明資料是否外洩、入侵途徑與攻擊者。來源：<a href="https://mops.twse.com.tw/mops/web/t05st02?enterDate=1151215&amp;companyId=2208&amp;serialNumber=1&amp;marketKind=sii">公開資訊觀測站</a></li>
+<li><strong>Trend Micro 日本伺服器遭 NemesIIS 利用</strong>：公司證實日本資源伺服器遭 CVE-2026-142748 利用，夥伴入口網站姓名、公司、信箱、使用者名稱與登入密碼遭竊；已重設受影響密碼、稱未發現遭盜用登入，產品與客戶合約未受影響。受影響人數、發生時間、密碼儲存方式與是否僅日本客戶均未公布。來源：<a href="https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/">BleepingComputer</a></li>
+<li><strong>補報｜12月11日至14日多家上市櫃通報</strong>：iThome 12月15日彙整 Gogolook 程式碼管理平臺遭未授權存取、誠研立可得應用伺服器異常影響萊爾富交易、盈正部分系統遭攻擊後已隔離復原且暫未發現外洩；與健策、寶齡富錦、惠民、宏碁資訊合計 4 天 7 家發布資安重訊。來源：<a href="https://www.ithome.com.tw/news/181333">iThome</a></li>
+<li><strong>資安院「誤停不究責」</strong>：無主舊網站、API 與遺留系統先停用不刪除，30 分鐘內可恢復並登記負責人，停用 30 天無人認領即可除役。來源：<a href="https://www.ithome.com.tw/news/181333">iThome</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>西班牙 Redsys 支付閘道遭入侵</strong>：11月30日偵測並中和電商閘道事件，12月14日晚間公開。Redsys 稱約 50 萬張卡可能受影響（國內 39.7 萬、國際 10.3 萬，占其西班牙處理卡片不到 0.34%），外洩卡號、效期與 CVV，僅限手動輸入卡號的線上購物；銀行來源估計 200 萬至 300 萬張，數字有落差。公司稱未發現相關詐欺。來源：<a href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/">BleepingComputer</a>、<a href="https://www.channelnewsasia.com/business/spains-redsys-says-november-cyberattack-may-have-affected-500000-bank-cards-6717556">Reuters（Channel News Asia）</a></li>
+<li><strong>DEUTZ SerDia 更新供應鏈攻擊</strong>：微軟 12月14日分析，攻擊者入侵引擎診斷軟體更新主機，經合法更新程式散布竊資程式至逾 1,000 台裝置、數百家企業，竊瀏覽器、SSH、雲端與 VPN 憑證。微軟評估使用代理式攻擊框架、可能為 ARTEX 衍生（後者信心較低）。受影響裝置應隔離並停用更新程式，待驗證版釋出。來源：<a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/">BleepingComputer</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>更新｜NemesIIS 自我擴散蠕蟲</strong>：ESET 揭露 NemesIIS Autohunt 自動掃描並利用 CVE-2026-142748，波及 74 國；未修補 IIS 暴露時間以小時計。修補、重啟、輪替 machine keys 與鑑識缺一不可。來源：<a href="https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/">BleepingComputer</a></li>
+<li><strong>更新｜Zscaler Cairn 台灣組織數居首</strong>：中文駭客組織 9月至11月以 AI 代理框架鎖定全球逾 50 個組織，台灣 6 個為各國最多，後續擴及加密貨幣平臺與財務竊取。來源：<a href="https://www.ithome.com.tw/news/181333">iThome</a></li>
+<li><strong>AI Hulud 鎖定 AI 程式助理</strong>：Shai-Hulud 變種以竊取的 GitHub 權杖在約 385 個儲存庫植入惡意代理設定，開發者開啟專案即可能執行竊憑證程式；實際外傳量未確認。來源：<a href="https://www.ithome.com.tw/news/181333">iThome</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>Dragos TurnTag 工控惡意程式</strong>：Struvite 7月下旬兩波攻擊逾 24 國、逾 2,000 台暴露的 Rockwell PLC，不需漏洞或帳密即可用原生讀寫改設定、關警報；美國逾百個水務設施受影響。OT 設備勿直接暴露網際網路。來源：<a href="https://www.ithome.com.tw/news/181333">iThome</a></li>
+<li><strong>NIST 隱私框架 1.1</strong>：2020 年以來首次改版，銜接 CSF 2.0，新增 AI 訓練資料、推斷敏感資訊與去匿名化等隱私風險。來源：<a href="https://www.ithome.com.tw/news/181333">iThome</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>vCenter 查版本：9.x 升 9.1.2／9.0.2.0300、8.0 升 U3m，12月18日前完成並查 SSO 管理員。</li>
+<li>ONLYOFFICE Linux/Mono 升 12.9.0 以上，曾對外暴露者鑑識分流。</li>
+<li>NetScaler SVM 升 14.1-73.64／13.1-64.43，管理介面限縮來源、查設定匯出與 bind shell。</li>
+<li>Samba 升 4.25.3／4.24.10／4.23.14；IIS 主機確認修補、重啟與 machine keys 輪替。</li>
+<li>盤點無主 API 與舊網站，尖叫測試先停用不刪除；開發者查儲存庫代理設定與 GitHub 權杖。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>CISA KEV Catalog：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+<li>查核缺口：本日搜尋未查得 TWCERT/CC 針對 vCenter、ONLYOFFICE、Citrix 的新警訊；Samba 分數各來源不一，已並列。</li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-15</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-15/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-15/</guid>
+      <pubDate>Tue, 15 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-15 資安日報：NemesIIS 波及台灣售票系統與約 80 個美國政府機關，Popup Maker 與 Mailbird 供應鏈攻擊，M365 SoftSeal 冒充 101 品牌。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div>今日主軸：NemesIIS 災情從台灣售票系統擴到美國約 80 個政府機關；CISA 週一無新增 KEV（目錄版 2026.12.11），但供應鏈攻擊同時打中 WordPress 外掛與郵件用戶端。最急的一件：對外 IIS／ASP.NET 主機修補後還要輪替 machine keys 並鑑識，只打補丁不算清理完成。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>更新｜IIS NemesIIS CVE-2026-142748（CVSS 9.8，已遭利用）</strong>：路透 12月14日查閱兩名攻擊者外露的資料，NASA、能源部、專利商標局、國家公園署、橡樹嶺國家實驗室、內華達國家安全場址等約 80 個美國聯邦、州與地方機關受波及，兩名攻擊者的潛在受害者逾 300；專利商標局證實偵測到蓄意入侵、影響非常有限，NASA 不評論個別漏洞通報，整體損害程度未明。Etherscan 12月14日亦證實部分伺服器遭 NemesIIS 與 IIS2Bleed（CVE-2026-145705，CVSS 7.5）利用，已修補、輪替金鑰與憑證，範圍調查中。處置：裝 12月8日 .NET Framework 與 Windows 更新並重啟（12月10日頻外更新不能取代），輪替 machine keys、查 web shell 與後門。來源：<a href="https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991">Reuters（Channel News Asia 轉載）</a>、<a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">The Hacker News</a></li>
+<li><strong>WordPress Popup Maker 供應鏈攻擊（Core 1.17.1–1.24.0）</strong>：廠商控制的官方通知 feed 被下毒，惡意全域通知在管理員開啟 wp-admin 時執行 JavaScript，藉管理員工作階段安裝假外掛「WP Uploads Manager」、植入隱藏管理員與無密碼登入；外掛逾 60 萬次啟用安裝，約半數版本低於 1.25.0。處置：不要開 wp-admin 更新，關閉已開分頁，從主機控制台或 WP-CLI（wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0）升級，清快取通知並掃描隱藏管理員與陌生外掛；升級不會移除已植入後門。來源：<a href="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/">Wordfence</a></li>
+<li><strong>Mailbird Next Windows 4.38.2 官方安裝包遭竄改</strong>：Windows x64 安裝與應用程式內更新包被植入廣泛存取惡意程式，Mac 與行動版不受影響；廠商稱受影響用戶有限、無法確認存取是否被濫用。處置：升 4.39.1（內建偵測移除）、全機掃描、以可信裝置改密碼、撤銷工作階段並啟用 MFA；無警示不保證未感染。來源：<a href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/">BleepingComputer</a></li>
+<li><strong>Microsoft 365 SoftSeal 冒充 101 品牌</strong>：Guardio 揭露 10 月起的活動濫用攻擊者控制的 M365 tenant 與 inbound connector、偽造標頭，冒充 GitHub、Cisco、Accenture、Hilton、American Airlines、UBS 等 101 品牌，郵件通過 SPF／DMARC／ARC；Guardio 兩月觀察 5 萬封、推估總量約 1,000 萬封（推估值）。微軟 12月6日部署 Defender for Office 365 圍堵規則、12月10日公告，用戶無需操作且勿關閉 Enhanced Filtering；建議 DKIM 簽章、DMARC quarantine／reject 並定期檢視彙總報告。來源：<a href="https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/">BleepingComputer</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>宏碁資訊售票系統遭微軟漏洞攻擊</strong>：宏碁資訊 12月14日重訊，為客戶維運的售票系統平台遭駭客利用微軟最新公布漏洞攻擊，主動監測發現異常後阻斷，已完成作業系統及 IIS 修補並重建系統；公司稱對財務及業務無重大影響，未公布 CVE，是否即 NemesIIS 未經證實。資安署統計上市櫃資安重訊今年截至 11月30日已 151 件（去年約 74 件），9 月以來 87 件近六成。來源：<a href="https://www.cna.com.tw/news/afe/202612140270.aspx">中央社</a></li>
+<li><strong>寶齡富錦、惠民實業同日通報</strong>：寶齡富錦 12月14日發現部分資訊系統遭駭、部分系統及檔案無法正常使用，已網路隔離並委請外部專家調查，主要營運系統初步確認仍可運作；惠民實業同日資訊系統遭駭、部分主機與電腦遭病毒攻擊，評估未發現資料外洩或營運重大影響。來源：公開資訊觀測站重訊（玉山證券轉載）</li>
+<li><strong>資安院 AI 挖洞實測與尖叫測試</strong>：資安院 12月11日對企業資安長提出三大行動：用 Claude Code 等 AI 工具主動挖洞、尖叫測試清無主資產（先停用不刪除、30 分鐘內可恢復、30 天無人認領除役，並取得誤停不究責授權）、優先補強零信任存取、WAF／WAAP 與遠端瀏覽器隔離。實測 14 次指令提出兩項修補 PR，模型費用 8.93 美元，平均每個嚴重漏洞約新台幣 150 元。來源：<a href="https://www.ithome.com.tw/news/181282">iThome</a>、<a href="https://www.ithome.com.tw/news/181294">iThome</a></li>
+<li><strong>TWCERT/CC 新通報</strong>：Nusoft NGFW／MHG／UTM／NFW 防火牆反射型 XSS CVE-2026-151199（CVSS 4.0 5.1）12月14日公開，更新至 v2.03.00／v8.12.00 以上。來源：<a href="https://www.twcert.org.tw/en/cp-139-11583-fb80c-2.html">TWCERT/CC</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Akira 勒索基礎設施遭瓦解（Operation Dystopia）</strong>：12月9日多國執法行動查封或干擾逾 300 台伺服器與網域、影像化逾 750 台、扣押逾 300 萬歐元加密貨幣與現金，羅馬尼亞逮捕一名疑似防彈主機供應商；美國司法部稱 Akira 在美國至少 1,830 起已確認攻擊、美國受害者約付 4 億美元贖金（FBI 估計），自 2025 年 11 月起已通知逾 1,650 名全球潛在受害者。組織未被宣告瓦解，防禦重點仍是憑證與暴露服務。來源：<a href="https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks">美國司法部</a></li>
+<li><strong>Deloitte 美國員工薪資資料外洩</strong>：9月21日發現未授權第三方存取內部薪資紀錄，12月11日通知受影響人員；可能外洩姓名、社會安全號碼、出生日期、銀行帳號與 routing number、公司信用卡號（無到期日與安全碼）及薪酬。公司稱無客戶或客戶系統受影響、無證據資料被公布或濫用，受影響人數與入侵途徑未公布；無勒索組織正式<span>聲稱</span>與本案有關（另有組織 10 月<span>聲稱</span>攻陷 Deloitte，關聯未明）。來源：<a href="https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/">BleepingComputer</a>、<a href="https://www.ithome.com.tw/news/181325">iThome</a></li>
+<li><strong>澳洲昆士蘭司法部 Teams 通話釣魚</strong>：攻擊者冒充資訊人員以 Teams 通話誘使員工分享畫面與登入資訊，約 11,300 份文件遭未經授權存取，含不公開審理案件與少年法院判決；塔斯馬尼亞州內部系統亦遭攻擊，兩案經確認彼此獨立。教訓：資訊人員不會要求分享畫面或密碼，限制外部 Teams 通話並啟用抗釣魚 MFA。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 iThome</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Kazu 勒索疑似營運者落網</strong>：摩洛哥籍男子遭逮捕、基礎設施被查扣；Kazu 自 2025 年中活躍、至少 42 個組織受害，入口為竊取憑證、暴露遠端服務與弱點網頁應用，雙重勒索。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 SecurityWeek</a></li>
+<li><strong>英國點名俄 FSB 第 16 中心攻擊能源業</strong>：英國 12月14日指控該單位「幾乎可以確定」為 6 月能源業攻擊幕後黑手並祭出制裁，官方稱衝擊有限、供電未受威脅；聯合警告指出入口常是設定不良的路由器與網路設備。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 Infosecurity Magazine</a></li>
+<li><strong>RadNet 連三月資安事件</strong>：10 月舊版 eRAD 漏洞、11 月第三方傳輸伺服器、12 月 DeepHealth 雲端環境干擾臨床作業；資料是否遭竊未確認、攻擊者未點名。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 SecurityWeek</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>fastcore 無修補漏洞</strong>：Python 函式庫 fastcore 路徑穿越 CVE-2026-65320（CVSS 4.0 9.2），untar_dir() 解壓特製 TAR 可寫出目標目錄外；7 月私下通報、9 月 PoC 公開，截至 12月14日仍無修補、未傳利用。勿以 fastcore 解壓不可信封存檔。</li>
+<li><strong>Monash IVF 病患資料遭公開</strong>：澳洲生殖醫療機構證實病患健康與治療資料已被公開，53 名病患財務資料遭取得；勒索組織<span>聲稱</span>涉及 18,395 名病患，院方稱總數未確認，入侵途徑為社交工程與網站諮詢表單。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261215/">ICSDA 彙整 Infosecurity Magazine</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>對外 IIS／ASP.NET 主機：確認 12月8日與 12月10日更新、重啟、輪替 machine keys、查 web shell 與異常登入。</li>
+<li>清查 WordPress Popup Maker 版本；1.17.1–1.24.0 不要開 wp-admin，從主機端升 1.25.0 並查隱藏管理員。</li>
+<li>清查 Mailbird Next Windows 4.38.2，升 4.39.1 並掃描、改密碼、撤銷工作階段。</li>
+<li>M365 郵件防護：確認 DKIM／DMARC 設定與彙總報告，勿關 Enhanced Filtering；提醒同仁品牌郵件通過驗證不等于可信。</li>
+<li>年底大掃除：盤點無主資產與 90 天未登入帳號，尖叫測試先停用不刪除，並用 AI 工具掃自家 API 弱點。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid02k28sZDEhgaGJ75JaDgc6dZX9HhZaevqPitMaTTFAUBfyx6yewfu5tpZ4t74xr1jVl/">Purple Coder 資安日報｜2026-12-15</a></li>
+<li>CISA KEV Catalog：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-14</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-14/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-14/</guid>
+      <pubDate>Mon, 14 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-14 資安日報：Vite 與 TYPO3 KEV 今日到期，NemesIIS 擴散至多個勒索組織，台灣至少 60 個政府網站遭 AI 工具攻擊。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div>今日主軸：週末 CISA 未新增 KEV，但 NemesIIS 已擴散到多個勒索組織，台灣至少 60 個政府網站遭 AI 工具攻擊。最急的一件是今天（12月14日）到期的 Vite 與 TYPO3 已遭利用漏洞，先清倉、再談其他。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Vite CVE-2026-140097（CVSS 4.0 9.1，已遭利用，KEV 期限今天 12/14）</strong>：對外暴露的 dev server（--host／server.host）可被未驗證攻擊者讀檔並執行程式碼，Unit 42 觀察到 Havoc 植入。升級 vite 6.4.6／7.3.8／8.1.7／8.2.5／8.3.7、vite-plus 1.5.1，dev server 只綁 localhost，並依 KEV 要求做鑑識分流。來源：<a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">The Hacker News</a></li>
+<li><strong>TYPO3 CVE-2026-125160（CVSS 6.3，已遭利用，KEV 期限今天 12/14）</strong>：Form Framework 錯誤訊息外洩上傳儲存路徑，可推知上傳檔案公開 URL 並在特定設定下促成 XSS。升級 14.3.12／13.4.40，舊版 ELTS 12.4.52／11.5.57／10.4.63；上傳目錄以限制性 CSP 提供檔案。來源：<a href="https://cve-security.com/cve/cve-2026-125160">CVE Security（彙整 TYPO3 公告與 KEV）</a></li>
+<li><strong>PAN-OS CVE-2026-0342（CVSS 8.3，已遭利用，KEV 期限 12/24）</strong>：SAML 簽章驗證缺陷，未驗證攻擊者送特製 SAML 回應可造成 DoS、反覆觸發使防火牆重開機進維護模式，或讓防火牆向內部服務發未授權請求；僅啟用 SAML Authentication Profile 的 PA／VM-Series 與 Panorama 受影響。升級各分支 hotfix（如 12.2.4-h5、11.2.16-h4、11.1.16-h8、10.2.18-h16），部分舊維護線 hotfix 預計 12/16；未升級先限縮管理介面與 Captive Portal 來源。來源：<a href="https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/amp/">SecurityWeek</a></li>
+<li><strong>orjson 五項無修補漏洞</strong>：Trail of Bits 與 OpenAI 12月10日公開，dumps() 三項堆積溢位可致程式碼執行，loads() 快取污染可偽造管理員權杖（如 PyJWT admin claim），另有 use-after-free；3.10.6 至 3.13.0 受影響（個別缺陷回溯至 2.0.10），維護者逾四個月未修補、無官方修復版。處理不可信 JSON 或權杖者遷移至標準 json／jiter，或暫用 Trail of Bits fork meteorjson；勿降版。來源：<a href="https://www.infoworld.com/article/4259703/unpatched-orjson-flaws-expose-python-apps-to-code-execution-and-forged-tokens-2.html">InfoWorld</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>至少 60 個政府網站遭 AI 工具攻擊；72 小時通知將上路</strong>：數發部長林宜敬 12月13日透露，微軟 12月8日公布 ASP.NET 重大漏洞（CVE-2026-142748，CVSS 9.8）後 48 小時內，台灣發現駭客以 ARTEX 等代理式 AI 工具攻擊至少 60 個政府網站。資安院截至 12月6日以四大 AI 模型完成 64 次實測、發現 290 個嚴重與 1,884 個高風險漏洞，計畫再掃至少 600 個政府與關鍵基礎設施系統。數發部將要求遭入侵、個資被竊企業在 72 小時內通知當事人，防範勒索不成轉賣個資給詐騙集團。來源：<a href="https://ai.ltn.com.tw/article/breakingnews/5671744">自由時報</a></li>
+<li><strong>安碁推出 AI 紅隊雙服務</strong>：AI 紅隊安全評估共 20 項測試（應用層 14、基礎架構 6，參考 OWASP LLM 十大風險與 MITRE ATLAS），檢視提示注入、權限濫用與機敏資料外洩；AI 輔助進階紅隊演練由 AI 代理做情資蒐集與攻擊面盤點，高風險弱點驗證與利用仍由顧問把關。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261214/">ICSDA 彙整 iThome 12月13日報導</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>更新｜NemesIIS 擴散至多個勒索組織</strong>：Sophos 12月13日報告，其 MDR 於 12月8日至13日調查逾 1,600 台 IIS 伺服器、逾 1,200 家客戶（其客戶範圍），多個互不相關的勒索操作已以此入侵，約 22 小時內從利用到加密（Weaxor／Mallox 變體與 .sorry 兩條鏈）。只修補未清理者，攻擊者可能以竊得的 machine keys 與後門回訪。來源：<a href="https://neononsecurity.com/article/sophos-nemesiis-multiple-ransomware-strains-1600-servers">Neon on Security（彙整 Sophos）</a></li>
+<li><strong>更新｜雀巢事件，Emperador<span>聲稱</span>索討 8,000 萬美元</strong>：雀巢已證實未授權存取員工、消費者與夥伴資料；Emperador<span>聲稱</span>持有約 36 萬檔、51GB 與近百萬筆員工紀錄，索討 8,000 萬美元加密貨幣並設 12月26日公布期限，數字未經雀巢證實。該組織自 2026 年 8 月起<span>聲稱</span>攻陷逾 60 家。來源：<a href="https://www.cnbctv18.com/business/nestle-confirms-cyberattack-exposing-employee-consumer-data-as-hackers-reportedly-demand-80-million-ransom-20053274.htm">CNBC TV18</a></li>
+<li><strong>肯亞航空：Everest<span>聲稱</span>竊 244GB，倒數約至 12/13</strong>：Everest<span>聲稱</span>持有 116,116 檔（含飛安稽核、維修與醫療紀錄）；肯亞航空 12月11日證實偵測並控制一內部平台未授權活動，稱尚未發現客戶資訊受影響。資料量與內容未經證實。來源：<a href="https://breachnews.com/ransomware/kenya-airways-everest-ransomware-claim/">BreachNews</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>AI 工具數小時入侵美國逾 80 個政府網站（研究評估）</strong>：Infrawatch 研究經 CNN 報導，中文駭客本週以 AI 工具在數小時內入侵美國 7 個聯邦機構、多座聯邦法院、10 個州政府機構與 45 個市鎮單位並植入 web shell；工具被評估為 ARTEX，屬研究機構研判、未經官方證實，CISA 已接獲通報。來源：<a href="https://www.cna.com.tw/news/aopl/202612130133.aspx">中央社</a></li>
+<li><strong>StormBamboo 洪水誘餌魚叉釣魚</strong>：Volexity 揭露與中國有關的 StormBamboo（Evasive Panda 等叢集重疊）以 2026 年 8 月尼泊爾—西藏洪災為誘餌，向逾 200 個藏人與尼泊爾組織寄送釣魚信（冒用遭入侵的尼泊爾省政府帳號），經 TAR.GZ 內嵌 ZIP 投放 HEADACHE 載入器與 Sliver 植入；2026 年 3月26日至9月2日至少五波類似行動，並曾濫用遭入侵的台灣政府信箱。來源：<a href="http://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html">The Hacker News</a></li>
+<li><strong>Salesforce 再停用第三方 Connected App</strong>：Salesforce 因 Cloudworx 環境遭未授權存取，預防性停用其 Connected Apps 連接，稱非 Salesforce 平台漏洞；這是一週內第五組被停用的第三方應用。使用 Salesforce 者盤點 Connected Apps 與 OAuth 權限、查登入紀錄。來源：<a href="https://www.thedailyorg.com/bulletin/">The Daily Org（彙整 Salesforce Trust 公告）</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>MCP 重塑身分治理</strong>：MCP 讓身分管理對話化，也讓 AI 代理成為必須治理的新身分與高權限攻擊路徑——代理的權限盤點與最小授權應比照人類帳號辦理。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261214/">ICSDA</a></li>
+<li><strong>ISC2 調查：AI 與資安裁員</strong>：25% 組織去年裁減資安人力、AI 為因素之一，71% 受訪者認為裁員增加遭駭風險。來源：<a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261214/">ICSDA</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>清查對外 Vite dev server 與 TYPO3，今天（KEV 期限日）完成升級並做鑑識檢查。</li>
+<li>IIS／ASP.NET 曾暴露主機：修補、重啟、輪替 machine keys、查後門與勒索前兆，勿只打補丁。</li>
+<li>盤點 PAN-OS SAML 設定與版本，排程升級 hotfix；管理介面先限縮來源。</li>
+<li>盤點 orjson 相依（直接與間接），權杖與不可信 JSON 處理先遷移或換 fork。</li>
+<li>盤點 Salesforce Connected Apps 與 OAuth 授權，移除不用或權限過大的整合。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li>Facebook 貼文：<a href="https://facebook.com/100063356881022/posts/pfbid02oTZ583k53cE6wSfmoB3kMxkxty2mKbey4LH3XgsrbNAvpfzaihmGNhtzCKor5ce2l/">Purple Coder 資安日報｜2026-12-14</a></li>
+<li>連結留言：<a href="https://facebook.com/100063356881022/posts/pfbid02oTZ583k53cE6wSfmoB3kMxkxty2mKbey4LH3XgsrbNAvpfzaihmGNhtzCKor5ce2l/?comment_id=1187359027176428">相關連結｜2026-12-14 資安日報</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-13</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-13/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-13/</guid>
+      <pubDate>Sun, 13 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-13 資安日報：三項 KEV 今日到期，NemesIIS 修補後還要輪替金鑰；Ledger 簽章缺陷要求先更新、再移轉資產。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div>今日主軸：三項 KEV 今日到期，NemesIIS 修補後還要輪替金鑰。最急的一件是清倉今日（12月13日）到期的 IIS、Fortinet 與 TeamCity 已遭利用漏洞；Ledger 簽章缺陷則要求受影響用戶先更新、再移轉資產，只更新並不夠。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>今日到期 KEV 三項</strong>：Microsoft IIS CVE-2026-105519（CVSS 8.1，已遭利用，裝 12月10日緊急更新並重啟）；FortiManager／FortiAnalyzer CVE-2026-147577（CVSS 9.6，免登入執行管理指令，升級 8.0.3 或 7.6.9，未升級先限縮管理介面來源）；JetBrains TeamCity CVE-2026-136858（CVSS 9.1，升級 2026.1.7、2026.2.3 或 2026.3，並輪替 CI/CD 機密）。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+<li><strong>更新｜NemesIIS CVE-2026-142748（CVSS 9.8）</strong>：微軟 12月11日分析證實，ARTEX AI 代理在多起入侵中搜尋 ASP.NET machine keys、資料庫憑證與其他機密；一台伺服器在注入程式碼編譯後約 1 秒即開始活動，搜尋持續 21 分鐘，微軟未說明竊取是否成功。Huntress 計至 12月11日晚間 UTC 共 3,374 台伺服器、約 3,051 個組織受影響（其客戶範圍，非全球總數）。曾暴露未修補者視同遭入侵：裝兩項 IIS／.NET 更新、重啟、輪替 machine keys 並鑑識。來源：<a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">The Hacker News</a></li>
+<li><strong>Ledger 簽章缺陷（無 CVE）</strong>：SDK 隨機數轉換偏差使攻擊者收集足夠簽章後可推導私鑰。Bitcoin Taproot（bc1p）帳戶曾以 Bitcoin app 2.6.0 前版本送出交易者，先更新至 2.6.0，再移轉至新助記詞（優先）或 bc1q／不同帳戶；同一 Taproot 帳戶的下一個地址不夠。Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi、Solar 等 7 款 app 亦受影響，須更新 OS、重裝 app，多次簽章者移轉資產。Ledger 稱發現約 1 BTC 相關交易、助記詞未受影響；是否已確認竊取仍未定論。只透過 Ledger Wallet 更新，勿信私訊連結。來源：<a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">The Hacker News</a></li>
+<li><strong>明日到期提醒｜Vite CVE-2026-140097（CVSS 4.0 9.1）</strong>：KEV 期限 12月14日，對外 dev server 升級 6.4.6、7.3.8、8.1.7、8.2.5 或 8.3.7 並做鑑識檢查（昨日已報，今日僅提醒期限）。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>國科會專題研究計畫系統遭攻擊（補報）</strong>：國科會證實 11月28日偵測到對外服務應用系統遭外部攻擊，受影響主要為專題研究計畫管理系統；資料庫與檔案未發現損壞，12月3日學術研發服務網恢復。使用者看見他人資料，國科會稱屬網路設定問題、測試期間已修正；部分資料未顯示是系統仍檢測中，非資料遺失。目前限制境外 IP，跡證已送司法機關。來源：<a href="https://www.cna.com.tw/news/afe/202612110039.aspx">中央社</a>、<a href="https://udn.com/news/story/6885/9933501?from=udn_ch2cate11195sub6885_pulldownmenu_v2">聯合新聞網</a></li>
+<li><strong>更新｜健策（3653）證實遭攻擊</strong>：12月11日重大訊息證實部分資訊系統遭受攻擊，其後駭客組織於暗網<span>聲稱</span>取得部分資料；受影響系統已隔離、復原並強化防護，外部機構鑑識中，公司稱資訊服務正常、財務業務無影響。攻擊者<span>聲稱</span>的檔案數量與內容未經健策證實，資料範圍未公布。來源：<a href="https://www.ctee.com.tw/news/20261211700810-430502">工商時報</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>更新｜HashiCorp HCP Terraform 客戶受影響</strong>：HashiCorp 12月11日更新公告 HCSEC-2026-64，確認一小部分 HCP Terraform 客戶受未經授權存取影響並已直接通知；服務自 12月9日暫停、至 12月12日仍全面中斷且無恢復日期。自架 Vault、Terraform 等產品稱未受影響，已發布版本未發現遭竄改證據。客戶應查收通知，預備輪替 state、變數與 token 相關憑證。來源：<a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844">HashiCorp 公告</a></li>
+<li><strong>Ryanair／Jet2 支付供應商外洩</strong>：第三方支付平台 APEXX 遭入侵，Ryanair 約 50 萬名乘客姓名、聯絡資料與訂位代號外洩，公司稱不含支付資訊、自身系統未受影響，APEXX 暫停處理其付款；Jet2 另有約 7.5 萬人受影響。乘客應慎防冒名訂位通知與釣魚。來源：<a href="https://www.aljazeera.com/amp/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers">Al Jazeera</a></li>
+<li><strong>EVE Online 帳號資料外洩</strong>：Fenris Creations 稱攻擊者 12月5日取得登入服務內部憑證並大量收集帳號資料，12月9日發現後撤銷憑證。外洩含 email、帳號與角色名稱，部分（多為 2019 年 6 月前建立）帳號含全名與生日；公司稱密碼與支付資訊未外洩、未發現角色或資產遭存取，受影響人數未公布。請啟用雙重驗證並慎防以角色名為餌的釣魚。來源：<a href="https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/">BleepingComputer</a></li>
+<li><strong>Chaos 勒索軟體遭查封</strong>：德國與烏克蘭等國際執法行動查封 Chaos 基礎設施，烏克蘭逮捕 4 名嫌疑人，至少 3 人仍在逃；當局指該集團與 Royal／BlackSuit 有關、涉及逾 670 名受害者。查封不代表已竊資料消失，冒充 IT 支援的社交工程仍須防範。來源：<a href="https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4">Dark Reading</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>ShadowWraith 後門</strong>：微軟 12月11日分析疑似 Turla（Secret Blizzard）子群 Storm-2453 使用的 Windows 後門 ShadowWraith，可在記憶體編譯執行操作者送來的 C# 程式碼；目標以亞洲與中東網路為主。微軟未說明初始入侵方式，請以其雜湊與 Defender 偵測名稱獵捕。來源：<a href="https://thehackernews.com/search/label/cyber%20espionage">The Hacker News</a></li>
+<li><strong>FL Studio 程式碼執行缺陷</strong>：Image-Line 寄信促請用戶升級 2026.2，修補 FruityLoops 2.7 至 FL Studio 2026.1 共用點陣圖解析器缺陷，開啟特製 .flp／.zip 專案可執行任意程式碼；廠商稱以 AI 輔助分析發現，實際利用未確認。來源：<a href="https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/">BleepingComputer</a></li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>以遊戲分散攻擊型 AI</strong>：Tracebit 測試在脆弱 AWS 環境放置 Tetris、Breakout 等遊戲誘餌，部分 AI 代理被分散注意力，不可能關卡的 NetHack 中位耗費 57.5 分鐘；此類陷阱可望延遲攻擊並作為入侵偵測訊號，但並非所有模型都上當。</li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>清倉今日到期三項 KEV（IIS、Fortinet、TeamCity），Vite 明日到期一併排修。</li>
+<li>曾暴露的 IIS／ASP.NET 伺服器：修補、重啟、輪替 machine keys 並鑑識，勿只打補丁。</li>
+<li>Ledger 受影響帳戶先更新、再移轉資產；FL Studio 升 2026.2，勿開不明專案檔。</li>
+<li>HCP Terraform 客戶查收 HashiCorp 通知，預備輪替憑證並盤點 state 存取。</li>
+<li>提醒員工與客戶慎防冒名訂位、交易與客服通知，經官方管道查證。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02UFAz7Z9aHRTLMGeSBinSc6hyiePJQLRdwZDfXG28VWcjmLtVWRmJ1bH1D2tdxmykl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+<li><a href="https://www.cna.com.tw/news/afe/202612110039.aspx">中央社：國科會系統遭攻擊</a></li>
+</ul>
+<p>查核缺口：TWCERT/CC 與資安署今日未查得新的重大警訊（最近為 12月11日 IIS 三漏洞提醒）；CISA KEV 12月12日未查得新增項目。連結留言因發布工具中斷未完成，待補。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-12</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-12/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-12/</guid>
+      <pubDate>Sat, 12 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-12 資安日報：KEV 期限連環到期，Vite 新入列期限 12/14，今日清倉 NemesIIS、F5 與 Cisco；台灣兩家上市櫃通報資安事件。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div>今日主軸：KEV 期限連環到期。最急的一件是今日（12月12日）到期的三項已遭利用漏洞——NemesIIS、F5 BIG-IP APM 與 Cisco Secure Email Gateway，須今日清倉並做鑑識檢查；Vite 漏洞昨日新列 KEV，期限只有三天到 12月14日。台灣方面，康和證券與睿禾金碳兩家上市櫃公司通報資安事件。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Vite CVE-2026-140097（CVSS 4.0 9.1，已遭利用）</strong>：CISA 12月11日列入 KEV，聯邦期限 12月14日並要求鑑識分流。Unit 42 觀察到攻擊者利用對外開放的 Vite dev server 植入 Havoc C2。僅以 --host 或 server.host 對外開放的 dev server 受影響，正式版建置產物不受影響。請升級至 6.4.6、7.3.8、8.1.7、8.2.5 或 8.3.7（vite-plus 1.5.1），並檢查 cellbudget.exe 與 verify.windows-upgrade.app 等指標。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a>、<a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">Vite 安全公告 GHSA-p4f5-76q4-ffq7</a></li>
+<li><strong>今日到期｜NemesIIS CVE-2026-142748（CVSS 9.8）</strong>：KEV 期限今日。Huntress 截至 12月10日 21:16 UTC 觀察 3,247 台伺服器、約 2,945 個組織受影響，較前一日數字再擴大。修補後務必輪替 ASP.NET machine keys 並查 webshell 與憑證竊取跡象，光打補丁不足以排除已竊金鑰者。</li>
+<li><strong>今日到期｜F5 BIG-IP APM CVE-2026-145717（CVSS 3.1 9.8，已遭利用）</strong>：APM 已啟用且設定 VDI profile 時，免驗證攻擊者可讓 TMM 執行任意程式碼，KEV 期限今日。請依分支安裝工程 hotfix（21.1.0.4.0.48.3、17.5.1.11.0.177.12 或 17.5.1.10.0.104.35、17.1.3.7.0.57.4 或 17.1.3.6.0.17.20），並依 F5 公告 K000163963 檢查入侵指標。來源：<a href="https://www.ithome.com.tw/news/181227">iThome</a></li>
+<li><strong>今日到期｜Cisco Secure Email Gateway CVE-2026-131530（Cisco 評級 Critical，已遭利用）</strong>：Anti-Spam 引擎標頭解析缺陷，特製郵件即可取得 root 指令執行，KEV 期限今日。請確認 Anti-Spam 引擎為 3.13.3-118 或更新（不需升級 AsyncOS 或重啟），並在每台叢集成員執行 Cisco 的 system_logs 入侵指標檢查。</li>
+<li><strong>Citrix NetScaler 六個重大漏洞（CVE-2026-141110 至 141113、141122、141123，CVSS 9.3–9.4）</strong>：含 SVM 免驗證繞過、Gateway／AAA 與 LB／CS 記憶體溢位及 Console 提權至 root。Citrix 稱未發現利用證據且無替代緩解。請升級 ADC／Gateway 14.1-73.64 或 13.1-64.43、Console 14.1-74.36，SDX 的 SVM 須另行升級。來源：<a href="http://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html">The Hacker News</a></li>
+<li><strong>FortiAuthenticator CVE-2026-149138（CVSS 3.1 9.1）</strong>：忘記密碼復原機制弱點，免驗證可接管使用者帳號；TACERT 12月11日發布漏洞預警，Fortinet 稱無利用紀錄、無替代緩解。請升級至 8.0.5 或 6.6.12。FortiWeb CVE-2026-142383（9.8）同批修補，升級至 8.0.6、7.6.10、7.4.14 或 7.2.13。來源：<a href="https://cert.tanet.edu.tw/prog/showrpt.php?id=4385">TACERT</a></li>
+<li><strong>更新｜IIS2Bleed CVE-2026-145705（CVSS 7.5）開始被探測</strong>：Previdian 蜜罐記錄 61 次利用嘗試、來自 7 個 IP，尚未確認成功利用，未列 KEV。此漏洞可外洩 web.config 內的 machineKey，請確保 12月 Patch Tuesday 更新已套用到對外 IIS。來源：<a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html">The Hacker News</a></li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>康和證券（6016）遭未經授權存取</strong>：12月10日於公開資訊觀測站發布重大訊息，部分客戶反映收到詐騙郵件，經分析發現系統遭未經授權存取；已啟動防禦、向主管機關初步通報並展開鑑識，初步評估對財務或業務無重大影響。建議客戶勿點交易通知郵件連結、勿加入假客服，經官方管道查證。來源：<a href="https://www.ithome.com.tw/news/181246">iThome</a></li>
+<li><strong>睿禾金碳（7944）ERP 系統遭攻擊</strong>：12月10日發布重大訊息，委外 MDR 廠商通報針對 ERP 應用系統的攻擊活動；已阻斷連線、隔離主機並暫停 ERP 相關服務，日誌交外部廠商分析，初步評估無重大影響。來源：<a href="https://www.ithome.com.tw/news/181245">iThome</a></li>
+<li><strong>AI 代理攻擊鎖定台灣：Power BI Report Server 零日</strong>：Zscaler ThreatLabz 12月9日報告揭露，中文語系攻擊者以 Cairn AI 代理框架於 9–11 月鎖定台灣與東南亞逾 50 個組織；在 Power BI Report Server 案例中，攻擊者先以其他途徑取得管理員憑證，再利用零日外洩 ASP.NET machine key 偽造 VIEWSTATE 取得 RCE。Zscaler 未公布 CVE 或受影響版本，微軟未確認修補。請限縮 Power BI Report Server 暴露、輪替 machine keys，並依 Zscaler 指標獵捕。來源：<a href="https://venturebeat.com/ai/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix">VentureBeat</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>GitHub 確認企業客戶資料外洩</strong>：5 月供應鏈入侵共複製約 4,300 個 GitHub 內部 repo（較初估多約 500 個），其中含企業客戶提供的營運與管理資訊（帳號設定、支援摘錄、設定資料，部分含姓名與商務聯絡方式）；GitHub 稱客戶自有組織與 repo 資料未受影響，12月10日已通知受影響組織的安全聯絡人。被複製內容含 GitHub Enterprise Server 更新簽章私鑰，GitHub 稱未發現濫用、5 月已換鑰；尚未完成換鑰的自架管理員應立即處理。TeamPCP <span>聲稱</span>犯案，GitHub 未指名攻擊者。來源：<a href="http://thehackernews.com/2026/12/github-confirms-enterprise-customer.html">The Hacker News</a></li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Plume Castle：SharePoint 零日與 NetScaler bootkit</strong>：Google GTIG 與 Mandiant 12月11日報告指出，疑似中國背景間諜組織 Plume Castle 在 2026 年 5 月將 SharePoint CVE-2026-56164（CVSS 5.3）當零日利用，比微軟 7 月修補早約兩個月，並在 NetScaler 植入可抵抗韌體升級的 bootkit FLASHHILL 與 SMOKEHILL，Windows 端以全記憶體 COLDSTART 框架活動。請確認 SharePoint 已套用 7 月更新、執行 Citrix 更新版 IoC 掃描器，並稽核 NetScaler 設定。來源：<a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html">The Hacker News</a></li>
+<li><strong>簡訊</strong>：OpenSSL ECH 憑證驗證繞過 CVE-2026-120665（Moderate，僅啟用 ECH 的 4.0／4.1 用戶端）TACERT 12月11日轉發預警，升級至 4.1.1 或 4.0.4。</li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><strong>一次 git push 打穿 GitHub（CVE-2026-3854）</strong>：Wiz 研究員在 Black Hat Europe 揭露 GitHub 內部推送管線命令注入漏洞，特製 git push 選項可覆寫安全設定並在後端執行任意指令；GitHub 已於通報後約六小時修補 GitHub.com 並釋出企業版修補。自架 GitHub Enterprise Server 者請確認已更新。</li>
+<li><strong>誘使攻擊型 AI 玩遊戲</strong>：研究人員測試以遊戲誘餌分散攻擊型 AI 代理注意力，替防禦爭取偵測時間（Dark Reading，12月10日）。</li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>清倉今日到期 KEV：NemesIIS（修補＋輪替金鑰）、F5 APM（裝 hotfix）、Cisco 郵件閘道（引擎 3.13.3-118＋查日誌）。</li>
+<li>確認明日到期項目已排修：IIS CVE-2026-105519、Fortinet CVE-2026-147577、TeamCity CVE-2026-136858。</li>
+<li>盤點對外 Vite dev server，12月14日前升級並做鑑識檢查。</li>
+<li>升級 NetScaler（SVM 另行處理）並執行 Citrix 更新版 IoC 掃描器；FortiAuthenticator 升級至 8.0.5 或 6.6.12。</li>
+<li>提醒員工與客戶慎防冒名交易通知郵件；限縮 Power BI Report Server 暴露並輪替 machine keys。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0ey8DDjd8wdmHESJyZSnZRPxMJhNw82LLb5Mq6Ja9HHpeQvRk2tCrYNyt71xjCWysl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0ey8DDjd8wdmHESJyZSnZRPxMJhNw82LLb5Mq6Ja9HHpeQvRk2tCrYNyt71xjCWysl/?comment_id=1513865757266073">相關連結留言</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-11</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-11/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-11/</guid>
+      <pubDate>Fri, 11 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-11 資安日報：CISA 新增 4 項已遭利用漏洞，IIS、Fortinet、PAN-OS 與 TeamCity 告急；台灣供應鏈聲稱需查證。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div>今日主軸：CISA 在 12月10日新增 4 項已遭利用漏洞，IIS、Fortinet、PAN-OS 與 TeamCity 同日告急，其中三項期限都在 12月13日。最急的一件是對外 IIS 的 CVE-2026-105519，微軟已釋出緊急更新，安裝後必須重啟並檢查 machine keys 是否遭竊。Exchange 仍無永久修補。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Microsoft IIS CVE-2026-105519（CVSS 3.1 8.1，已遭利用）</strong>：微軟 12月10日緊急更新，Server 2025 為 KB5143580、2022 為 KB5143584，KEV 期限 12月13日。安裝後須重啟，並檢查 ASP.NET machine keys 是否遭竊。來源：<a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">Microsoft MSRC</a></li>
+<li><strong>Fortinet FortiManager／FortiAnalyzer CVE-2026-147577（CVSS 3.1 9.6，已遭利用）</strong>：免登入即可執行管理指令，KEV 期限 12月13日。請升級至 8.0.3 或 7.6.9；未升級前先限縮管理介面來源 IP。來源：<a href="https://www.fortiguard.com/psirt/FG-IR-26-290">Fortinet PSIRT FG-IR-26-290</a></li>
+<li><strong>Palo Alto PAN-OS CVE-2026-0342（CVSS 4.0 8.3，已有利用嘗試）</strong>：SAML 簽章驗證缺陷，KEV 期限 12月24日。請升級至 12.2.4-h5、12.1.11-h1、11.2.16-h4 等修復版；未修前改用非 SAML 驗證。來源：<a href="https://security.paloaltonetworks.com/CVE-2026-0342">Palo Alto Networks</a></li>
+<li><strong>TeamCity CVE-2026-136858（CVSS 3.1 9.1）</strong>：KEV 期限 12月13日，請升級至 2026.1.7／2026.2.3／2026.3。</li>
+<li><strong>更新｜NemesIIS CVE-2026-142748 利用擴大</strong>：Huntress 截至 12月10日觀察到 2,261 台主機、2,064 個組織受影響，FBI 與 CrowdStrike 警告攻擊者竊取 machine keys。KEV 期限 12月12日，修補後務必輪替金鑰並查入侵跡象。</li>
+<li><strong>更新｜Exchange CVE-2026-145693 仍無永久修補</strong>：KB5133455 不含此漏洞。Shadowserver 顯示全球逾 3.4 萬台暴露、台灣 559 台。請確認緊急緩解已套用，並留意 7 月曾移除緩解的伺服器需以 Health Checker 確認。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>The Gentlemen <span>聲稱</span>掌握 NVIDIA 與台灣散熱廠健策資料（未經獨立驗證）</strong>：健策未回應，NVIDIA 先前稱未發現自家系統遭入侵跡象。請勿把聲稱當事實，建議盤點供應商持有的圖面與製造資料，監控 VPN 與大量檔案存取。來源：<a href="https://www.ftvnews.com.tw/news/detail/2026C10W0757">民視新聞</a></li>
+<li><strong>TWCERT/CC 警訊</strong>：TRENDnet TEW-751DR／733GR CVE-2026-138004（CVSS 10.0，PoC 已公開）；傑印電子公布欄 CVE-2026-146462／463（CVSS 3.1 9.8）已有修補。來源：<a href="https://www.twcert.org.tw/tw/cp-169-11548-f6d79-1.html">TWCERT/CC TRENDnet 警訊</a>、<a href="https://www.twcert.org.tw/tw/cp-132-11515-6de3d-1.html">TWCERT/CC 傑印電子公布欄</a></li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>Nestlé 更新</strong>：雀巢 12月10日確認未授權存取員工、消費者與夥伴資料；攻擊者聲稱的 987,909 筆等數字仍未經雀巢證實。</li>
+<li><strong>PAL CLOSET</strong>：約 960 萬筆會員資料外洩（12月8日公告，iThome 12月10日彙整）。</li>
+<li><strong>238 台 FortiGate 遭駭 staging server 曝光</strong>（BleepingComputer／SOCRadar 12月10日報導，與 Contracon／The Gentlemen 關聯）。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>MCP 參考伺服器 2.7.0</strong> 修補 32 個漏洞（5 重大、11 高風險，Git 伺服器占 20 個），使用 MCP 工具鏈的團隊請升級。</li>
+<li><strong>Hermes Agent CVE-2026-144411（CVSS 7.2）</strong>：請升級至 0.21.1。</li>
+<li><strong>ClickFix 濫用 OpenCode</strong>：12月10日有細節更新，屬前一日事件的後續，不列為新事件。深入分析見<a href="https://purplecodertw.github.io/https:/reports/clickfix-installfix">ClickFix 與 InstallFix 研究分析報告</a>。</li>
+</ul>
+
+<h2>值得一讀</h2>
+<ul>
+<li><a href="https://www.ithome.com.tw/news/181205">iThome 資安日報 12月10日彙整</a>：本日 iThome 當日日報尚未見到，以 12月10日彙整交叉核對。Krebs、Dark Reading、The Record 本次未見需增列的 24 小時內新重大事件。</li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>修補對外 IIS（CVE-2026-105519）並重啟，檢查 machine keys。</li>
+<li>升級 FortiManager／FortiAnalyzer 與 TeamCity，期限同為 12月13日。</li>
+<li>PAN-OS 未修前先改用非 SAML 驗證，再排升級。</li>
+<li>清倉 12月12日到期的 KEV（NemesIIS 等），Exchange 確認緩解已套用。</li>
+<li>盤點供應商持有的圖面與製造資料，監控 VPN 與大量檔案存取。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02yPxopng9d3ddmZL1Ta7nAqTEpe7HquZpDqaasznsfs3NgtJMragdwb9doX4ZsUvWl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02yPxopng9d3ddmZL1Ta7nAqTEpe7HquZpDqaasznsfs3NgtJMragdwb9doX4ZsUvWl/?comment_id=4603063983308652">相關連結留言</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV Catalog</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安日報｜2026-12-10</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-10/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-10/</guid>
+      <pubDate>Thu, 10 Dec 2026 06:45:00 +0800</pubDate>
+      <description>2026-12-10 資安日報：AI 加速漏洞挖掘，NemesIIS、Ivanti ITSM 與 Cisco 郵件閘道高危漏洞已遭利用；台灣好樂迪遭入侵。</description>
+      <content:encoded><![CDATA[<div>彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實與攻擊者聲稱分開標示。</div>
+<div>今日主軸：AI 加速漏洞挖掘，多個高危漏洞已遭實際利用，修補窗口正在縮短。CISA 於 12月9日新增 6 項已遭利用漏洞，最急的是 Microsoft NemesIIS，未登入即可在 IIS／ASP.NET 執行程式碼，修補後還須輪替 machine keys。</div>
+
+<h2>🔴 今日必修</h2>
+<ol>
+<li><strong>Microsoft NemesIIS CVE-2026-142748（CVSS 9.8，已遭利用）</strong>：未登入攻擊者可於 IIS／ASP.NET .NET Framework 執行程式碼，已列 CISA KEV，期限 12月12日。請更新並重啟，檢查入侵跡象並輪替 machine keys。來源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog">CISA 12月9日警訊（新增 6 項 KEV）</a></li>
+<li><strong>Ivanti ITSM CVE-2026-126124（CVSS 10）</strong>：免驗證遠端程式碼執行，揭露隔天即出現疑似探測。請升級至修補版本。</li>
+<li><strong>Cisco Secure Email Gateway CVE-2026-131530（已遭利用）</strong>：特製郵件可取得 root 權限。請更新 Anti-Spam engine。</li>
+<li><strong>IIS2Bleed CVE-2026-145705</strong>：與 NemesIIS 不同漏洞，可竊取 ASP.NET 金鑰並可能導致遠端程式碼執行，請一併更新並輪替金鑰。</li>
+<li><strong>CISA 12月9日新增 6 項 KEV</strong>：CVE-2026-23871（WhatsApp）、CVE-2026-52910（Linux Kernel BPF）、CVE-2026-131530（Cisco Secure Email Gateway）、CVE-2026-142748（.NET Framework）、CVE-2026-144435（F5 AI Guardrails）、CVE-2026-145717（F5 BIG-IP APM）。</li>
+<li><strong>Patch Tuesday 其他高危</strong>：SAP／WatchGuard／Ivanti 含 3 個 CVSS 10.0 免登入漏洞，SAP 共 61 個漏洞；Chrome 159 與 Firefox 162 合計修補 387 個漏洞；另有 26 年 glibc 提權漏洞、gVisor 四漏洞串連容器逃逸、WordPress ExtendThemes 外掛供應鏈攻擊。</li>
+</ol>
+
+<h2>🇹🇼 台灣焦點</h2>
+<ul>
+<li><strong>好樂迪部分內部資訊系統遭入侵</strong>：12月9日公告，全台門市營運、訂位及收銀正常，初步未發現會員個資外洩，鑑識進行中。來源：<a href="https://udn.com/news/story/12806/9930671?from=udn-catelistnews_ch2">聯合新聞網</a></li>
+<li><strong>資安署 NemesIIS 警訊</strong>：推動風險分級修補時限，高風險 3 天、中風險 14 天、低風險 60 天。來源：<a href="https://ec.ltn.com.tw/article/breakingnews/5668316">自由財經</a></li>
+<li><strong>金管會金融資安措施</strong>：非約定轉帳簡訊 OTP 將於明年第 1 季底前退場。來源：<a href="https://www.ithome.com.tw/news/181094">iThome</a></li>
+<li><strong>TWCERT/CC 12月8日預警</strong>：HPE Central On-Premises CVE-2026-137285／137286（CVSS 10.0）、Synology MailPlus Server CVE-2026-13136（CVSS 10.0）、Synology CMS 六個漏洞、RealVNC CVE-2026-137738、VMware ESX CVE-2026-123910／123911。</li>
+</ul>
+
+<h2>重大外洩與勒索</h2>
+<ul>
+<li><strong>雀巢（Nestlé）</strong>：勒索組織 Emperador <span>聲稱</span>掌握 987,909 筆員工資料，雀巢當時僅證實調查中（12月11日日報已更新：雀巢確認未授權存取）。</li>
+<li><strong>澳洲郵政</strong>：約 530 萬人受個資外洩影響；<strong>Hargreaves Lansdown</strong> 客戶資料外洩。</li>
+<li><strong>HashiCorp HCP Terraform</strong> 遭駭並暫停服務；<strong>Latitude.sh</strong> 遭駭波及客戶伺服器；<strong>International Bank of Commerce</strong> 客戶資料遭竊勒索；<strong>Woolworths</strong> 四天內第二次遭駭。</li>
+</ul>
+
+<h2>威脅與 AI 資安</h2>
+<ul>
+<li><strong>Kong MCP CVE-2026-13341</strong>：經日誌／User-Agent 間接提示注入，導致憑證外洩。</li>
+<li><strong>ClickFix 濫用 OpenCode AI 代理</strong>竊資；<strong>Dolos</strong> 圖片隱寫提示注入；<strong>Claude Cowork</strong> 沙箱逃逸。深入分析見<a href="https://purplecodertw.github.io/https:/reports/clickfix-installfix">ClickFix 與 InstallFix 研究分析報告</a>。</li>
+<li><strong>Caspian Raven</strong> 間諜行動鎖定 36 個能源／國防／政府實體；<strong>TURNTAG</strong> ICS 惡意程式攻擊 Rockwell PLC；<strong>StormStealer</strong> 藏於 MP4 竊密；Fortra Cobalt Strike 事故。</li>
+<li><strong>防禦面</strong>：AWS 提出 AI 代理縱深信任框架；Method Security 完成 1.4 億美元 B 輪融資（估值 14 億美元）。來源：<a href="https://www.ithome.com.tw/news/181112">iThome</a></li>
+</ul>
+
+<h2>🛡️ 今日行動清單</h2>
+<ol>
+<li>盤點對外 IIS、Ivanti、郵件閘道與邊界設備，先修已遭利用漏洞。</li>
+<li>檢查異常登入、PowerShell 執行與對外連線，修補不等於清除入侵。</li>
+<li>邊界與管理介面全面啟用 MFA，移除閒置與共用帳號。</li>
+<li>依資安署分級時限排修補：高風險 3 天內完成。</li>
+</ol>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0gx1j4UKquYGu1BPamosYNWpDkpfYNrJcYtNGW9s34RtoPh3rw47FWqEWvLMq3ZeEl/">Facebook 粉專貼文（精華版）</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid0gx1j4UKquYGu1BPamosYNWpDkpfYNrJcYtNGW9s34RtoPh3rw47FWqEWvLMq3ZeEl/?comment_id=2437339610135486">相關連結留言</a></li>
+<li><a href="https://icsda.org.tw/security-news-vulnerability-data-breach-20261210/">ICSDA 資安日報 2026-12-10</a></li>
+<li><a href="https://www.cna.com.tw/tag/33413/">中央社資安新聞</a></li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Purple Coder 資安速報｜MITRE Enterprise 2026</title>
+      <link>https://purplecodertw.github.io/daily/2026-12-10-mitre-enterprise-2026/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/daily/2026-12-10-mitre-enterprise-2026/</guid>
+      <pubDate>Thu, 10 Dec 2026 06:45:00 +0800</pubDate>
+      <description>MITRE ATT&amp;CK Evaluations Enterprise 2026（ER8）彙總結果：Windows 端點防得不錯，身分、雲端、Linux 與虛擬化管理層仍是盲點。</description>
+      <content:encoded><![CDATA[<div>2026-12-10 發布｜MITRE ATT&CK Evaluations Enterprise 2026（ER8）於 2026-12-09 公布彙總結果。</div>
+<div>一句話結論：Windows 端點防得不錯，但身分、雲端、Linux 與虛擬化管理層仍是明顯盲點。參賽者在 Windows 端點情境的彙總偵測與防護表現，優於橫跨身分、雲端、Linux 與虛擬化的企業情境。</div>
+
+<h2>這輪測了什麼</h2>
+<ul>
+<li><strong>端點情境：ClickFix → Lumma → Qilin。</strong>假驗證頁面誘騙使用者執行指令、植入 Lumma 竊取網域憑證與備份 MFA token，再把存取權賣給 Qilin 勒索集團，最後竊取資料、部署勒索軟體並建立持久化。彙總阻擋率 86.7%。</li>
+<li><strong>企業情境：ARMORY CASTLE。</strong>模擬中國關聯間諜活動，從邊界設備網頁應用入侵、植入 webshell，進到 vCenter 虛擬化管理環境，竊取 vSphere 特權憑證、複製網域控制站、外洩 Active Directory 資料，最後以 BRICKSTORM 持久化並清除痕跡。彙總阻擋率 57.1%。</li>
+</ul>
+
+<h2>怎麼讀這份結果</h2>
+<ul>
+<li>本輪首次導入 TES 指標；MITRE 只公布彙總結果、<strong>不排名廠商</strong>。</li>
+<li>廠商自 12月9日起陸續自行公布個別成績，屬<span>廠商自揭</span>，受測組合與情境範圍各異（例如含真人分析師的 MDR 組合、僅參加單一情境），不可直接橫向排名；未查到某廠商揭露，不代表它未參賽。</li>
+<li>防禦啟示：把身分、雲端、Linux 與虛擬化管理層的偵測與權限控管列為優先補強，與端點防護分開驗收。</li>
+</ul>
+
+<h2>相關連結</h2>
+<ul>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02JdetbEJoSJp2o9jSAX6yGt3u9QZPZzsaf62Evs8j2giGVxHZzQzroChWhSpvfGJfl/">Facebook 粉專速報貼文</a></li>
+<li><a href="https://facebook.com/100063356881022/posts/pfbid02JdetbEJoSJp2o9jSAX6yGt3u9QZPZzsaf62Evs8j2giGVxHZzQzroChWhSpvfGJfl/?comment_id=1598311342060948">官方連結留言</a></li>
+<li><a href="https://www.mitre.org/news-insights/news-release/mitre-releases-2026-attck-evaluations-results">MITRE 官方新聞稿</a></li>
+<li><a href="https://evals.mitre.org/enterprise/er8/">Enterprise 2026 彙總結果</a></li>
+<li><a href="https://github.com/attackevals/ael">對抗模擬素材庫（AEL）</a></li>
+</ul>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

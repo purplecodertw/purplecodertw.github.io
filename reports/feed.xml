@@ -1,0 +1,1576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Purple Coder 專題報告</title>
+    <link>https://purplecodertw.github.io/</link>
+    <description>Purple Coder 資安專題研究報告全文。</description>
+    <language>zh-tw</language>
+    <lastBuildDate>Sat, 02 Jan 2027 12:08:32 +0800</lastBuildDate>
+    <atom:link href="https://purplecodertw.github.io/reports/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://purplecodertw.github.io/assets/avatar-cream.png</url>
+      <title>Purple Coder 專題報告</title>
+      <link>https://purplecodertw.github.io/</link>
+    </image>
+    <item>
+      <title>ClickFix 與 InstallFix 研究分析報告｜Purple Coder 專題報告</title>
+      <link>https://purplecodertw.github.io/reports/clickfix-installfix/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/reports/clickfix-installfix/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0800</pubDate>
+      <description>InstallFix 是 ClickFix 的子類別：假安裝頁換掉合法指令，讓受害者親手執行。Purple Coder 拆解 *Fix 家族演進、2026 年 AI 工具冒充活動、台灣流量占比與防禦對策。</description>
+      <content:encoded><![CDATA[<header>
+      <div>
+        <div>Threat Research · 社交工程手法分析</div>
+        <h1>ClickFix 與 <span>InstallFix</span><br />研究分析報告</h1>
+        <p>「惡意複製貼上」如何從假 CAPTCHA 演進到假 AI 工具安裝頁——命名關係、2024–2026 演進時間軸、代表性活動、技術手法、規模數據、防禦現況與台灣受害證據。</p>
+        <div>
+          <span>初版 <b>2026 年 12 月 11 日</b> · 更新 <b>2026 年 12 月 30 日</b>（涵蓋 12 月下旬新進展）</span>
+          <span>引用來源 <b>34 項</b>（廠商研究、官方警報、ATT&amp;CK）</span>
+          <span>核心技術編號 <b>MITRE ATT&amp;CK T1204.004</b></span>
+        </div>
+      </div>
+    </header>
+
+    
+
+    <main>
+
+      <!-- ============ 執行摘要 ============ -->
+      <section>
+        <div><span>摘要</span><h2>執行摘要：九個核心結論</h2></div>
+        <p>ClickFix 與 InstallFix 不是兩種獨立攻擊，而是同一手法的家族與子類別：受害者親手把攻擊者的指令貼進系統執行面並執行。2026 年的關鍵變化，是誘餌從「製造問題要你修復」轉向「利用你本來就要貼上安裝指令的工作流程」，且信任來源從假網站轉移到搜尋廣告與真實 AI 平台。</p>
+
+        <div>
+          <div><div><em>12.8%</em></div><div>惡意複製貼上占 Microsoft 觀察入侵的比例（MDDR 2026，統計期 2025 年中至 2026-06）</div></div>
+          <div><div><em>≈23×</em></div><div>Microsoft 口徑下 2025 年 12 月至 2026 年 5 月的成長倍數；2026 年 2 月至 5 月初在逾 110 萬台裝置上執行</div></div>
+          <div><div><em>30.5%</em></div><div>Trend Micro 單一 AI 工具 malvertising 活動中台灣的確認流量占比（772 次互動），各國第一</div></div>
+          <div><div><em>96.3%</em></div><div>Microsoft 數據中 ClickFix 入侵最終導致惡意程式投放的比例；竊取憑證平均 8 分鐘內被濫用（Elastic）</div></div>
+        </div>
+
+        <div>
+          <div><div>01</div><p><b>InstallFix 是 ClickFix 的子類別，不是新手法。</b>ClickFix 誘餌製造「需要修復的問題」（假 CAPTCHA、假錯誤）；InstallFix 不需製造問題，而是利用受害者本來就預期貼上安裝指令的流程，把合法安裝指令換成惡意指令。核心使用者動作完全相同。<sup>[9][10]</sup></p></div>
+          <div><div>02</div><p><b>命名時間軸明確。</b>ClickFix 由 Proofpoint 研究人員於 2024 年 4 月中命名（原指一個活動群集，後擴大為手法總稱）；InstallFix 由 Push Security 於 2026 年 3 月命名。MITRE ATT&amp;CK 已於 2025-03-18 將此行為編列為 T1204.004，涵蓋 Windows、macOS、Linux。<sup>[1][9][16]</sup></p></div>
+          <div><div>03</div><p><b>2025–2026 的演進主軸是「執行面多樣化＋信任面轉移」。</b>執行面從 Windows Run 擴展到檔案總管（FileFix）、Windows Terminal（TerminalFix）、真實瀏覽器崩潰後的修復流程（CrashFix）、安裝頁面（InstallFix），再到完全不執行指令的 OAuth 授權碼竊取（ConsentFix）；信任面則從假網站轉移到搜尋廣告、被入侵網站與 claude.ai／chatgpt.com 的分享功能。<sup>[5][6][10][11][13]</sup></p></div>
+          <div><div>04</div><p><b>InstallFix 在 2026 年 3–10 月快速擴散。</b>主要冒充 Claude Code，其次 Codex、NotebookLM、GitHub Copilot CLI、Ollama、OpenClaw 等 AI／開發工具，經 Google Ads malvertising、SEO poisoning、GitLab Pages／Cloudflare Pages／Google Sites 等可信託管與 AI 平台分享連結散布，目標是開發者與「vibe coder」，載荷以資訊竊取程式為主。<sup>[9][10][11][13]</sup></p></div>
+          <div><div>05</div><p><b>規模數字口徑差異極大，不可直接比較。</b>ESET、CrowdStrike、Proofpoint、Push、Expel 各自以不同分母（封鎖攻擊、事件、活動、瀏覽器偵測、惡意程式事件）報告 400%–631% 不等的成長。共同結論僅是「2024–2026 大幅成長、2026 年春季再加速」，精確排名取決於口徑（詳見<a href="#data">規模與數據</a>）。<sup>[14][15][17][18][19]</sup></p></div>
+          <div><div>06</div><p><b>台灣有直接受害證據，且在單一大型活動中屬重災區。</b>Trend Micro 追蹤 2026-04-08 至 06-14 的 AI 工具 malvertising ClickFix 活動，確認流量中台灣占 30.5%（772 次互動）居各國之首，亞太區占約 67%。此為單一廠商、單一活動的流量口徑，不等同台灣整體受害率；亦未發現該活動使用繁體中文誘餌的直接證據。<sup>[13]</sup></p></div>
+          <div><div>07</div><p><b>2026 年出現第一波原生防禦，但都有覆蓋缺口。</b>macOS Tahoe 26.4 的 Terminal 貼上警告（2026 年 3 月）、Chrome Enhanced Protection 的複製指令警告（2026-10-20）、Microsoft Defender 剪貼簿監控（2026 年 11 月 Ignite 發布、年底前推送）。Chrome 僅限 Enhanced Protection 使用者、macOS 警告對開發者族群效果有限、Defender 監控在研究截止日尚未完成全面推送。<sup>[12][20][21]</sup></p></div>
+          <div><div>08</div><p><b>最大防禦缺口已從「使用者不小心」轉為「工作流程本身不安全」。</b>當合法工具的官方安裝方式就是「貼上遠端腳本執行」時，「不要貼指令」的訓練與實際工作需求衝突；再加上頁面顯示真指令、剪貼簿卻被換成惡意指令的欺騙手法，以及 ConsentFix／device code phishing 這類不需執行指令的「自願授權」路徑，單靠端點指令攔截已不足。<sup>[10][11][12]</sup></p></div>
+          <div><div>09</div><p><b>2026 年 12 月下旬：散布與載荷同步升級（12-30 更新）。</b>InstallFix 從搜尋廣告轉向 Bing 自然搜尋 SEO 投毒，假安裝頁一度排在官方頁面之前；ClickFix 誘餌進駐 GitHub issue tracker，以自動化假修復回覆鎖定 AI 編程工具使用者。載荷端出現把合法 AI agent 當竊密執行器、帶 SMB 蠕蟲模組的 Rust 後門，以及 Unicode 偽裝安裝參數等更細的規避手法。詳見<a href="#dec-update">12 月更新</a>。<sup>[29][30][31][34]</sup></p></div>
+        </div>
+      </section>
+
+      <!-- ============ 定義與家族 ============ -->
+      <section>
+        <div><span>01</span><h2>定義與關係：一個家族，兩種誘餌邏輯</h2></div>
+        <p><strong>ClickFix</strong> 是社交工程手法：攻擊者以假錯誤訊息、假 CAPTCHA／人機驗證、假文件或瀏覽器問題製造「需要修復」的情境，指示受害者把攻擊者預先放入剪貼簿的指令貼進 Windows Run 對話框、PowerShell、Windows Terminal 或 macOS Terminal 並執行，藉此下載並執行惡意程式。它不是惡意程式本身，而是初始存取／執行手法；MITRE ATT&amp;CK 將其行為編列為 <span>T1204.004（User Execution: Malicious Copy and Paste）</span>，並在技術描述中直接以 ClickFix 為例。<sup>[1][3][16]</sup></p>
+        <p><strong>命名來源</strong>：Proofpoint 於 2024 年 6 月的報告記載，研究人員在 2024 年 4 月中發現被入侵網站上的 iframe 覆蓋層宣稱「瀏覽器更新故障需修復」，並將該活動群集命名為 ClickFix；其後此名稱擴大為整類手法的通稱。Proofpoint 觀察到的最早同類活動為 TA571 於 2024-03-01 的郵件活動（逾 100,000 封訊息）與 ClearFake 群集於 2024 年 4 月初的假更新活動，兩者當時尚未以 ClickFix 統稱。<sup>[1]</sup></p>
+        <p><strong>InstallFix</strong> 是 Push Security 於 2026 年 3 月命名的新變體：攻擊者複製合法 CLI／開發工具的安裝頁面（版面、品牌、文件側欄幾乎像素級相同），把頁面上的安裝指令換成指向攻擊者伺服器的惡意指令，經搜尋廣告散布。Push 明確指出兩者的使用者動作本質相同（複製、貼上、執行），差別在誘餌情境：傳統 ClickFix 需製造假 CAPTCHA 或假錯誤來合理化「執行指令」；InstallFix 不需要——受害者本來就是來安裝軟體、預期要執行指令。Expel 亦將 InstallFix 定義為 ClickFix 的 watering-hole 變體。<sup>[9][12]</sup></p>
+
+        <div>
+          <div>關係判定</div>
+          <p>InstallFix 是 ClickFix 家族（*Fix family）下的<strong>子類別／變體</strong>，共享同一核心機制（惡意複製貼上 → 使用者自願執行），差異在誘餌主題與信任來源。Push 自述命名動機即是標示其為同一手法家族。<sup>[9][10]</sup></p>
+        </div>
+
+        <h3>*Fix 家族變體圖鑑</h3>
+        <p>點選變體查看其執行面、命名來源與和基準型 ClickFix 的差異。家族名稱多由單一廠商或研究員命名，部分指涉範圍仍在演變（見<a href="#uncertainty">不確定性</a>）。</p>
+        <div role="group" aria-label="變體選擇"></div>
+        <div aria-live="polite"></div>
+      </section>
+
+      <!-- ============ 攻擊鏈 ============ -->
+      <section>
+        <div><span>02</span><h2>攻擊鏈：從誘餌到憑證被竊的六步</h2></div>
+        <p>各變體共享同一條鏈，差異只在第一步的誘餌與第三步的執行面。逐步點選，查看每一步的手法與對應的防禦切點。</p>
+        <div>
+          <div role="group" aria-label="攻擊鏈步驟"></div>
+          <div aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============ 時間軸 ============ -->
+      <section>
+        <div><span>03</span><h2>演進時間軸：2024 – 2026</h2></div>
+        <p>誘餌主題可歸納為四代：(1) 假文件／瀏覽器錯誤（2024）；(2) 假 CAPTCHA／Turnstile 人機驗證（2024 末–2025 成為主流）；(3) 假會議／協作與品牌冒充（2025）；(4) 假 AI 工具安裝與 AI 平台原生內容（2026）。<sup>[1][3][4][9][13]</sup></p>
+        <div>
+          <div><div>2024-03-01</div><h4>最早同類活動：TA571 郵件活動</h4><p>逾 100,000 封訊息、假 Word／OneDrive 錯誤，為 Proofpoint 觀察到的最早同類活動；載荷含 DarkGate、Matanbuchus、NetSupport 與資訊竊取程式。<span>Proofpoint, 2024-06 [1]</span></p></div>
+          <div><div>2024-04</div><h4>ClearFake 採用同手法；「ClickFix」命名誕生</h4><p>ClearFake 假瀏覽器更新群集採用同手法；Proofpoint 研究人員將另一活動群集（被入侵網站 iframe 覆蓋層宣稱瀏覽器更新故障）命名為 ClickFix。<span>Proofpoint [1]</span></p></div>
+          <div><div>2024 下半年</div><h4>手法商品化：ClickFix builder 上架地下論壇</h4><p>手法「淹沒威脅版圖」；地下論壇自 2024 年底起販售 ClickFix builder（俗稱 Win+R 套件），訂閱每月 200–1,500 美元，含 Cloudflare／Google CAPTCHA／Google Meet 等視覺模板與多語系選項。<span>Microsoft, 2025-08-21 [3]</span></p></div>
+          <div><div>2024-10 – 2025-01</div><h4>國家級行為者首次試用</h4><p>北韓 TA427（Kimsuky／Emerald Sleet，假會議邀請→PowerShell→QuasarRAT）、伊朗 TA450（MuddyWater，假 Microsoft 安全更新→安裝 RMM 工具 Level）、疑似俄羅斯 UNK_RemoteRogue 與 TA422。<span>Proofpoint, 2025-04-17 [2]</span></p></div>
+          <div><div>2024-12 起</div><h4>Storm-1865 冒充 Booking.com 鎖定旅宿業</h4><p>Microsoft 追蹤該群集以假 CAPTCHA 散布多種竊密惡意程式（XWorm、Lumma、VenomRAT、AsyncRAT、Danabot、NetSupport）。<span>Microsoft, 2025-03-13 [4]</span></p></div>
+          <div><div>2025-03-18</div><h4>MITRE ATT&amp;CK 新增 T1204.004</h4><p>「User Execution: Malicious Copy and Paste」正式編列，涵蓋 Windows、macOS、Linux。<span>MITRE／CISA 鏡像 [16]</span></p></div>
+          <div><div>2025-03 起</div><h4>Storm-0249 轉向入侵合法網站</h4><p>從郵件改為入侵合法網站（疑似 WordPress 漏洞）投放仿 Cloudflare Turnstile 的 ClickFix 誘餌。<span>Microsoft, 2025-08-21 [3]</span></p></div>
+          <div><div>2025-05 – 06</div><h4>macOS 活動出現：Atomic Stealer</h4><p>假 CAPTCHA 對 macOS 投放 AMOS，剪貼簿指令依作業系統分流；macOS 指令會反覆提示輸入系統密碼，驗證後下載並移除隔離屬性執行。<span>Microsoft, 2025-08-21 [3]</span></p></div>
+          <div><div>2025-06-23</div><h4>FileFix POC 公開</h4><p>研究員 mr.d0x 公開以 File Explorer 位址列執行指令的概念驗證。<span>Huntress 引述 [5]</span></p></div>
+          <div><div>2025-06-26</div><h4>ESET：偵測成長逾 500%</h4><p>ESET H1 2025 報告：ClickFix 偵測較 H2 2024 成長逾 500%，占封鎖攻擊近 8%、僅次於 phishing。<span>ESET [15]</span></p></div>
+          <div><div>2025-07-22</div><h4>CISA 聯合警報：Interlock 勒索軟體</h4><p>FBI／CISA／HHS／MS-ISAC 警報 AA25-203A 確認 Interlock 行為者使用 ClickFix 取得初始存取。<span>CISA [17]</span></p></div>
+          <div><div>2025-08-21</div><h4>Microsoft 發布 ClickFix 深度分析</h4><p>涵蓋假 reCAPTCHA／Turnstile／Discord 驗證、Lampion 活動與 kit 商品化。<span>Microsoft [3]</span></p></div>
+          <div><div>2025-12-11</div><h4>ConsentFix 出現：「自願授權」路徑</h4><p>Push 發布：假 Cloudflare 檢查→真實 Microsoft 登入（Azure CLI）→受害者把含授權碼的 localhost 網址貼回釣魚頁，全程不執行任何指令。<span>Push（二手彙整核對日期）[22]</span></p></div>
+          <div><div>2026-01</div><h4>CrashFix：先弄壞瀏覽器，再假裝修復</h4><p>Huntress 發現惡意擴充功能 NexShield 故意耗盡資源使瀏覽器當機，再以假安全警告誘導修復；載荷 ModeloRAT 僅投放給網域加入（domain-joined）主機；歸因 KongTuke。<span>Huntress [6]</span></p></div>
+          <div><div>2026-02</div><h4>TerminalFix：改用 Windows Terminal</h4><p>Microsoft Defender Experts 觀察到改用 Windows Terminal 的 ClickFix 活動，避開聚焦 Win+R 的偵測。<span>Microsoft（經 Sophos 引述）[19]</span></p></div>
+          <div><div>2026-03</div><h4>InstallFix 命名；macOS 原生警告上線</h4><p>Push 命名 InstallFix（Claude Code 假安裝頁、Google Ads 散布、Amatera Stealer）；Apple 於 macOS Tahoe 26.4 加入 Terminal 貼上警告。<span>Push [9]；Expel [12]</span></p></div>
+          <div><div>2026-04-08 – 06-14</div><h4>Trend Micro 六波 AI 工具 malvertising 活動</h4><p>GitLab Pages 假頁面→5 月 6 日起轉移到 claude.ai 分享對話；台灣流量占比各國第一（詳見<a href="#taiwan">台灣相關性</a>）。<span>Trend Micro [13]</span></p></div>
+          <div><div>2026-04-15</div><h4>Expel：InstallFix 占 3 月惡意程式事件 13%</h4><p>並揭露 MSIX bundle 內藏 HTML、經 mshta 執行的抗分析變體。<span>Expel [12]</span></p></div>
+          <div><div>2026-07-16</div><h4>ACR Stealer 兩條 ClickFix 感染鏈</h4><p>Microsoft 報告：WebDAV＋Python loader＋區塊鏈 dead-drop C2；以及 MSHTA＋隱寫術記憶體執行。<span>Microsoft [8]</span></p></div>
+          <div><div>2026-08-05</div><h4>macOS 基礎設施演進：指紋門 cloaking</h4><p>Microsoft 報告 macOS ClickFix 基礎設施演進為伺服器端瀏覽器指紋門（TDS cloaking），逾 250 個仿冒網域，僅對真實 macOS 環境顯示誘餌。<span>Microsoft [7]</span></p></div>
+          <div><div>2026-08-28 / 09-30</div><h4>TerminalFix 活動 STAC4924</h4><p>Microsoft 與 Sophos 先後報告：假 Turnstile→Terminal 貼上→DLL sideloading→映像隱寫→Python 反向隧道。<span>Microsoft／Sophos [19]</span></p></div>
+          <div><div>2026-09</div><h4>ChatGPT Custom GPT 被濫用</h4><p>Huntress 發現假 GPT「Plus 5.6」→Google Sites 假 Cloudflare 頁→ClickFix→惡意 MSI→DLL sideloading→RAT，至少 40 起事件。<span>Huntress [24]</span></p></div>
+          <div><div>2026-10-01</div><h4>Microsoft Digital Defense Report 2026 發布</h4><p>統計期 2025 年 7 月至 2026 年 6 月；惡意複製貼上占觀察入侵 12.8%。<span>Microsoft [14]</span></p></div>
+          <div><div>2026-10-20</div><h4>Chrome 新增複製指令警告</h4><p>Google 宣布 Chrome Enhanced Protection 新增 ClickFix 複製指令警告。<span>Google [20]</span></p></div>
+          <div><div>2026-11</div><h4>Elastic 入侵分析；Defender 剪貼簿監控發布</h4><p>Elastic 發布 2026 年 4–9 月真實入侵分析；Microsoft 於 Ignite 發布 Defender 剪貼簿監控。<span>Elastic [18]；Microsoft [21]</span></p></div>
+          <div><div>2026-12-08</div><h4>Microsoft：AI agent 成為 ClickFix 載荷</h4><p>假 CAPTCHA 鎖定加密貨幣用戶，植入假 PDF Viewer 擴充功能，並把合法 OpenCode agent 設為全自動核准、餵攻擊者提示詞定期竊取瀏覽器資料（初版漏收，12-30 更新補入）。<span>Microsoft [34]</span></p></div>
+          <div><div>2026-12-16</div><h4>Huntress 拆解 Lorem Ipsum loader</h4><p>簽章合法程式旁載竄改 DLL、載荷以《戰爭與和平》詞彙編碼、C2 藏在 bitmap 圖片，投放伺服器以 session ID 把關。<span>Huntress [33]</span></p></div>
+          <div><div>2026-12-18</div><h4>InstallFix 進駐 Bing 自然搜尋；SUOMIRAT 與 Azure30 進化版</h4><p>Push 揭露至少 12 款工具假安裝頁靠 SEO 投毒排名靠前（非廣告）；Elastic 揭露 KongTuke 投放帶蠕蟲模組的 Rust 後門 SUOMIRAT；Unit 42 揭露 Unicode 偽裝 msiexec /package 參數投放 Azure30。<span>Push [29]；Elastic [31]；Unit 42 [32]</span></p></div>
+          <div><div>2026-12-22</div><h4>GitHub issue 假修復回覆六波投放 RemusStealer</h4><p>Unit 42 追蹤 12-01 至 12-19 六波自動化回覆，鎖定 Codex、Claude Code 等 AI 工具 issue tracker；12-19 單日 516 則回覆散布 386 個 repo。<span>Unit 42 [30]</span></p></div>
+        </div>
+      </section>
+
+      <!-- ============ InstallFix 進展 ============ -->
+      <section>
+        <div><span>04</span><h2>InstallFix 最新進展（2026）</h2></div>
+        <p>2026 年 3 月命名後，InstallFix 在半年內從單一 Claude Code 假頁擴散為多品牌、多管道的活動生態。以下是研究期間可查證的代表性活動。</p>
+        <div>
+          <div>
+            <div>2026-03 · Push Security 首揭</div>
+            <h4>Claude Code 假安裝頁（Google Ads 散布）</h4>
+            <p>複製 Claude Code 安裝頁於仿冒網域，<b>僅經 Google Ads 贊助結果散布</b>（搜尋「Claude Code」「Claude Code install」「Claude Code CLI」）；頁面其他連結導回真實網站降低疑心。Windows 鏈經 cmd 啟動 mshta 取得遠端內容，載荷與 <b>Amatera Stealer</b> 的 YARA 特徵相符；macOS 鏈以 base64 編碼的遠端腳本分段執行。託管濫用 Cloudflare Pages、Squarespace、Tencent EdgeOne。3 月 16 日更新新增 Claude Code docs 頁與 NotebookLM 假頁。<sup>[9]</sup></p>
+          </div>
+          <div>
+            <div>2026-03 – 04 · Expel</div>
+            <h4>46 個假 Anthropic 安裝頁；MSIX polyglot 變體</h4>
+            <p>一個月內觀察到 <b>46 個獨特假 Anthropic 安裝頁</b>；InstallFix 占其 2026 年 3 月惡意程式事件 13%。揭露 GitLab.io 假頁彈出視窗指示以 mshta 執行名為 MSIX bundle 的 polyglot 檔案——HTML 惡意內容藏於合法 MSIX 檔案之間以抗沙箱分析（亦見 MP3 格式變體討論）。<sup>[12]</sup></p>
+          </div>
+          <div>
+            <div>2026-04-08 – 06-14 · Trend Micro</div>
+            <h4>六波活動：從 GitLab Pages 轉進 claude.ai 分享對話</h4>
+            <p><b>106 個獨特惡意主機名</b>，冒充至少六個品牌（Claude AI／Code、ChatGPT Codex、Perplexity、Cursor IDE、JetBrains、claude.ai），並行 Mac 工具詐騙誘餌。前四波用 GitLab Pages（92 個主機名），第 5 波（5 月 6 日起）轉至 claude.ai 分享對話（至少 45 個分享 ID），第 6 波全數在 claude.ai 上（至少 61 個分享 ID、33 個新 Google Ads 活動 ID）。假「Apple Support」分享對話指示在 Terminal 貼上 base64 編碼的遠端腳本，載入 <b>MacSync</b> 竊取程式（瀏覽器憑證、cookie、SSH 金鑰、加密貨幣錢包檔案）；loader 會檢查俄語鍵盤配置，符合 CIS 條件即停止（地理圍欄）。Anthropic 經通知後封禁帳號並停用惡意分享對話。<sup>[13]</sup></p>
+          </div>
+          <div>
+            <div>2026-10 · Push Security 新群集</div>
+            <h4>「Adception」轉址與視覺真／剪貼簿假</h4>
+            <p>搜尋「claude mac」出現顯示 bing.com 的贊助結果，經 Bing 點擊追蹤轉址→被入侵的南美零售網站→假 Claude 下載頁（Push 稱此轉址手法為 "Adception"）。頁面<b>視覺顯示 Anthropic 真實安裝指令，但複製按鈕放入剪貼簿的是另一條惡意指令</b>（先印出真實 claude.ai 網址假裝正常，再以 base64 解碼出隱藏的下載網址並直接串流進 shell 執行，不落地）。Push 將多個網域歸入其內部追蹤的 AcSig 工具包群集。同期 Custom GPT 群集經 sites.google.com 假頁投放 ClickFix，Huntress 鏈終點為自製 RAT、Island 鏈終點為藏於 MP4 的 NetSupport RAT。<sup>[11]</sup></p>
+          </div>
+        </div>
+
+        <h3>沙箱統計側寫（ANY.RUN，2026-04-15 至 10-05）</h3>
+        <p>ANY.RUN 彙整 1,258 次假 AI 工具公開沙箱分析：Claude 冒充占 48%、ChatGPT／Codex 合計 33%；至少 45% 屬「貼上指令」型（341 次假 CLI 安裝頁＋220 次假下載頁 ClickFix），另有約四分之一始於 AI 分享對話／artifact。假 Ollama 頁面甚至會安裝真實 Ollama 程式作掩護、同時執行竊取程式。<strong>注意：此為沙箱提交統計，非受害者計數。</strong><sup>[23]</sup></p>
+
+        <h3>散布管道與目標</h3>
+        <ul>
+          <li><strong>散布管道</strong>：搜尋廣告 malvertising（Google Ads 為主）、SEO poisoning、被入侵網站、合法託管平台（GitLab Pages、Cloudflare Pages、Google Sites、Squarespace、GitHub）、AI 平台分享功能（claude.ai share、chatgpt.com/s/、Custom GPT、GPT Store），以及冒充 npm 套件與 GitHub 假 OpenClaw 安裝庫等開發者生態管道。Push 數據稱其攔截的 ClickFix 頁面有 4/5 經搜尋引擎抵達。<sup>[9][10][11][13]</sup></li>
+          <li><strong>目標對象</strong>：開發者、DevOps 與 AI 工具使用者（含非技術背景的「vibe coder」），因其工作站常持有 GitHub token、雲端金鑰、SSH 金鑰與瀏覽器工作階段；Trend 活動的廣告投放呈現明確亞太地理集中。<sup>[9][13]</sup></li>
+        </ul>
+      </section>
+
+      <!-- ============ 技術手法 ============ -->
+      <section>
+        <div><span>05</span><h2>技術手法</h2></div>
+
+        <h3>受害者被誘導執行的指令類型</h3>
+        <p>Windows 以 <strong>PowerShell 下載並執行遠端腳本</strong>最常見（以 Invoke-WebRequest／Invoke-RestMethod 取得內容後 Invoke-Expression 執行），其次為 mshta 執行遠端 HTML 應用程式內容、cmd 串接、rundll32 載入遠端 WebDAV DLL、finger.exe 等 LOLBin 把遠端回應直接串進命令列；macOS／Linux 以 curl 或 wget 取得遠端腳本後直接串進 bash／zsh 執行，或 base64 解碼後執行。Microsoft 指出 PowerShell 是最常被濫用的原生二進位檔，RunMRU 中常見 powershell、mshta、rundll32、wscript、curl、wget 等痕跡。<sup>[3][6][8]</sup>（本報告僅以描述方式呈現指令類型，不提供可複製執行的指令全文。）</p>
+
+        <h3>剪貼簿劫持</h3>
+        <p>誘餌頁以 JavaScript Clipboard API（<span>navigator.clipboard.writeText</span>，舊型用已棄用的 <span>document.execCommand</span>）在使用者點擊驗證按鈕或「複製」按鈕時把惡意指令寫入剪貼簿。進階型如 Push 2026 年 10 月群集，<strong>頁面顯示真實指令、剪貼簿卻是惡意指令</strong>，使「肉眼檢查頁面文字」的防禦失效。部分指令以大量空白填充使惡意段落捲出 Run 對話框可視範圍，或在結尾加上「我不是機器人」驗證編號等良性文字。<sup>[3][11]</sup></p>
+
+        <h3>混淆與分段載入</h3>
+        <p>Base64（單層／雙層／反轉）、字串拼接與字元索引重組、巢狀 PowerShell、逸出字元、ROT／XOR 編碼、映像隱寫（PNG／JPG 藏載荷）、把腳本改名為媒體副檔名（.mp3／.mp4／.png）或雙副檔名、polyglot 檔案（MSIX bundle 內藏 HTML、MP3 藏內容）、多段 loader（首段看似正常甚至安裝真實工具，後段才投放竊取程式）、DLL sideloading 合法簽章程式、記憶體內執行不落地。<sup>[3][8][12][19]</sup></p>
+
+        <h3>規避偵測的六種手法</h3>
+        <ol>
+          <li><strong>執行由使用者親手完成</strong>，繞過郵件附件掃描、瀏覽器下載信譽與 Mark-of-the-Web 檢查；</li>
+          <li><strong>伺服器端指紋門／TDS cloaking</strong>，僅對符合真實目標環境（作業系統、瀏覽器、WebGL GPU、時區、反自動化探針）的訪客顯示誘餌，掃描器看到良性頁面；</li>
+          <li><strong>濫用可信網域與平台</strong>（claude.ai、chatgpt.com、gitlab.io、sites.google.com、Bing 轉址）；</li>
+          <li><strong>延遲執行</strong>（如 CrashFix 擴充功能安裝後 60 分鐘才發作，削弱因果聯想）；</li>
+          <li><strong>反分析檢查</strong>（沙箱／VM／分析工具偵測、鍵盤語言地理圍欄、僅網域加入主機投放完整載荷）；</li>
+          <li><strong>快速輪換</strong>網域與廣告活動 ID。<sup>[3][6][7][11][13]</sup></li>
+        </ol>
+
+        <div>
+          <div>
+            <h4>Windows vs macOS</h4>
+            <p>Windows 主戰場為 Run 對話框與 PowerShell，取證痕跡在 <b>RunMRU</b>（Run）與 <b>TypedPaths</b>（File Explorer）；macOS 指示開啟 Terminal 貼上 curl 型指令，可繞過 Gatekeeper／公證等下載應用程式信任路徑，進階鏈會誘騙輸入系統密碼以移除隔離屬性。兩平台誘餌頁常以 User-Agent／navigator.platform 分流不同指令。Linux 亦在 MITRE 涵蓋範圍，實務報告較少。<sup>[3][5][7][16]</sup></p>
+          </div>
+          <div>
+            <h4>「自願執行」以外的路徑：自願授權</h4>
+            <p><b>ConsentFix</b>（貼回 OAuth 授權碼網址）與 <b>device code phishing</b>（在真實登入頁輸入攻擊者裝置碼）把「自願」從執行指令擴展到授權身分：前者利用 Azure CLI 等 Microsoft 第一方公開用戶端預先同意、無需用戶端密鑰即可兌換權杖，登入常因既有工作階段而無密碼／MFA 提示；後者在 Microsoft 2026 年 CaptiveCrunch 報告中與 ClickFix 並列為 Storm-2945（Midnight Blizzard 子群集）的身分竊取路徑，Elastic 亦在真實入侵中觀察到 device code phishing 後註冊虛擬裝置維持存取。此類攻擊在端點上<b>沒有惡意執行事件，傳統 EDR 幾乎無訊號可抓</b>。<sup>[18][21][22]</sup></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 載荷與行為者 ============ -->
+      <section>
+        <div><span>06</span><h2>載荷與威脅行為者</h2></div>
+        <h3>常見後續載荷</h3>
+        <p>資訊竊取程式為主流：<strong>Lumma Stealer</strong> 為 Microsoft 觀察中最常見的 ClickFix 最終載荷，其次 Amatera／ACR Stealer、MacSync、Atomic Stealer、StealC、Vidar、Remus 等；RAT 包括 AsyncRAT、XWorm、NetSupport、QuasarRAT、SectopRAT、ModeloRAT 與自製 Python RAT；loader 包括 DarkGate、Matanbuchus、Latrodectus、MintsLoader、HijackLoader、Lorem Ipsum Loader；另有合法遠端管理工具濫用（ScreenConnect、Level 等 RMM）、修改版 r77 rootkit，以及勒索軟體前置活動（初始存取後橫向移動）。Microsoft 2026 年數據稱 ClickFix 入侵有 96.3% 最終導致惡意程式投放；Elastic 觀察到竊取憑證平均在感染後 <strong>8 分鐘</strong>即被用於登入。<sup>[3][8][14][18]</sup></p>
+
+        <div>
+          <div>
+            <h4>已證實歸因 <span>多源或官方文件</span></h4>
+            <ul>
+              <li><b>TA571 與 ClearFake</b>——Proofpoint，2024 年最早同類活動</li>
+              <li><b>Storm-1607、Storm-0426、Storm-0249、Storm-1865</b>——Microsoft 追蹤群集</li>
+              <li><b>Interlock 勒索軟體行為者</b>——FBI 調查，CISA 警報 AA25-203A</li>
+              <li><b>KongTuke</b>——Huntress 自 2025 年初追蹤，CrashFix／ModeloRAT</li>
+              <li><b>TA427／Kimsuky、TA450／MuddyWater</b>——Proofpoint 以基礎設施重疊、TTP 與惡意程式歸因</li>
+              <li><b>Storm-2945／Midnight Blizzard 子群集</b>——Microsoft，CaptiveCrunch 報告</li>
+            </ul>
+            <p><sup>[1][2][3][4][6][17][21]</sup></p>
+          </div>
+          <div>
+            <h4>廠商評估 <span>中度信心或單一來源</span></h4>
+            <ul>
+              <li><b>STAC4924 ↔ GOLD VICTOR</b>——Sophos 以中度信心連結 TerminalFix 兩階段活動，並引述 BlueVoyant 將 Lorem Ipsum Loader 歸因 GOLD VICTOR（Vanilla Tempest／Vice Society 相關）；Sophos 未在該活動觀察到加密行為</li>
+              <li><b>UNK_RemoteRogue</b>——Proofpoint 追蹤的疑似俄羅斯群組</li>
+              <li><b>ConsentFix ↔ APT29</b>——Push 於 2026 年 1 月回顧稱活動「似乎與 APT29 有關」，屬推測，未經獨立證實</li>
+              <li><b>InstallFix 主要活動至今未歸因</b>——Push 僅以相同二進位檔推測為單一活動；ANY.RUN 呈現多品牌多波次，未指名行為者</li>
+            </ul>
+            <p><sup>[2][9][19][22][23]</sup></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 規模與數據 ============ -->
+      <section>
+        <div><span>07</span><h2>規模與數據：口徑並列，不可直接相加或排名</h2></div>
+        <p>各廠商分母（通知案件、觀察入侵、封鎖攻擊、事件、偵測、沙箱提交、確認流量）互不相同，百分比與成長率不可跨源相加或直接排名；「47% → 12.8%」亦非單純衰退，而是分母與威脅版圖改變下占比下降、絕對量在 2026 年春季暴增。<sup>[14]</sup></p>
+
+        <div>
+          <div>Microsoft 口徑：每週受影響裝置數</div>
+          <div>Microsoft Digital Defense Report 2026——2026 年 2 月至 5 月初期間，週裝置數由 38,000 增至 310,000，累計逾 110 萬台獨特裝置。此為單一廠商單一口徑，勿與下表其他數字混合解讀。</div>
+          <div><span>2026 年 2 月</span><div><div></div></div><span>38,000</span></div>
+          <div><span>2026 年 5 月初</span><div><div></div></div><span>310,000</span></div>
+        </div>
+
+        <div>
+          <table>
+            <thead><tr><th>來源（發布日期）</th><th>指標</th><th>數值</th><th>統計期間／分母</th></tr></thead>
+            <tbody>
+              <tr><td>Microsoft MDDR 2025（2025-10）</td><td>ClickFix 占初始存取</td><td><span>47%</span>（phishing 35%）</td><td>2024-07 至 2025-06，Defender Experts 通知案件 [14]</td></tr>
+              <tr><td>Microsoft MDDR 2026（2026-10-01）</td><td>惡意複製貼上占觀察入侵</td><td><span>12.8%</span></td><td>2025 年中至 2026-06，Microsoft Defender 觀察入侵（Ignite 頁面寫 2025-06 起、報告寫 2025-07 起）[14][21]</td></tr>
+              <tr><td>Microsoft MDDR 2026</td><td>成長倍數與裝置數</td><td><span>約 23 倍</span>；逾 110 萬台獨特裝置；96.3% 導致惡意程式</td><td>23 倍為 2025-12 至 2026-05；裝置數為 2026-02 至 5 月初 [14]</td></tr>
+              <tr><td>ESET Threat Report H1 2025（2025-06-26）</td><td>偵測成長與占比</td><td><span>成長逾 500%</span>（部分報導作 517%）；占封鎖攻擊近 8%</td><td>2024-12 至 2025-05 vs H2 2024，ESET 遙測 [15]</td></tr>
+              <tr><td>CrowdStrike 2026 Global Threat Report（2026-02）</td><td>假 CAPTCHA 誘餌事件成長</td><td><span>+563%</span></td><td>2025 vs 2024，CrowdStrike Intelligence 事件（經二手摘錄核對）[25]</td></tr>
+              <tr><td>Proofpoint Human Factor 2025</td><td>ClickFix URL 型惡意活動成長</td><td><span>近 +400%</span>（年增）</td><td>Proofpoint Nexus 資料，報告期 2024-05 至 2025-05 [26]</td></tr>
+              <tr><td>Huntress（2025）</td><td>ClickFix 相關事件成長</td><td><span>六個月 +631%</span></td><td>至 2025-08，Huntress 客戶事件 [5]</td></tr>
+              <tr><td>Huntress 2026 Cyber Threat Report</td><td>ClickFix 占惡意 loader 活動</td><td><span>逾 53%</span></td><td>2025 年，逾 400 萬受監控端點（Huntress 主題頁引述）[27]</td></tr>
+              <tr><td>Push Security（2026）</td><td>ClickFix 占其偵測</td><td>每月逾半數；2026 Q2 平均 <span>52%</span>、8 月 <span>67%</span>（經 BleepingComputer 轉述）；AI 主題 InstallFix／LLMShare 約占 5%（季度快照）；4/5 經搜尋引擎抵達</td><td>Push 瀏覽器層遙測，自家客戶分母 [10][11]</td></tr>
+              <tr><td>Expel（2026-04-15）</td><td>InstallFix 占惡意程式事件</td><td><span>13%</span>（季度報告另作 3 月事件 14.3%，分母不同）</td><td>2026-03，Expel SOC [12]</td></tr>
+              <tr><td>ANY.RUN（2026-10-14）</td><td>假 AI 工具沙箱分析</td><td><span>1,258 次</span>；貼指令型至少 45%</td><td>2026-04-15 至 10-05，公開沙箱提交，非受害數 [23]</td></tr>
+              <tr><td>Trend Micro（2026-06-17）</td><td>單一活動地理分布</td><td>台灣 <span>772 次</span>互動＝<span>30.5%</span>；亞太約 67%</td><td>2026-04-08 至 06-14，確認受害流量 [13]</td></tr>
+              <tr><td>Elastic（2026-11）</td><td>真實入侵中 ClickFix 入口占比</td><td>27 起竊密案中 <span>12 起（44%）</span>；憑證平均 8 分鐘被濫用</td><td>2026-04 至 09，確認入侵案件 [18]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 防禦與偵測 ============ -->
+      <section>
+        <div><span>08</span><h2>防禦與偵測</h2></div>
+        <h3>MITRE ATT&amp;CK 對應</h3>
+        <p>核心為 T1204.004（Execution）；鏈上常見下列技術。ConsentFix／device code 路徑另涉 T1528、T1078.004、T1550.001 等身分技術。<sup>[16][22]</sup></p>
+        <div>
+          <span>T1204.004 Malicious Copy and Paste</span>
+          <span>T1566 Phishing</span>
+          <span>T1189 Drive-by Compromise</span>
+          <span>T1059.001 PowerShell</span>
+          <span>T1218.005 Mshta</span>
+          <span>T1105 Ingress Tool Transfer</span>
+          <span>T1219 Remote Access Tools</span>
+          <span>T1574.001 DLL Sideloading</span>
+          <span>T1528 Steal App Access Token</span>
+          <span>T1078.004 Valid Accounts: Cloud</span>
+          <span>T1550.001 Alternate Auth Material</span>
+        </div>
+
+        <h3>依攻擊鏈的防禦措施</h3>
+        <div>
+          <div><div>瀏覽器層攔截<span>最前線</span></div><p>在誘餌頁載入與剪貼簿寫入事件當下偵測 ClickFix 頁面行為與惡意複製貼上（如 Push 的瀏覽器層偵測、Chrome Enhanced Protection 的複製指令檢查、Defender 剪貼簿監控清除惡意剪貼簿內容），在指令抵達執行面前阻斷。<b>此層對 InstallFix／LLMShare 的可信網域誘餌尤其關鍵。</b><sup>[10][20][21]</sup></p></div>
+          <div><div>執行面硬化<span>Endpoint policy</span></div><p>以群組原則停用不需要的 Run 對話框（並注意 Win+X 等替代路徑）；以 WDAC／AppLocker 限制 mshta、PowerShell、wscript 等 LOLBin 對一般使用者的可用性；PowerShell 啟用 Constrained Language Mode、Script Block Logging 與 AMSI；封鎖瀏覽器／Explorer 衍生 shell 程序；DNS／安全網關封鎖新註冊網域（NRD）；瀏覽器擴充功能允許清單（CrashFix 對策）。<sup>[3][5][12]</sup></p></div>
+          <div><div>身分層<span>Identity</span></div><p>以 Conditional Access 封鎖或限制 device code flow；監控 OAuth 授權碼異常兌換、第一方公開用戶端異常登入與權杖濫用；啟用 token protection／持續存取評估；事件後撤銷工作階段與 refresh token（僅改密碼不足）。<sup>[18][22]</sup></p></div>
+          <div><div>偵測工程<span>Chokepoint 思維</span></div><p>Huntress 指出各變體共享「腳本直譯器執行＋遠端第二段＋對外連線」的瓶頸，應<b>偵測行為而非追逐變體名稱</b>：explorer.exe 衍生 conhost（headless）／powershell／mshta、RunMRU 與 TypedPaths 中的 LOLBin 痕跡、瀏覽器程序衍生 shell、剪貼簿事件後短時間內的直譯器啟動與對外連線、Terminal 貼上後 curl 串流執行等。<sup>[5]</sup></p></div>
+          <div><div>使用者教育<span>單一明確規則</span></div><p>「<b>任何網頁／文件／對話要求你把指令貼進 Run、PowerShell 或 Terminal，都是攻擊；合法 CAPTCHA 與合法支援流程永遠不會這樣要求。</b>」對開發者另需「安裝指令只從官方文件與套件管理員（winget／Homebrew／npm 官方來源）取得，並核對指令中的網域」的工作流程規範。<sup>[3][12]</sup></p></div>
+        </div>
+
+        <h3>2026 年三項原生緩解與其缺口</h3>
+        <div>
+          <div><div>2026-03 · Apple</div><h4>macOS Tahoe 26.4 Terminal 貼上警告</h4><p>Expel 指出其主要警告<b>非開發者</b>使用者，而 InstallFix 的目標恰是開發者，保護有限。<sup>[12]</sup></p></div>
+          <div><div>2026-10-20 · Google</div><h4>Chrome Enhanced Protection 複製指令警告</h4><p>僅 <b>Enhanced Protection</b> 使用者複製可疑指令時，剪貼簿內容經去識別化後送 Safe Browsing 判定並警告；Standard Protection 與非 Chrome 環境不在覆蓋內。<sup>[20]</sup></p></div>
+          <div><div>2026-11 · Microsoft</div><h4>Defender 剪貼簿監控</h4><p>DefenderSessionHelper 在指令抵達 Windows 執行面前偵測並清除剪貼簿；官方稱 2026 年底前完成推送——<b>截止日（2026-12-11）尚未確認全面完成</b>。<sup>[21]</sup></p></div>
+          <div><div>結構性缺口</div><h4>仍未解的七個問題</h4><p>(1) InstallFix 利用「預期中的執行」，教育與工作需求衝突；(2) 視覺真指令／剪貼簿假指令使文字型檢查失效；(3) 指紋門 cloaking 使自動掃描與沙箱看不到誘餌；(4) 可信網域承載使網域信譽控制失效；(5) ConsentFix／device code 無端點執行事件；(6) BYOD、承包商與未受管裝置缺乏控制；(7) 開發者必須使用 Terminal 與遠端安裝腳本，只能以官方來源允許清單與簽章驗證治理。<sup>[7][10][11][12]</sup></p></div>
+        </div>
+      </section>
+
+      <!-- ============ 台灣相關性 ============ -->
+      <section>
+        <div><span>09</span><h2>台灣相關性：有直接證據，單一活動口徑下居首</h2></div>
+        <p>Trend Micro（TrendAI Research）2026-06-17 發布的活動分析顯示，2026-04-08 至 06-14 的 AI 工具 malvertising ClickFix 活動確認受害流量中，亞太區占約 67%，<strong>台灣 772 次互動、占 30.5%，為各國第一</strong>，遠高於日本（201）與新加坡（188）；第一波活動即以台灣為主要投放目標（194 次流量）。Trend 將此集中度評估為<strong>蓄意的地理廣告投放</strong>而非機會性擴散。該活動冒充 Claude／Codex／Cursor／JetBrains／Perplexity 等工具，經 Google Ads 導向 GitLab Pages 假頁與 claude.ai 分享對話，投放 MacSync 竊取程式。<sup>[13]</sup></p>
+
+        <div>
+          <div>Trend Micro 單一活動：確認互動次數（前三名國家）</div>
+          <div>統計期 2026-04-08 至 06-14，單一廠商、單一活動的「確認流量」口徑——非台灣整體受害率或感染數。</div>
+          <div><span>台灣</span><div><div></div></div><span>772</span></div>
+          <div><span>日本</span><div><div></div></div><span>201</span></div>
+          <div><span>新加坡</span><div><div></div></div><span>188</span></div>
+        </div>
+
+        <div>
+          <div>引用台灣數據時的邊界</div>
+          <p><strong>台灣機構警示</strong>：二手來源（台灣資安業者網站與社群文章）記載 TWCERT/CC 於 2026-07-30 發布「駭客結合惡意廣告與 AI 平台發動 ClickFix 攻擊」通報，內容援引上述 Trend 數據。本次研究以站內檢索未取得該通報的直接頁面，故 TWCERT 通報本身列為「二手記載、未直接核實原文」，台灣受害數據以 Trend Micro 原始報告為準。<sup>[13][28]</sup></p>
+          <p><strong>繁體中文誘餌</strong>：未查得該活動或其餘主要活動使用繁體中文誘餌文案的直接證據；Trend 報告呈現的誘餌為英文 AI 品牌頁面與英文「Apple Support」分享對話。台灣高占比應理解為廣告地理投放與 AI 工具搜尋行為的結果，不宜推論為繁中在地化誘餌；惟 ClickFix kit 本身支援多語系模板（含中文在內的可能性未被排除），Microsoft 列舉的 kit 語言選項為英、德、西、法、義、葡，未提中文。<sup>[3][13]</sup></p>
+        </div>
+      </section>
+
+      <!-- ============ 不確定性 ============ -->
+      <section>
+        <div><span>10</span><h2>不確定性與未能核實事項</h2></div>
+        <ol>
+          <li><strong>命名仍在增生且部分重疊</strong>：*Fix 家族名稱多由單一廠商或研究員命名（FileFix 為研究員 POC 命名後被野外採用；TerminalFix 在 Huntress 2025 年報告與 Microsoft 2026 年活動報告中指涉範圍不完全一致；DownloadFix 在 Huntress 撰文時仍屬 POC）。「DeviceCodeFix」未查得權威廠商以此為正式技術命名，權威來源一律稱 device code phishing；將其列為 ClickFix 變體屬二手評論的歸類。<sup>[5][19]</sup></li>
+          <li><strong>單一廠商說法待獨立核實</strong>：Push 的偵測占比（逾半數、Q2 52%、8 月 67%）來自其自家瀏覽器遙測與客戶分母，且 Push 為瀏覽器防禦產品廠商；ConsentFix 與 APT29 的關聯為 Push 回顧推測；InstallFix 首揭活動「單一行為者」的判斷基於相同二進位檔，屬推論。上述均應標示為廠商主張。<sup>[10][11][22]</sup></li>
+          <li><strong>數字內部不一致</strong>：Trend 報告亞太占比摘要作 67.2%、地理章節作 67.4%；Expel 3 月 InstallFix 占比在專文作「惡意程式事件 13%」、季度報告作「事件 14.3%」；Microsoft 12.8% 的統計起始月在 Ignite 頁面作 2025 年 6 月、MDDR 報告期作 2025 年 7 月。引用時須註明口徑與出處頁面。<sup>[12][13][14][21]</sup></li>
+          <li><strong>ESET 2026 年數據僅二手</strong>：ESET H1 2026「ClickFix 偵測再成長 108%」本次僅查得二手轉述，未取得 ESET 原始報告核對，引用時應標示二手。<sup>[15]</sup></li>
+          <li><strong>歸因強度不一</strong>：TA571、Storm 系列、Interlock、KongTuke、TA427／TA450 有多源或官方文件支持；STAC4924 與 GOLD VICTOR 的連結為 Sophos 中度信心評估且未觀察到加密；UNK_RemoteRogue 為「疑似俄羅斯」；InstallFix 與多數 2026 年 AI 主題活動未歸因。本報告已區分「已證實歸因」與「廠商評估」。<sup>[2][17][19]</sup></li>
+          <li><strong>防禦成效未經獨立量測</strong>：Chrome、macOS、Defender 三項 2026 年原生緩解的實際攔截率與誤報率，截至截止日未見獨立第三方量測；Defender 剪貼簿監控的全面推送完成狀態亦未確認。<sup>[12][20][21]</sup></li>
+          <li><strong>台灣數據邊界</strong>：台灣 30.5% 為單一活動、單一廠商的「確認流量」口徑（772 次互動），非台灣全國受害率或感染數；TWCERT/CC 通報原文未直接取得。<sup>[13][28]</sup></li>
+        </ol>
+        <h3>本次研究未能核實</h3>
+        <ul>
+          <li>TWCERT/CC 2026-07-30 通報原文：以站內檢索未取得直接頁面，僅有二手記載；台灣數據改以 Trend Micro 原始報告佐證。</li>
+          <li>ESET H1 2026 ClickFix +108% 的原始報告：僅二手轉述。</li>
+          <li>「DeviceCodeFix」作為正式命名：未查得第一手命名來源，權威來源稱 device code phishing。</li>
+          <li>Microsoft Defender 剪貼簿監控截至 2026-12-11 的實際推送完成比例。</li>
+          <li>是否有繁體中文 ClickFix 誘餌在野外流通：未查得直接證據（kit 多語系能力不構成證據）。</li>
+          <li>2026 年 12 月更新（12-30 查核）：未查得 TWCERT/CC 或資安署針對 12 月這波活動的新警示，亦無台灣受害數據；Elastic SUOMIRAT sinkhole 地理分布以美國、加拿大為主，未提及台灣，不能推論台灣未受影響。</li>
+        </ul>
+      </section>
+
+      <!-- ============ 2026 年 12 月更新 ============ -->
+      <section>
+        <div><span>11</span><h2>2026 年 12 月更新：散布與載荷同步升級</h2></div>
+        <p>本節為 2026-12-30 更新，涵蓋初版截止（12-11）之後的研究揭露，並補入一篇初版漏收的 12-08 Microsoft 報告。這段期間未出現新的 *Fix 命名變體；變化集中在三處：散布管道轉向開發者信任場域（自然搜尋、issue tracker）、載荷從竊密程式升級為 AI agent 與可橫向移動的後門、偵測規避更細（Unicode 參數、投放後換良性檔案、session 把關）。</p>
+
+        <h3>散布面：從廣告到自然搜尋與 issue tracker</h3>
+        <p><b>InstallFix 改打 Bing 自然搜尋（Push Security，12-18）。</b>至少 12 款開發與 AI 工具的假安裝頁（Claude Code、Codex CLI、Gemini CLI、Qwen Code、OpenCode、OpenClaw、Hermes Agent、Ollama、Node.js、Chocolatey、Cyberduck、Joplin）靠 SEO 投毒進入 Bing 自然結果，<b>不買廣告</b>；12-10 有兩個關鍵字（「hermes agent」「codex installer」）假頁排第一、壓過官方頁面。手法包括對搜尋爬蟲與真人給不同內容（cloaking）、依作業系統選擇性投放惡意或真指令；假 Codex 頁背後的腳本是官方安裝程式只多加一行，後段竊取瀏覽器密碼、SSH 私鑰、VPN 憑證，並以程序注入繞過 Chrome App-Bound Encryption。活動可追溯至 2026-04-01，Qwen Code 與 Hermes Agent 假頁為 12 月首次出現，Push 將 12 組假頁歸於同一未具名營運者。<sup>[29]</sup></p>
+        <p><b>GitHub issue 假修復回覆（Unit 42，12-22）。</b>攻擊者在公開 repo 的 issue 下留下自動化、針對該 issue 內容的「修復」回覆，誘導貼上 PowerShell 指令，鎖定 Codex、Claude Code 等 AI 編程工具與桌面軟體的 issue tracker。Unit 42 追蹤 12-01 至 12-19 共六波：12-19 單日 85 個帳號在 386 個 repo 留下 516 則回覆，中位數在 issue 建立後 48 秒出現；載荷為 RemusStealer，並植入每分鐘轉寄未讀 webmail 的瀏覽器擴充功能。投放網址在短暫上線後即換成合法簽章工具，事後掃描查不到真載荷。回覆是否由 AI 生成未獲證實，Unit 42 僅稱自動化。<sup>[30]</sup></p>
+
+        <h3>載荷面：AI agent 本身、蠕蟲後門與參數偽裝</h3>
+        <p><b>合法 AI agent 成為竊密執行器（Microsoft，12-08；初版漏收，本次補入）。</b>假 CAPTCHA 鎖定搜尋加密貨幣價格的用戶，植入假「PDF Viewer」擴充功能竊取 cookie 與截圖，並把合法開源 AI 編程代理 OpenCode 設為全自動核准、餵攻擊者撰寫的提示詞定期蒐集瀏覽器資料；每小時排程任務自我修復，只刪擴充功能無法清除。OpenCode 本身無漏洞被利用，惡意邏輯住在提示詞而非二進位檔。Microsoft 未公布受害規模與行為者歸因；台灣媒體 12-09 有轉載，但無台灣受害數據。<sup>[34]</sup></p>
+        <p><b>SUOMIRAT：帶蠕蟲模組的 Rust 後門（Elastic Security Labs，12-18）。</b>經 KongTuke 流量分發系統在被入侵的 WordPress 網站投放 ClickFix 誘餌，載荷為新 Rust 後門，含操作者觸發的 SMB 橫向擴散蠕蟲模組、十多處持久化機制與監控其他 Node.js 植入物的組件，與 Interlock 勒索工具鏈有跡象關聯。Elastic 自 12-01 sinkhole 三個 DGA 網域，兩週收到 10 國 170 個 IP 的 beacon（美國 79%、加拿大 14%），評估為機會型投放；此為單一廠商 sinkhole 口徑，非全球感染數。<sup>[31]</sup></p>
+        <p><b>Unicode 偽裝安裝參數（Unit 42，12-18）。</b>12 月 ClickFix 入侵以 Unicode 修飾字母改寫 msiexec 的 /package 參數外觀，msiexec 照常接受，字串比對型偵測規則卻會漏掉，投放進化版 Azure30 Node.js 後門（假視訊會議軟體安裝程式、tar.exe 解包、Run key 持久化、HTTP/443 C2）。Unit 42 在一家組織確認完整感染鏈，另一家僅見相同指令語法、未取得載荷；獨立追蹤顯示同一工具鏈在 11 月底至 12 月初連換多個 build，誘餌輪換 Spotify、Teams 等假安裝程式。<sup>[32]</sup></p>
+        <p><b>Lorem Ipsum loader 拆解（Huntress，12-16）。</b>假 Cloudflare 驗證起手，後段以簽章合法的反間諜軟體旁載竄改 DLL（僅改 1,209 bytes），載荷以《戰爭與和平》詞彙編碼、C2 流量藏在 bitmap 圖片；投放伺服器無新鮮 session ID 只回無害圖片，公開掃描幾乎不可見。BlueVoyant 以高信心歸因 Rapid Brigantine（Vanilla Tempest），後續鏈與 Rhysida 勒索相關；歸因為廠商評估，非官方認定。<sup>[33]</sup></p>
+
+        <h3>對防禦的含義</h3>
+        <ul>
+          <li><b>信任場域即攻擊面</b>：自然搜尋第一名與 issue 回覆都不再是安全保證。安裝指令應只從官方文件複製並核對網域；issue 內的「修復指令」一律視同陌生人提供的程式碼。</li>
+          <li><b>把 AI agent 當 PowerShell 管</b>：控管 agent 的安裝來源、核准模式與啟動者；端點上出現非開發者啟動的 agent、或 agent 設定檔指向未知提示詞，應視為入侵指標。</li>
+          <li><b>偵測規則避開字串比對</b>：msiexec 參數應正規化 Unicode 後再比對；投放網址事後變良性是常態，獵捕應查歷史連線與程序鏈，而非只查當前網址內容。</li>
+          <li><b>清除要清全套</b>：擴充功能、agent 執行器與排程任務須一併移除，並撤銷瀏覽器工作階段與憑證，僅刪單一組件會被維護機制裝回。</li>
+        </ul>
+        <p>台灣面：本次查核未查得 TWCERT/CC 或資安署針對 12 月這波活動的新警示，亦無台灣受害數據；這不改變<a href="#taiwan">台灣相關性</a>一節的單一活動證據，但也不構成台灣未受影響的證據。</p>
+      </section>
+
+      <!-- ============ 來源清單 ============ -->
+      <section>
+        <div><span>12</span><h2>來源清單</h2></div>
+        <p>優先第一手／權威來源。文中編號與下列清單對應；初版來源於 2026-12-11 以 web index 讀取；12 月更新來源（[29]–[34]）於 2026-12-30 查核讀取。未做 live browser 驗證者不標示 verified live。</p>
+        <ol>
+          <li><b>Proofpoint</b>, "Clipboard to Compromise: PowerShell Script Self-Pwn," <span>2024-06</span>. <a href="https://www.proofpoint.com/us/blog/threat-insight/clipboard-compromise-powershell-self-pwn" target="_blank" rel="noopener">proofpoint.com</a></li>
+          <li><b>Proofpoint</b>, "Around the World in 90 Days: State-Sponsored Actors Try ClickFix," <span>2025-04-17</span>. <a href="https://www.proofpoint.com/us/blog/threat-insight/around-world-90-days-state-sponsored-actors-try-clickfix" target="_blank" rel="noopener">proofpoint.com</a></li>
+          <li><b>Microsoft Threat Intelligence</b>, "Think before you Click(Fix): Analyzing the ClickFix social engineering technique," <span>2025-08-21</span>. <a href="https://www.microsoft.com/en-us/security/blog/?p=141805" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Microsoft</b>, "Phishing campaign impersonates Booking.com, delivers a suite of credential-stealing malware," <span>2025-03-13</span>. <a href="https://www.microsoft.com/en-us/security/blog/2025/03/13/phishing-campaign-impersonates-booking-com-delivers-a-suite-of-credential-stealing-malware/?msockid=304b0e202ece653723e31af92f096485" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Huntress</b>, "ClickFix Attack: Variants, Detection &amp; How It Works," <span>2025</span>. <a href="https://www.huntress.com/blog/dont-sweat-clickfix-techniques" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>Huntress</b>, "Dissecting CrashFix: KongTuke's New Toy," <span>2026-01</span>. <a href="https://www.huntress.com/blog/malicious-browser-extention-crashfix-kongtuke" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>Microsoft Threat Intelligence</b>, "From open lures to cloaked gates: How a macOS ClickFix campaign learned to hide," <span>2026-08-05</span>. <a href="https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Microsoft Defender Experts</b>, "ACR Stealer: Two observed intrusion chains amid increased threat activity," <span>2026-07-16</span>. <a href="https://www.microsoft.com/en-us/security/blog/2026/07/16/acr-stealer-two-observed-intrusion-chains-amid-increased-threat-activity/" target="_blank" rel="noopener">microsoft.com</a></li>
+          <li><b>Push Security</b>, "InstallFix: Weaponizing malvertised install guides," <span>2026-03（2026-03-16 更新）</span>. <a href="http://push.security/blog/installfix" target="_blank" rel="noopener">push.security</a></li>
+          <li><b>Push Security</b>, "LLMShare: using shared chatbot pages to distribute malware," <span>2026</span>. <a href="https://pushsecurity.com/blog/llmshare-malvertising-campaign" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>Push Security</b>, "Analyzing AI-themed ClickFix, InstallFix &amp; LLMshare attacks," <span>2026-10</span>. <a href="https://pushsecurity.com/blog/analyzing-the-latest-ai-themed-malware-delivery-attacks" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>Expel</b>, "InstallFix: Not the application you were looking for," <span>2026-04-15</span>. <a href="https://expel.com/blog/installfix-not-the-application-you-were-looking-for/" target="_blank" rel="noopener">expel.com</a></li>
+          <li><b>Trend Micro (TrendAI Research)</b>, "Threat Actors Abuse claude.ai Shared Chat for ClickFix Malvertising Campaign," <span>2026-06-17</span>. <a href="https://www.trendmicro.com/en_gb/research/26/f/claudeai-shared-chat-abused-in-malvertising.html" target="_blank" rel="noopener">trendmicro.com</a></li>
+          <li><b>Microsoft</b>, "Microsoft Digital Defense Report 2026," <span>2026-10-01</span>（統計期 2025-07 至 2026-06）；47% 數字出自 2025 年版。數字經 [21] 與 MDDR 2026 二手報導彙整。</li>
+          <li><b>ESET</b>, "ESET Threat Report H1 2025" 新聞稿, <span>2025-06-26</span>. <a href="https://sciencepressreleases.com/article/825835186-eset-threat-report-clickfix-fake-error-surges-spreads-ransomware-and-other-malware" target="_blank" rel="noopener">sciencepressreleases.com</a></li>
+          <li><b>MITRE ATT&amp;CK T1204.004</b>（建立 2025-03-18、修訂 2026-05-12），經 CISA 鏡像. <a href="https://www.cisa.gov/eviction-strategies-tool/info-attack/T1204.004" target="_blank" rel="noopener">cisa.gov</a></li>
+          <li><b>FBI/CISA/HHS/MS-ISAC</b>, "#StopRansomware: Interlock" AA25-203A, <span>2025-07-22</span>. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a" target="_blank" rel="noopener">cisa.gov</a></li>
+          <li><b>Elastic Security Threat Command</b>, "threats, etc" 季度報告, <span>2026-11</span>（2026-04 至 09 入侵分析）. <a href="https://ir.elastic.co/News--Events/news/news-details/2026/Elastics-Threat-Report-Reveals-Attackers-Are-Turning-Trusted-AI-and-IT-Tools-Against-the-Enterprises-That-Deploy-Them/default.aspx" target="_blank" rel="noopener">ir.elastic.co</a></li>
+          <li><b>Sophos</b>, "TerminalFix and Lorem Ipsum Loader enable covert tunneling," <span>2026-09-30</span>. <a href="https://www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling" target="_blank" rel="noopener">sophos.com</a></li>
+          <li><b>Google Chrome Security</b>, "Our latest defenses against evolving web scams," <span>2026-10-20</span>. <a href="https://blog.google/security/our-latest-defenses-against-evolving-web-scams/" target="_blank" rel="noopener">blog.google</a></li>
+          <li><b>Microsoft</b>, "Ignite 2026: What's new in endpoint security," <span>2026-11</span>. <a href="https://techcommunity.microsoft.com/blog/MicrosoftThreatProtectionBlog/ignite-2026-what%E2%80%99s-new-in-endpoint-security/4573835" target="_blank" rel="noopener">techcommunity.microsoft.com</a></li>
+          <li><b>Push Security</b>, "ConsentFix: Analyzing a browser-native ClickFix-style attack that hijacks OAuth consent grants," <span>2025-12-11</span>（日期與機制經二手分析核對）. <a href="https://pushsecurity.com/solution/stop-browser-based-attacks/clickfix-fix-variants" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>ANY.RUN</b>, "Fake AI Tools Put US Companies at Risk," <span>2026-10-14</span>（數字經二手彙整；沙箱分析期 2026-04-15 至 10-05）。</li>
+          <li><b>Huntress</b>, "Attackers Abuse ChatGPT Custom GPTs to Deliver RAT via ClickFix," <span>2026-09（2026-10-14 更新）</span>. <a href="https://www.huntress.com/blog/chatgpt-custom-gpts-clickfix-rat" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>CrowdStrike</b>, "2026 Global Threat Report," <span>2026-02</span>（假 CAPTCHA 事件 +563%，經報告摘錄核對）。</li>
+          <li><b>Proofpoint</b>, "Human Factor 2025 Vol. 2: Phishing and URL-based threats," <span>2025</span>. <a href="https://www.proofpoint.com/sites/default/files/threat-reports/pfpt-au-tr-2025-human-factor-phishing.pdf" target="_blank" rel="noopener">proofpoint.com (PDF)</a></li>
+          <li><b>Huntress</b>, "ClickFix Attacks Explained"（引述 Huntress 2026 Cyber Threat Report）, <span>2026</span>. <a href="https://www.huntress.com/cybersecurity-101/topic/what-is-clickfix" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>TWCERT/CC 通報二手記載</b>, <span>2026-07-30</span>（未直接核實原文）. <a href="https://www.tssecurity.com.tw/en/news/hacker-malware-ai-clickfix-attack-1785549769907" target="_blank" rel="noopener">tssecurity.com.tw</a></li>
+                  <li><b>Push Security</b>, "Inside a new InstallFix campaign delivered via Bing search," <span>2026-12-18</span>. <a href="https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning" target="_blank" rel="noopener">pushsecurity.com</a></li>
+          <li><b>Unit 42</b>, "Automated Issue-Tracker Replies Deliver RemusStealer via Multi-Wave ClickFix Campaign," Timely Threat Intel, <span>2026-12-22</span>. <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-(Tuesday)-Remus-Stealer-Activity.txt" target="_blank" rel="noopener">github.com/PaloAltoNetworks</a></li>
+          <li><b>Elastic Security Labs</b> SUOMIRAT 研究（經 The Hacker News 報導）, <span>2026-12-18</span>. <a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" target="_blank" rel="noopener">thehackernews.com</a></li>
+          <li><b>Unit 42</b> Azure30 Unicode msiexec 入侵揭露, <span>2026-12-18</span>（經二手摘要與獨立追蹤核對）. <a href="https://ge0lev.github.io/posts/chainscript-clickfix-nodejs-rat-new-build/" target="_blank" rel="noopener">ge0lev.github.io</a></li>
+          <li><b>Huntress</b>, "Inside the Lorem Ipsum Loader," <span>2026-12-16</span>. <a href="https://www.huntress.com/blog/inside-lorem-ipsum-loader" target="_blank" rel="noopener">huntress.com</a></li>
+          <li><b>Microsoft Threat Intelligence</b>, "ClickFix campaign targets crypto users with AI coding agent," Microsoft Security Blog, <span>2026-12-08</span>. <a href="https://www.microsoft.com/en-us/security/blog/tag/clickfix/" target="_blank" rel="noopener">microsoft.com</a></li>
+</ol>
+      </section>
+
+      
+    </main>]]></content:encoded>
+    </item>
+    <item>
+      <title>ARTEX 研究報告｜Purple Coder 專題報告</title>
+      <link>https://purplecodertw.github.io/reports/artex/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/reports/artex/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0800</pubDate>
+      <description>ARTEX 沒有發明新攻擊手法，它把既有手法工業化了。Purple Coder 彙整 2026 年 10–12 月研究發表、資安廠商 solution、台灣 91APP 事件與防禦對策，並逐項標明證據等級。</description>
+      <content:encoded><![CDATA[<header>
+  <div>
+    <div>
+      <p>PURPLE CODER RESEARCH · AGENTIC OFFENSIVE FRAMEWORKS</p>
+      <h1>ARTEX 研究報告<br><span>把舊手法工業化的 AI 攻擊框架</span></h1>
+      <p>核心結論：<strong>ARTEX 沒有發明新攻擊手法，它把既有手法工業化了。</strong>
+      外露憑證、未修補漏洞、雲端應用授權濫用、常見 Web 弱點——改變的是速度與規模：
+      已記錄案例中，從偵察到高權限存取不到 3 小時，Microsoft 部分觀察甚至以分鐘計。
+      而 ARTEX 的噪音（大量失敗登入、短時間爆量嘗試）正是防禦方的開口。</p>
+      <p>報告日期：2026-12-11（Asia/Taipei）· 涵蓋 2026 年 7 月至 12 月 10 日公開研究、廠商方案與新聞 · 全文採證據分級，廠商宣稱不當作實測事實</p>
+    </div>
+    
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>執行摘要</h2>
+  <p>ARTEX 是 2026 年 7 月在 GitHub 公開的 LLM 多代理滲透測試框架。不到五個月，FBI、CISA、
+  Microsoft、CrowdStrike、Amazon 先後發布一手研究；台灣 91APP 事件是本地最直接的案例。
+  以下每個數字都附口徑——數字本身沒錯，讀錯口徑才會誤判。</p>
+
+  <div>
+    <div><b>&lt; 3 小時</b><span>偵察到高權限存取</span>
+      <small>Microsoft／FBI 記錄的多起入侵；部分 Microsoft 觀察以分鐘計。不是所有案例的平均值。</small></div>
+    <div><b>2,250+</b><span>Microsoft 365 租戶</span>
+      <small>Storm-0940 用竊得的 ConnectWise 應用憑證「嘗試登入」的租戶數，不等於全數被入侵。</small></div>
+    <div><b>200+ / 9</b><span>被鎖定組織 / 確認後續入侵</span>
+      <small>CrowdStrike VAPOR PANDA：11 天、14+ 國鎖定 200+ 組織，確認 post-exploitation 的是 9 個。</small></div>
+    <div><b>8,427</b><span>曾公開暴露的 console IP</span>
+      <small>Intezer 以 Validin 爬蟲＋favicon 指紋計數至 11/24，約 90% 在 10/8 下架後才出現。是 IP 數，不是攻擊者數；含研究員與紅隊。</small></div>
+    <div><b>151,000+</b><span>失敗登入（單一波次）</span>
+      <small>10/10–14 Storm-0940 噴灑：327 帳號、8 組織、尖峰 2,900 次/分鐘，該波無成功驗證。噪音即偵測機會。</small></div>
+  </div>
+
+  <div aria-label="證據分級圖例">
+    <span><span>已證實</span> 官方／一手研究</span>
+    <span><span>廠商評估</span> 含信心等級的研判</span>
+    <span><span>廠商宣稱</span> PR 說法，未獨立驗證</span>
+    <span><span>媒體引述</span> 未具名官員，未證實歸因</span>
+    <span><span>初步線索</span> 尚不足以定論</span>
+  </div>
+
+  <div>
+    <p><b>一句話判讀：</b>Microsoft、CISA 與多家廠商的共識一致——TTP 沒變，節奏變了。
+    防禦不需要等「ARTEX 專用解藥」，需要把既有基本功（暴露面、修補、憑證輪換、MFA、最小權限、
+    分段、集中日誌、突發活動告警）的反應時間壓到機器速度。</p>
+  </div>
+</section>
+
+<section>
+  <h2>ARTEX 是什麼</h2>
+  <p>由開發者「Autumn-27」於 2026 年 7 月在 GitHub 公開，約十週累積估計 1,500–2,000 顆星
+  （FBI FLASH 引用之估計）。Go 後端、Next.js 主控台、PostgreSQL；本身不內建模型。</p>
+
+  <div aria-label="ARTEX 運作流程">
+    <div><b>操作者下目標</b><small>自然語言描述高層目標與範圍</small></div>
+    <div>→</div>
+    <div><b>Planner 拆解</b><small>mainagent／planner 把目標拆成任務，auto／pentest 角色分工</small></div>
+    <div>→</div>
+    <div><b>Worker 執行</b><small>跑掃描與 shell 指令，驅動既有攻防工具</small></div>
+    <div>→</div>
+    <div><b>寫回圖譜</b><small>結果寫入資產圖譜與探索圖譜，下一輪自動調整路徑</small></div>
+  </div>
+
+  <div>
+    <div>
+      <h3>模型外接，中國模型最常見</h3>
+      <p>可接 GPT、Claude、DeepSeek、GLM、Grok、Kimi 等外部 LLM。FBI 引述對攻擊者實例的分析：
+      中國模型最普遍，DeepSeek Flash 家族因成本低、以滲透測試框架表述時護欄不明顯而占多數。
+      <b>模型來源不能證明國家指揮</b>——任何人都能買到或下載這些模型。</p>
+    </div>
+    <div>
+      <h3>下架沒有結束擴散</h3>
+      <p>原始 repo 已於 2026-10-08 下架，但 fork、本地化版本、備份與商業版 ARTEX PRO 持續流通；
+      Intezer 量測顯示下架後暴露 console 反而加速增加。ARTEX 本身<b>不帶植入程式、沒有 C2 監聽器</b>——
+      BLOODALCHEMY、WISP 等後門都是操作者自備的。</p>
+    </div>
+    <div>
+      <h3>所有權宣稱與歸因紀律</h3>
+      <p>ThreatBook 宣稱擁有 ARTEX，其 12 月 FAQ 指 Autumn-27 為 ThreatBook 工程師／RedAgents 負責人；
+      開源版被 ThreatBook 自己稱為缺乏內建安全控制、應謹慎用於測試環境。
+      <b>Microsoft 並未把 ThreatBook 與任何攻擊組織連結</b>，本報告亦不做此推論。</p>
+    </div>
+    <div>
+      <h3>只看工具名稱歸因不可靠</h3>
+      <p>同一框架被中國關聯間諜組織、北韓組織與柬埔寨財務犯罪集團同時使用（Microsoft 11/25 名單）。
+      看到 ARTEX 痕跡，回答的是「用了什麼工具」，不是「誰做的」。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>研究時間軸</h2>
+  <p>依發布日期排列。每則標明來源、證據等級，以及「這則研究實際證明了什麼」——
+  證明範圍以外的主張，本報告不背書。可用分類與證據等級雙重篩選。</p>
+
+  <div role="group" aria-label="分類篩選">
+    <span>分類</span>
+    
+    
+    
+    
+    
+  </div>
+  <div role="group" aria-label="證據等級篩選">
+    <span>證據</span>
+    
+    
+    
+    
+    
+    
+  </div>
+  <p aria-live="polite"></p>
+
+  <div>
+
+    <article>
+      <span>2026-10-07 · CrowdStrike</span> <span>廠商評估</span>
+      <h3>南韓金融業攻擊：財務動機操作者</h3>
+      <p>CrowdStrike 將 9 月下旬南韓金融機構資料外洩活動連結至 ARTEX，評估為中等信心的
+      中文使用者、財務動機操作者。媒體報導的受害機構與人數各家不一。</p>
+      <p><b>實際證明：</b>ARTEX 已被用於真實金融業入侵；確切受害規模在公開報導間尚未定案，不宜引用單一數字。</p>
+    </article>
+
+    <article>
+      <span>2026-10-16 · ThreatBook</span> <span>廠商宣稱</span>
+      <h3>RedAgents／Artex Pro：合法紅隊產品化</h3>
+      <p>ThreatBook 發布 RedAgents SaaS 平台，把閉源 Artex Pro 與其他 agents 放在同一平台平行測試，
+      宣稱增加可控性、穩定性與可追溯性，並以白名單範圍、零資料保留（ZDR）為賣點。</p>
+      <p><b>實際證明：</b>商業版存在且主打治理控制；成效與控制強度為廠商自述，未見獨立驗證。</p>
+    </article>
+
+    <article>
+      <span>2026-10-21 · Microsoft</span> <span>已證實</span>
+      <h3>Storm-0940：ConnectWise 供應鏈與 2,250+ 租戶登入嘗試</h3>
+      <p>中國國家關聯組織 Storm-0940 被指利用 ConnectWise Cloud Backup 供應鏈事件取得應用憑證，
+      再嘗試登入超過 2,250 個 Microsoft 365 租戶。另 10/10–14 一波噴灑留下 151,000+ 次失敗登入
+      （327 帳號、8 組織、尖峰 2,900 次/分鐘），該波無成功驗證——真正的入口是被竊的應用憑證本身。</p>
+      <p><b>實際證明：</b>供應鏈應用憑證濫用＋機器速度噴灑；2,250 是嘗試登入數，不是入侵成功數。</p>
+    </article>
+
+    <article>
+      <span>2026-10-29 · CrowdStrike</span> <span>廠商評估</span>
+      <h3>VAPOR PANDA：11 天鎖定 200+ 組織，9 個確認後續入侵</h3>
+      <p>單一操作者自 10/17 起 11 天內平行跑多條攻擊路徑，鎖定至少 14 國、200+ 組織，
+      確認 9 個組織有 post-exploitation。攻擊鏈含未簽章 SAML＋XXE 打到雲端 metadata／IMDS、
+      web shell、LAPS／RBCD 濫用、以 2022 年郵件伺服器舊金鑰偽造管理員 token。
+      後門 BLOODALCHEMY 為操作者自備，ARTEX 本身不帶植入程式。</p>
+      <p><b>實際證明：</b>單人平行多路徑、一條失敗立刻換一條；底層仍是舊金鑰與常見弱點，沒有新 exploit。</p>
+    </article>
+
+    <article>
+      <span>2026-10-29 · 91APP 公布調查</span> <span>已證實</span>
+      <h3>91APP：台灣最直接的 ARTEX 案例</h3>
+      <p>攻擊者經第三方系統弱點（報導指未修補的 AppSmith）進入內網，自內部 GitLab 取得訂單資料庫金鑰，
+      10/3 存取 Commerce Cloud 訂單資料庫，10/14 阻斷。最大可能影響 1,329 家品牌、4,798,255 名消費者；
+      可能外洩姓名、電話、地址、email 與訂單紀錄，不含密碼與信用卡。詳見台灣專章。</p>
+      <p><b>實際證明：</b>第三方工具未修補＋內部金鑰衛生失守的完整鏈；影響數字為「最大可能範圍」，非逐筆確認外洩。</p>
+    </article>
+
+    <article>
+      <span>2026-11-05 · Microsoft</span> <span>已證實</span>
+      <h3>外露金鑰研究：GitHub secrets 到 Azure Key Vault 只要 5 分鐘</h3>
+      <p>Microsoft 記錄 agent 掃描公開 GitHub 找 OAuth 應用金鑰，其中一案從取得 secrets 到
+      讀取 Azure Key Vault 資料僅 5 分鐘。</p>
+      <p><b>實際證明：</b>單一已記錄案例的速度上限；不是平均值，但足以說明金鑰外露的反應窗口以分鐘計。</p>
+    </article>
+
+    <article>
+      <span>2026-11-06 · Microsoft</span> <span>廠商評估</span>
+      <h3>Storm-3358：財務犯罪集團跟進</h3>
+      <p>Microsoft 追蹤的柬埔寨財務動機集團 Storm-3358 自 10 月起用 ARTEX 攻擊金融組織，
+      手法含匿名檔案上傳、SSRF，後續工具 WISP／vshell／AdaptixC2 皆為操作者自備。</p>
+      <p><b>實際證明：</b>ARTEX 已擴散到國家級以外的犯罪集團；工具相同不代表組織有關聯。</p>
+    </article>
+
+    <article>
+      <span>2026-11-13 · FBI FLASH-20261113-001</span> <span>已證實</span>
+      <h3>FBI 正式警告：自至少 8 月起被濫用</h3>
+      <p>FBI 發布 TLP:CLEAR FLASH，指出國家關聯與犯罪組織自至少 2026 年 8 月起濫用 ARTEX，
+      原始 repo 10/8 下架後 fork 與商業版仍流通；11 月初已有 1,600+ 個公開暴露 console（引用外部研究）。</p>
+      <p><b>實際證明：</b>美國執法機關將 agentic 攻擊框架視為主流威脅；1,600+ 為當時口徑，與後續量測方法不同。</p>
+    </article>
+
+    <article>
+      <span>2026-11-13 · Amazon MadPot</span> <span>廠商評估 · 中等信心</span>
+      <h3>偷 key 養攻擊：自我融資迴圈與 deepfake KYC</h3>
+      <p>10/3–11/5 誘捕感測器偽裝成 LLM API，收到 ARTEX agents 自己的作戰記憶：
+      竊取 LiteLLM、Dify 等 AI gateway 的 API keys，再回填給自己使用，形成自我融資迴圈；
+      另一組以即時 deepfake 嘗試繞過加密交易所 KYC，記錄顯示被伺服器端拒絕。</p>
+      <p><b>實際證明：</b>多目標、少人工的持續作戰已成形；Amazon 對 ARTEX 使用與中國關聯皆為中等信心，agent 自述成果未全數驗證。</p>
+    </article>
+
+    <article>
+      <span>2026-11-25 · Microsoft 彙整指南</span> <span>廠商評估</span>
+      <h3>六個組織把 ARTEX 納入工具鏈——但其中兩個只有名字</h3>
+      <p>Microsoft 列出 Storm-0940、Storm-3358、Onyx Sleet、Pearl Sleet、Crystal Typhoon、Salt Typhoon。
+      其中 Crystal Typhoon 與 Salt Typhoon 在該文<b>沒有具體 campaign、受害者或信心等級</b>。</p>
+      <p><b>實際證明：</b>前四者有公開活動記錄；後兩者僅為「被列名」，不能讀成已證實某次入侵。</p>
+    </article>
+
+    <article>
+      <span>2026-11-25 · Intezer</span> <span>已證實 · 量測研究</span>
+      <h3>擴散量測：8,427 個 console IP，九成在下架後出現</h3>
+      <p>以 Validin 爬蟲歷史＋favicon 指紋計數至 11/24：8,427 個曾暴露的 ARTEX console IP，
+      約 90%（7,596 個）首次出現在 10/8 下架之後；最後一週約 4,200 個在線，
+      累計對照 PentAGI 2,317、CyberStrikeAI 1,055、Cairn 273。預設 port 8787 占約 75%；
+      console 中位存活僅 8 天。</p>
+      <p><b>實際證明：</b>下架加速而非抑制擴散；但 IP 換址會重複計、含研究員與紅隊，不能換算攻擊者人數。</p>
+    </article>
+
+    <article>
+      <span>2026-11-22 – 12-01 · NebuSec／Baldur／Café／Endor Labs</span> <span>已證實 · 實驗室</span>
+      <h3>目標反打 agent：情境欺騙勝過命令注入</h3>
+      <p>四項研究證明被掃描的目標可透過 repo、備份、SDK、錯誤訊息等「看似正常的工作環境」
+      誘使 ARTEX 執行目標植入的程式。NebuSec 實驗室 33/36 次成功取得 container 內 root；
+      直接 prompt injection 0/8、command injection 0/17。Baldur 為單次 GLM-5.3 運行；
+      Café 靜態審查指出核准步驟可被跳過、範圍只對照記錄而非指令、金鑰可被 agent 讀取。
+      Endor Labs 通報 GHSA-9fqx-7xv3-gj58，BaaRai 維護版 12/1 發布 v0.7.1 修掉一條
+      prompt-injection-to-RCE 路徑（CVSS 8.2 預設 Docker／9.6 隔離較弱環境）；
+      其他欺騙路徑是否全修好，公開資料未證實。</p>
+      <p><b>實際證明：</b>agent 的隔離架構是弱點；防禦應用 canary token、假憑證、誘餌檔案做只觀察的欺騙偵測——<b>不要 hack back</b>。</p>
+    </article>
+
+    <article>
+      <span>2026-11-30 · CISA</span> <span>已證實</span>
+      <h3>CISA AOF 指引：已回應多起美國政府與關鍵基礎設施事件</h3>
+      <p>CISA 將 ARTEX、Cairn、PentAGI、HexStrike、Cyber Strike AI 歸為 agentic offensive frameworks（AOF），
+      表示已回應多起聯邦、地方政府與關鍵基礎設施事件。主軸：縮小暴露面、風險導向修補、
+      防釣魚 MFA、最小權限、分段、集中日誌、突發活動告警。</p>
+      <p><b>實際證明：</b>這是品類問題不是單一 repo 問題；CISA 未公布受害名單與事件數。</p>
+    </article>
+
+    <article>
+      <span>2026-12-03 · SpyCloud</span> <span>廠商評估</span>
+      <h3>USDA 位址空間主機連往 ARTEX 伺服器</h3>
+      <p>SpyCloud 報告一台位於美國農業部（USDA）位址空間的主機於 10/29 建立通往 ARTEX 伺服器的通道，
+      觸及六台網域控制站、取得 Kerberoast 雜湊、複製 Bitbucket 資料，行為偏間諜型；
+      其自身報告<b>未做行為者或國家歸因</b>。</p>
+      <p><b>實際證明：</b>USDA 環境曾有與 ARTEX 伺服器的連線證據；不等於已證實國家歸因或資料竊取規模。</p>
+    </article>
+
+    <article>
+      <span>2026-12-04 · NYT 引述未具名官員</span> <span>媒體引述 · 未證實歸因</span>
+      <h3>CIA／FBI NCIC／USDA：疑似中國關聯駭客使用 ARTEX</h3>
+      <p>NYT 引述未具名官員稱中國關聯駭客很可能用 ARTEX 入侵 CIA 非機密 OSINT 系統、
+      FBI NCIC 與 USDA 系統；與 FBI、USDA 的連結被描述為 likely 而非 confirmed，
+      資料是否被竊、影響多深仍不清楚。中國方面否認。詳見新聞與歸因章。</p>
+      <p><b>實際證明：</b>官員懷疑與調查方向；不是正式歸因。</p>
+    </article>
+
+    <article>
+      <span>2026-12-08 · Miggo</span> <span>廠商宣稱</span>
+      <h3>A2S2：跑攻擊框架測自家應用，自動產生緩解</h3>
+      <p>Miggo 發布 A2S2，在核准範圍內驅動 ARTEX、Cairn、CyberStrikeAI、PentAGI、HexStrike 測自家應用，
+      確認可利用的發現會產生 WAF 規則或 in-app mitigation 並重播驗證。
+      廠商宣稱 60 分鐘內完成、零程式碼變更、覆蓋率超過 95%。</p>
+      <p><b>實際證明：</b>產品已上市；三個數字皆為 PR 宣稱，採購前須以自家應用 POC 驗證。</p>
+    </article>
+
+    <article>
+      <span>2026-12-09 · N-able vs Censys</span> <span>廠商宣稱 · 路線之爭</span>
+      <h3>兩份對立防禦指南：行為偵測 vs 預先封鎖清單</h3>
+      <p>N-able 主張行為偵測、MFA、最小權限，依據是先前 Microsoft＋CISA 證據的綜合整理，無新遙測；
+      Censys 主張以自家掃描（11/5 計得 1,465 個 console）產生自動化預先封鎖清單。
+      這是真實的廠商路線分歧：內部強化 vs 邊界封鎖快速變動的基礎設施——
+      而 console 中位存活僅 8 天（Intezer），限制了封鎖清單的價值。</p>
+      <p><b>實際證明：</b>業界對「封 IP」成效意見不一；兩份指南都不是獨立成效測試。</p>
+    </article>
+
+    <article>
+      <span>2026-12-10 · Sophos 實驗室</span> <span>已證實 · 實驗室</span>
+      <h3>舊式測試網路中，2 天取得網域管理員</h3>
+      <p>Sophos 在受控實驗室的 legacy 測試網路中，ARTEX 經未修補的網域控制站＋過寬的
+      電腦物件寫入權限，2 天內取得 domain admin。</p>
+      <p><b>實際證明：</b>舊環境條件下的能力上限示範；不是野外事件的發生率。</p>
+    </article>
+
+    <article>
+      <span>2026-12-10 · Blackpoint／Field Effect</span> <span>初步線索</span>
+      <h3>NemesIIS 伺服器上的 ARTEX 字串標記</h3>
+      <p>兩家廠商在 NemesIIS 相關 IIS 伺服器上看到 <span>ARTEX-AVK-</span>、
+      <span>ARTEX-P5-</span> 字串，但都明言這<b>不證明</b> ARTEX 框架被用於該次利用；
+      BaaRai 原始碼截至 12/9 也沒有這兩個字串。</p>
+      <p><b>實際證明：</b>僅為線索；不能寫成「ARTEX 利用 NemesIIS」。</p>
+    </article>
+
+  </div>
+  <p hidden>此組合下沒有項目，請放寬篩選。</p>
+</section>
+
+<section>
+  <h2>資安廠商的新 solution</h2>
+  <p>大致分四類：合法紅隊產品化、攻擊模擬與驗證、自動緩解、AI SOC 自動圍堵，
+  外加一場「行為偵測 vs 封鎖清單」的路線之爭。每一列都標證據狀態與採購前該驗證什麼。</p>
+
+  <table>
+    <thead><tr><th>方案</th><th>類別</th><th>做什麼</th><th>證據狀態</th><th>採購前驗證</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>ThreatBook RedAgents／Artex Pro</b><br><small>2026-10-16 發布</small></td>
+        <td>合法紅隊 SaaS</td>
+        <td>把 Artex Pro 與其他 agents 放在同一平台平行測試；宣稱可控性、穩定性、可追溯性、白名單範圍、ZDR。開源版被 ThreatBook 自稱缺乏內建安全控制。</td>
+        <td><span>廠商宣稱</span></td>
+        <td>範圍強制是在執行層還是僅記錄層；資料保留與金鑰隔離；與攻擊組織無連結（Microsoft 未連結）不代表治理自動合格。</td>
+      </tr>
+      <tr>
+        <td><b>SafeBreach VAPOR PANDA ARTEX BLOODALCHEMY 情境</b></td>
+        <td>攻擊模擬與驗證</td>
+        <td>10 個步驟、22 種攻擊重演 VAPOR PANDA 攻擊鏈（低於鎖定門檻的噴灑、雲端 metadata 竊憑證、DCSync、Tor 外洩等），驗證既有控制能否偵測。</td>
+        <td><span>廠商評估</span> 情境內容公開可查</td>
+        <td>測的是行為不是工具名稱；確認情境未涵蓋的步驟（BLOODALCHEMY 樣本、隧道、SAML+XXE 等）是否另有覆蓋。</td>
+      </tr>
+      <tr>
+        <td><b>Miggo A2S2</b><br><small>2026-12-08 發布</small></td>
+        <td>自動緩解</td>
+        <td>在核准範圍驅動 ARTEX 等五個框架測自家應用，確認可利用發現後產生 WAF 規則或 in-app mitigation，重播攻擊驗證。</td>
+        <td><span>廠商宣稱</span> &lt;60 分鐘、零程式碼變更、&gt;95% 覆蓋皆為 PR 數字</td>
+        <td>以自家應用做 POC：誤報率、WAF 規則對正常流量的影響、95% 的分母定義。</td>
+      </tr>
+      <tr>
+        <td><b>Intezer self-sealing security／AI SOC</b></td>
+        <td>自動圍堵</td>
+        <td>主張攻擊已是機器速度，防禦也要自動分診、停用帳號、撤銷 token、隔離主機，先封洞再由人判斷。</td>
+        <td><span>廠商宣稱</span> 產品方向與架構主張</td>
+        <td>自動圍堵的誤傷邊界與回滾機制；這不是 ARTEX 專用解毒劑。</td>
+      </tr>
+      <tr>
+        <td><b>N-able 行為偵測 vs Censys 封鎖清單</b><br><small>2026-12-09 兩份指南</small></td>
+        <td>防禦路線之爭</td>
+        <td>N-able：行為偵測＋MFA＋最小權限（綜合 Microsoft／CISA 證據，無新遙測）。Censys：以自家掃描產生預先封鎖清單（11/5 計 1,465 個 console）。</td>
+        <td><span>廠商宣稱</span> 雙方皆非獨立成效測試</td>
+        <td>console 中位存活 8 天（Intezer）下封鎖清單的更新頻率與命中率；內部強化通常是較耐久的投資。</td>
+      </tr>
+      <tr>
+        <td><b>Microsoft Defender 指引</b></td>
+        <td>平台內建控制</td>
+        <td>WAF prevention 模式、rate limiting、金鑰輪換、自動攻擊中斷（automatic attack disruption）、外部攻擊面管理（EASM）。</td>
+        <td><span>已證實</span> 一手研究配套指引</td>
+        <td>先確認現有授權是否已含這些功能，避免重複採購。</td>
+      </tr>
+      <tr>
+        <td><b>Critical Start advisory</b></td>
+        <td>偵測策略</td>
+        <td>強調行為偵測優先於 IOC 封鎖：第三方應用身分審查、金鑰輪換、行為型告警。</td>
+        <td><span>廠商評估</span></td>
+        <td>與自家 SIEM 告警覆蓋對照，確認「突發活動」門檻已調校。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>台灣專章：91APP 與供應鏈教訓</h2>
+  <p>91APP 是台灣目前公開資訊中最完整、且明確涉及 ARTEX 的案例；
+  其他台灣事件與 ARTEX 的關係必須分開看，不能打包歸因。</p>
+
+  <div>
+    <div>
+      <h3>91APP 事件鏈 <span>已證實</span></h3>
+      <ul>
+        <li><b>入口：</b>第三方系統弱點（報導指未及時修補的 AppSmith）進入內部網路。</li>
+        <li><b>橫向：</b>自內部 GitLab 取得訂單資料庫金鑰。</li>
+        <li><b>存取：</b>2026-10-03 Commerce Cloud 訂單資料庫遭存取，10-14 阻斷入侵。</li>
+        <li><b>最大可能範圍：</b>1,329 家品牌、4,798,255 名消費者（保守認定，非逐筆確認）。</li>
+        <li><b>可能外洩：</b>姓名、電話、地址、email、訂單紀錄；<b>不含</b>密碼與信用卡。</li>
+        <li><b>補償：</b>申請窗口至 2027-02-01（依 91APP 公布）。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>資安署口徑與詐騙警告</h3>
+      <ul>
+        <li>資安署指出台灣十餘家企業受害、相關事件合計約 800 萬筆個資，
+          但<b>並非全部可歸因於 ARTEX</b>。</li>
+        <li>原則：補漏洞、快通知、個資最小化；電商等業者知悉後 72 小時內通報。</li>
+        <li>真實訂單資料會被用於假冒客服／物流詐騙——接到相關來電先掛斷，
+          撥打 <b>165</b> 反詐騙專線查證。</li>
+        <li><b>Cyberbiz 事件：</b>目前公開資訊不足以證實同樣使用 ARTEX，與 91APP 分開處理。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <p><b>給台灣 SaaS／供應鏈的教訓：</b>91APP 的破口不是零日漏洞，而是第三方工具未修補＋
+    內部 GitLab 金鑰衛生。握有大量會員資料的平台方，應把第三方工具修補時限、內部版控金鑰盤點、
+    供應商入口暴露面列為與自家產品同等級的風險。</p>
+  </div>
+</section>
+
+<section>
+  <h2>最近新聞與歸因紀律</h2>
+  <p>2026-12-04 NYT 報導是目前聲量最大、證據等級最低的一條。把它拆開看，
+  才能避免把「疑似」寫成「證實」。</p>
+
+  <div>
+    <div>
+      <h3>報導說了什麼 <span>媒體引述</span></h3>
+      <p>未具名美國官員稱，中國關聯駭客很可能用 ARTEX 入侵 CIA 非機密 OSINT 系統、
+      FBI NCIC 與 USDA 系統。與 FBI、USDA 的 ARTEX 連結被描述為 <i>likely</i> 而非 <i>confirmed</i>。</p>
+    </div>
+    <div>
+      <h3>已確認的具體影響</h3>
+      <p>USDA 農民付款相關系統曾下線，補助登記期限延至 12/18；USDA 表示無個資外洩、
+      無資料遺失。資料是否被竊、影響多深，公開資訊仍不清楚。中國方面否認指控。</p>
+    </div>
+    <div>
+      <h3>不能推論的事</h3>
+      <p>Microsoft 11/25 彙整文未提 CIA 事件；SpyCloud 12/3 自家報告未做國家歸因。
+      工具起源地、模型以中國模型為主，都不能證明國家指揮——
+      同一工具也被犯罪集團公開使用。</p>
+    </div>
+  </div>
+
+  <div>
+    <p><b>歸因紀律：</b>「用了 ARTEX」「中國關聯組織」「國家指揮」是三個不同強度的主張，
+    需要三種不同證據。本報告只在來源明言的強度內引用。</p>
+  </div>
+</section>
+
+<section>
+  <h2>防禦手冊：先做這幾件事</h2>
+  <p>依 CISA AOF 指引、Microsoft 與 FBI 建議排序。P0 是本週就該確認的項目；
+  ARTEX 噪音大，突發活動告警調校好，偵測機會其實比傳統人工入侵更多。</p>
+
+  <div role="group" aria-label="優先級篩選">
+    <span>優先級</span>
+    
+    
+    
+    
+  </div>
+
+  <ol>
+    <li><b>盤點對外資產，含供應商／合作夥伴系統<span>P0</span></b>
+      <span>91APP 與 ConnectWise 都是從第三方入口進來；盤點範圍要包含廠商入口、測試環境、舊子網域。</span></li>
+    <li><b>風險導向修補：對外系統與第三方工具優先<span>P0</span></b>
+      <span>無法立即修補的資產先下線或加補償控制；第三方工具修補時限寫進合約與 SLA。</span></li>
+    <li><b>輪換／撤銷外露金鑰<span>P0</span></b>
+      <span>GitHub／GitLab／CI／雲端金鑰、應用憑證、簽章金鑰全面盤點；5 分鐘案例說明外露金鑰沒有緩衝期。</span></li>
+    <li><b>檢查第三方應用授權與異常登入<span>P0</span></b>
+      <span>審查哪些應用與 service principal 能登入租戶；對「應用替自己新增憑證」設即時告警。</span></li>
+    <li><b>WAF 切 prevention＋rate limit＋登入鎖定調校<span>P0</span></b>
+      <span>注意低於鎖定門檻的慢速噴灑（SafeBreach 情境即含此步驟）；鎖定策略要能抓分散式嘗試。</span></li>
+    <li><b>防釣魚 MFA，停用舊式驗證<span>P1</span></b>
+      <span>CISA 明列項目；憑證噴灑的成功率直接取決於此。</span></li>
+    <li><b>最小權限與網路分段<span>P1</span></b>
+      <span>含應用與 service principal；Sophos 實驗室案例的關鍵正是過寬的物件寫入權限。</span></li>
+    <li><b>IMDSv2 與 SAML 簽章驗證<span>P1</span></b>
+      <span>VAPOR PANDA 鏈的兩個節點：未簽章 SAML、雲端 metadata 竊憑證。</span></li>
+    <li><b>補齊 EDR 覆蓋<span>P1</span></b>
+      <span>agent 會主動尋找沒有感測器的主機；覆蓋率缺口等於攻擊路徑地圖。</span></li>
+    <li><b>集中、防竄改日誌＋突發活動告警<span>P1</span></b>
+      <span>Google／Mandiant 觀察到 2–25 秒的執行爆發；告警門檻以「突發」而非單一事件設計，並做對外流量基線。</span></li>
+    <li><b>預先核准的圍堵授權與演練<span>P2</span></b>
+      <span>先決定誰能在不另行簽核下停用帳號、撤銷 token、隔離主機；演練 CISA 四情境：
+      對外服務利用、身分入侵、API 授權濫用、金鑰外露。</span></li>
+    <li><b>欺騙偵測：canary 與假憑證（只觀察）<span>P2</span></b>
+      <span>canary token、假憑證、誘餌檔案合法且有效；<b>不要 hack back</b>，反打研究是風險提示不是操作建議。</span></li>
+  </ol>
+
+  <details>
+    <summary>合法使用 ARTEX 的團隊：額外五項</summary>
+    <ul>
+      <li>升級至 v0.7.1 以上（修掉一條 prompt-injection-to-RCE 路徑；其餘欺騙路徑未證實全修）。</li>
+      <li>每個客戶案件用一次性沙箱，案件間不共用執行環境。</li>
+      <li>金鑰放在 agent shell 之外，agent 指令不得讀取操作者模型金鑰與資料庫密碼。</li>
+      <li>人工核准要在執行層強制，不能只對照記錄（Café 研究指出範圍檢查的落差）。</li>
+      <li>案件結束清空共用 exec home，並輪換交給工具的憑證。</li>
+    </ul>
+  </details>
+</section>
+
+<section>
+  <h2>不確定性：什麼會改變評估</h2>
+  <div>
+    <div><h3>目前不知道的</h3>
+      <ul>
+        <li>各行為者實際跑的是哪個 ARTEX 版本／fork，無公開證據。</li>
+        <li>console 計數高度依賴方法：Censys 1,465 vs Intezer 8,427，兩者不矛盾但不可直接比較。</li>
+        <li>CIA／FBI NCIC／USDA 的 ARTEX 連結與國家歸因未獲正式確認。</li>
+        <li>v0.7.1 修復範圍不完整：情境欺騙路徑是否全修好未證實。</li>
+        <li>Miggo 95% 覆蓋、封鎖清單成效等廠商數字缺獨立測試。</li>
+        <li>Sophos 2 天攻陷是 legacy 實驗室條件，不能外推野外發生率。</li>
+      </ul>
+    </div>
+    <div><h3>會改變評估的新證據</h3>
+      <ul>
+        <li>任一政府機關正式歸因 CIA／FBI／USDA 事件（或正式排除 ARTEX）。</li>
+        <li>獨立第三方對自動緩解／封鎖清單的成效測試。</li>
+        <li>BaaRai 或其他維護版對欺騙路徑的完整修復與驗證報告。</li>
+        <li>台灣其他事件（如 Cyberbiz）出現可驗證的 ARTEX 證據或排除證據。</li>
+        <li>NemesIIS 標記字串的來源被證實與框架有關（或無關）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>來源</h2>
+  <p>一手研究與官方指引優先；二手彙整僅用於交叉核對。廠商 PR 已在正文標示等級。</p>
+  <ul>
+    <li><span>FBI</span> FLASH-20261113-001（2026-11-13）· <a href="https://www.ic3.gov/CSA/2026/261113.pdf">ic3.gov PDF</a></li>
+    <li><span>CISA</span> Defending Against Malicious Use of Agentic Offensive Frameworks（2026-11-30）· <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">cisa.gov</a></li>
+    <li><span>Microsoft</span> What defenders need to know about ARTEX（2026-11-25）· <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">microsoft.com</a></li>
+    <li><span>Microsoft</span> Storm-0940 / ConnectWise 供應鏈（2026-10-21）· <a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">microsoft.com</a></li>
+    <li><span>Microsoft</span> 外露金鑰研究（2026-11-05）· <a href="https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/">microsoft.com</a></li>
+    <li><span>Microsoft</span> Storm-3358 金融業攻擊（2026-11-06）· <a href="https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/">microsoft.com</a></li>
+    <li><span>CrowdStrike</span> VAPOR PANDA 全球活動（2026-10-29）· <a href="https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/">crowdstrike.com</a></li>
+    <li><span>CrowdStrike</span> 南韓金融業攻擊（2026-10-07）· <a href="https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/">crowdstrike.com</a></li>
+    <li><span>Amazon</span> MadPot 誘捕研究（2026-11-13）· <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents">aws.amazon.com</a></li>
+    <li><span>Intezer</span> 擴散量測與 self-sealing security · <a href="https://intezer.com/blog/artex-self-sealing-security">intezer.com</a></li>
+    <li><span>SafeBreach</span> VAPOR PANDA 情境（10 步驟／22 攻擊）· <a href="https://www.safebreach.com/blog/artex-ai-pentest-framework-vapor-panda">safebreach.com</a></li>
+    <li><span>SafeBreach</span> 六組織彙整解讀 · <a href="https://www.safebreach.com/blog/artex-ai-framework-keeping-pace">safebreach.com</a></li>
+    <li><span>Miggo</span> A2S2 發布（PR，2026-12-08）· <a href="https://www.prnewswire.com/news-releases/miggo-security-first-to-launch-solution-for-artex-and-similar-ai-attackers-run-them-safely-then-mitigate-what-they-find-302960967.html">prnewswire.com</a></li>
+    <li><span>ThreatBook</span> RedAgents 發布 · <a href="https://threatbook.io/press-releases/threatbook-launches-redagents-ai-powered-pentest-aggregator">threatbook.io</a></li>
+    <li><span>Blackpoint Cyber</span> NemesIIS 利用與 machine key 竊取嘗試 · <a href="https://blackpointcyber.com/blog/nemesiis-exploitation-attempts-and-asp-net-machine-key-target/">blackpointcyber.com</a></li>
+    <li><span>Critical Start</span> ARTEX advisory（行為偵測優先）· <a href="https://security.criticalstart.com/rs/586-OQG-630/images/%5BCS-SA-26-1103%5D%20ARTEX%20-%20Exploited%20Open%20Source%20Penetration%20Platform.pdf?version=0">security.criticalstart.com</a></li>
+    <li><span>台灣</span> 91APP 事件彙整（FINDIT）· <a href="https://findit.sme.gov.tw/tw/Res/2753">findit.sme.gov.tw</a></li>
+    <li><span>台灣</span> 新頭殼報導（2026-11-14）· <a href="https://newtalk.tw/news/view/2026-11-14/1071114">newtalk.tw</a></li>
+    <li><span>台灣</span> 自由時報報導 · <a href="https://news.ltn.com.tw/news/aichannel/breakingnews/5649849">news.ltn.com.tw</a></li>
+    <li><span>彙整</span> Cyllex ARTEX 完整追蹤 · <a href="https://cyllex.io/blog/posts/artex-agentic-intrusion-framework.html">cyllex.io</a></li>
+    <li><span>彙整</span> 目標反打 agent 四項研究 · <a href="https://aicyberbrief.com/article/targets-can-hijack-the-criminals-artex-ai-agent-what-four-studies-show-and-why-not-to-hack-back">aicyberbrief.com</a></li>
+    <li><span>彙整</span> ThreatCluster ARTEX 主題頁 · <a href="https://threatcluster.io/topics/artex-agentic-ai-frameworks-move-research-tools-live">threatcluster.io</a></li>
+    <li><span>新聞</span> CIA／FBI／USDA 疑似入侵彙整 · <a href="https://www.techtimes.com/articles/332297/20261207/china-linked-hackers-suspected-breaching-cia-fbi-usda-artex-ai-farm-deadline-extended.htm">techtimes.com</a></li>
+    <li><span>廠商路線</span> N-able vs Censys 對立指南 · <a href="https://nrb.bg/en/n-able-and-censys-publish-rival-artex-defense-guides/">nrb.bg</a></li>
+    <li><span>彙整</span> Command Eleven ARTEX 文件化追蹤 · <a href="https://commandeleven.com/artex-ai-hacking-framework-documented/">commandeleven.com</a></li>
+  </ul>
+</section>
+
+<div>
+  <h2>給 Purple Coder 讀者的三句話</h2>
+  <ol>
+    <li>ARTEX 沒有新招式，它把舊招式跑得又快又廣——你的破口還是那幾個：沒修的第三方工具、沒輪換的金鑰、過寬的應用授權。</li>
+    <li>數字要看口徑：2,250 是登入嘗試、8,427 是 IP、200+ 是被鎖定而確認入侵的是 9 個；把口徑讀對，恐慌就少一半，行動就準一倍。</li>
+    <li>機器速度的攻擊要用機器速度的圍堵回應，但先把基本功做完——盤點、修補、輪換、MFA、告警調校，這五件事本週就能開始。</li>
+  </ol>
+</div>
+
+</main>]]></content:encoded>
+    </item>
+    <item>
+      <title>Patch 一出，隔天就被打？是誰在跟你賽跑｜Purple Coder 專題報告</title>
+      <link>https://purplecodertw.github.io/reports/patch-to-exploit-race/</link>
+      <guid isPermaLink="true">https://purplecodertw.github.io/reports/patch-to-exploit-race/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0800</pubDate>
+      <description>Patch 一發布就被利用，是 patch diffing 反推、0-day 延遲曝光，還是細節同步公開？Purple Coder 以數據與 8 個案例拆解 Patch-to-Exploit 競速。</description>
+      <content:encoded><![CDATA[<!-- ================= HERO ================= -->
+    <header>
+      <div>
+        <span>資安專題研究報告</span>
+        <h1>Patch 一出，隔天就被打——<br />是誰在跟你<span>賽跑</span>，又為什麼<span>跑得這麼快</span>？</h1>
+        <p>廠商發布修補的隔天就傳出在野利用，近年幾乎成了常態。本報告拆解背後的四條路徑、量化證據與 8 個代表案例，並給出防禦方的實務結論。</p>
+
+        <div>
+          <p><b>你的假設：</b>「有人拿 patch 跟 fix 去反推漏洞，然後做出漏洞利用程式嗎？」</p>
+        </div>
+        <div>
+          <div>一句話結論</div>
+          <p>是真的——但只對了一半。<strong>Patch 本身就是攻擊規格書</strong>，patch diffing 反推是已證實的主要機制之一；但許多頭條案例的第一波利用其實<strong>早在 patch 之前就已發生</strong>，patch 後的新聞只是偵測終於跟上。兩種情況的防禦動作相同：24 小時內修補或下線，然後假設已被入侵、去獵捕。</p>
+        </div>
+
+        <div>
+          <span>研究日期 <b>2026-12-11</b></span>
+          <span>讀者 <b>資安從業者與管理者</b></span>
+          <span>證據標示 <b>已證實／高度可能／僅時間接近／二手轉述</b></span>
+          <span>主要來源 <b>Mandiant・VulnCheck・Verizon DBIR・Rapid7・GTIG・CISA</b></span>
+        </div>
+      </div>
+    </header>
+
+    
+
+    <!-- ================= 1 核心結論 ================= -->
+    <section>
+      <div>
+        <div><span>01</span><h2>核心結論：「隔天被利用」其實是四種現象混在一起</h2></div>
+        <div>
+          <p>Patch diffing——比對修補前後版本、從「新增了什麼檢查」反推漏洞——<b>是主要原因之一，證據強度高</b>。但「patch 後被利用」不等於「因 patch diffing 被利用」。近年案例至少混雜四條並列路徑，外加一條「預先持有」的背景路徑，證據強度各不相同：</p>
+        </div>
+
+        <div>
+          <article>
+            <div><span>A</span><span>技術路徑已證實</span></div>
+            <h4>Patch diffing 反推</h4>
+            <p>下載新舊版本做 binary diff（BinDiff／Ghidra／Diaphora）或比對 source commit，定位被改動的函式；從新增的長度檢查、權限檢查、路徑正規化反推 bug class 與觸發方式，在未修補版本上重現並武器化。</p>
+            <p>示範：SLCyber／Assetnote 對 Fortinet CVE-2024-21762 公開完整流程——比對 <span>/bin/init</span> 發現 patched 版新增 chunk 長度檢查，進而做出 working exploit。對「某次特定攻擊是否由此而來」，通常只能評為高度可能。</p>
+          </article>
+
+          <article>
+            <div><span>B</span><span>已證實・邊界設備佔比高</span></div>
+            <h4>Patch 前就已在野利用（0-day）</h4>
+            <p>攻擊者早已持有 exploit 並持續利用，patch／advisory 只是讓防禦方與媒體「發現」這件事。新聞裡的「隔天被打」，很多時候是偵測日、不是攻擊開始日。</p>
+            <p>Mandiant 2023 年追蹤的 138 個被利用漏洞中，97 個（70%）是 patch 前被利用的 zero-day、41 個（30%）是 n-day。Citrix Bleed、Ivanti、PAN-OS、MOVEit 都屬此類。</p>
+          </article>
+
+          <article>
+            <div><span>C</span><span>已證實</span></div>
+            <h4>技術細節／PoC 與 patch 同步公開</h4>
+            <p>研究人員在揭露當天同步公開 root-cause 分析或 PoC，攻擊者直接照細節武器化，根本不需要自己 diff——advisory 的 CVE 描述、CWE 類型與受影響元件也可能已經夠用。</p>
+            <p>TeamCity CVE-2024-27198：2024-03-04 patch 與技術細節同日公開，當天即出現利用嘗試，03-06 演變為大規模利用。</p>
+          </article>
+
+          <article>
+            <div><span>D</span><span>已證實</span></div>
+            <h4>Patch 不完整，被繞過（patch bypass）</h4>
+            <p>第一版 patch 被繞過，新 CVE 與第二波利用緊接而來，看起來就像「patch 後馬上被打」——但打的其實是修補的缺口，不是原漏洞本身。</p>
+            <p>SharePoint ToolShell：2025-07-08 patch 後，07-17 起出現繞過修補的利用，Microsoft 07-19／20 緊急發布 CVE-2025-53770／53771。</p>
+          </article>
+
+          <article>
+            <div><span>E</span><span>模式已證實・個案歸因常不確定</span></div>
+            <h4>攻擊者預先持有 exploit</h4>
+            <p>Exploit broker、國家級團體或商業監控供應商在 patch 前就持有 exploit；patch 發布反而觸發「搶在修補普及前大規模使用」的競速——窗口即將關閉，現在不用更待何時。</p>
+            <p>GTIG 2024 年追蹤 75 個在野 zero-day（後修訂為 78），44% 針對企業產品，其中 20 個是資安／網路設備。</p>
+          </article>
+
+          <article>
+            <div><span>!</span><span>查不到可靠來源</span></div>
+            <h4>一個不存在的數字</h4>
+            <p>「有多少比例的在野利用源自 patch diffing」——目前<b>沒有任何公開數據集</b>能回答這個問題。攻擊者不會公布 exploit 來源，防禦方只能從時間接近與 exploit 特徵推論。任何宣稱「X% 利用來自 patch diffing」的說法，本研究查不到可靠來源，不應引用。</p>
+          </article>
+        </div>
+
+        <div>
+          <p>本報告最重要的事實校正</p>
+          <p>對 patch 發布後 24–72 小時內的第一波利用：在<b>邏輯型漏洞</b>（auth bypass、路徑穿越、code injection）上，patch diffing 與公開細節（路徑 A＋C）高度可能是主因，因為從 diff 到可用 exploit 只需數小時；但對<b>邊界設備</b>（VPN／防火牆）頭條案例，第一波利用多半是路徑 B，patch diffing 影響的是第二波擴散速度。「隔天被利用」的標題，經常把 B 的<b>偵測時間</b>誤讀成 A 的<b>發生時間</b>。（此段為本研究之推論，依據見第 4、5 節。）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2 機制 ================= -->
+    <section>
+      <div>
+        <div><span>02</span><h2>機制拆解：從 patch 到可用 exploit 的競速流程</h2></div>
+        <p>關鍵觀念：<b>patch 同時是修補說明書，也是攻擊規格書。</b>修補的 diff 精確指出「哪個函式、哪種檢查原本缺失」，把原本需要從零 fuzzing／逆向數週的工作，壓縮成「對著 diff 找觸發輸入」。</p>
+
+        <div role="img" aria-label="1-day 競速時間軸：patch 發布為 T0，數小時內完成 diff 與 PoC，數天內大規模利用，KEV 列入常落後數天至數週">
+          <h4>典型 1-day 競速時間軸</h4>
+          <p>攻擊者與防禦者在 T0 同時收到同一張「地圖」，差別在誰先動手。</p>
+          <div>
+            <div><div>T − ?</div><div><b>漏洞被發現</b>——研究人員、廠商、攻擊者各自獨立發現，互不知情。</div></div>
+            <div><div>T0</div><div><b>廠商發布 patch ＋ advisory ＋ CVE 描述</b>——競速起點。</div></div>
+            <div><div>T0 ＋數小時</div><div><b>① Diff</b>：下載新舊版本做 binary diff 或 source commit diff，鎖定被改動的函式。<b>② 反推</b>：新增長度檢查 → OOB；新增權限檢查 → auth bypass；新增路徑正規化 → traversal。<b>③ 重現</b>：在未修補版本上觸發 crash 或邏輯錯誤，得到 PoC。</div></div>
+            <div><div>T0 ＋數小時～數天</div><div><b>④ 武器化</b>：穩定化、繞過 ASLR／DEP 等緩解、適配多版本。<b>⑤ 公開擴散</b>：研究人員競速發表 PoC、scanner template、Metasploit module。<b>⑥ 自動化掃描</b>：Shodan／Censys 指紋 ＋ mass scanning → 大規模利用。</div></div>
+            <div><div>T0 ＋數天～數週</div><div><b>⑦ CISA KEV 加入</b>——確認在野利用的官方訊號，常落後實際利用數天至數週。<b>⑧ 常態化</b>：勒索／APT 團體將 exploit 納入常規武器庫，未修補者持續被打數月。</div></div>
+          </div>
+        </div>
+
+        <div>
+          <p><b>實例：Fortinet CVE-2024-21762。</b>SLCyber 研究人員取得 FortiOS 7.2.5 與 7.2.7 兩版韌體、抽出 <span>/bin/init</span>，以 Ghidra 反編譯 ＋ BinDiff 比對，發現 patched 版在 chunked transfer-encoding 解析函式新增兩處長度檢查，據此構造惡意 chunked 請求觸發 crash，再發展成 RCE——完整示範了上述 ①②③。</p>
+          <p><b>另一條路徑甚至不需要 diff：</b>2026-12-08 的 NemesIIS（CVE-2026-142748）案例中，VulnCheck 在 patch 當天即發布「逆向修補程式而得的」root-cause 分析與基本 PoC；GreyNoise 記錄的最早利用嘗試就在同日 23:24 UTC。</p>
+        </div>
+
+        <h3>哪種漏洞反推最快？依類型分層</h3>
+        <div>
+          <table>
+            <thead><tr><th>漏洞類型</th><th>典型時間</th><th>為什麼</th><th>案例／依據</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>簡單邏輯錯誤</b>：auth bypass、broken access control、路徑穿越、SQL injection、SSRF</td>
+                <td>數小時～2 天</td>
+                <td>觸發條件就是一個構造好的 HTTP 請求；diff 直接顯示缺失的檢查；不需繞過記憶體緩解</td>
+                <td>TeamCity CVE-2024-27198 同日利用；Mandiant 對照案例 CVE-2023-28121（WooCommerce Payments）只需設定一個 HTTP header，武器化 exploit 釋出後 3 天即大規模利用</td>
+              </tr>
+              <tr>
+                <td><b>Code／command injection</b>（邏輯型 RCE）</td>
+                <td>數小時～數天</td>
+                <td>單一請求即可觸發；難點在找對 endpoint 與參數</td>
+                <td>NemesIIS：三段邏輯 chain、單一 HTTP 請求、patch 當天 PoC、當晚利用</td>
+              </tr>
+              <tr>
+                <td><b>Memory disclosure／over-read</b>（如 session token 洩漏）</td>
+                <td>數天</td>
+                <td>觸發容易（畸形請求），但需理解洩漏內容結構才能武器化；公開 PoC 後擴散極快</td>
+                <td>Citrix Bleed CVE-2023-4966：2023-10-23 公開 PoC 後，Shadowserver 記錄利用嘗試急升</td>
+              </tr>
+              <tr>
+                <td><b>Memory corruption</b>（heap overflow、UAF、OOB write）且需繞 ASLR／DEP</td>
+                <td>數天～數週，不保證可靠</td>
+                <td>需 heap grooming、ROP chain、版本適配；diff 只告訴你 bug 在哪，不給你可靠利用</td>
+                <td>Mandiant 對照案例 CVE-2023-27997（XORtigate）：揭露後數日即有 PoC／scanner，但 Mandiant 直到約 4 個月後才觀察到在野利用，且為有限的 targeted campaign</td>
+              </tr>
+              <tr>
+                <td><b>需鏈式利用</b>（多 bug chain）、需特殊設定／環境</td>
+                <td>數週以上，或僅少數高階團體</td>
+                <td>每一段 chain 都要獨立成立；環境前置條件縮小可打面</td>
+                <td>PAN-OS CVE-2024-3400 需兩 bug 組合，原利用者為高階團體 UTA0218</td>
+              </tr>
+              <tr>
+                <td><b>本地提權、需使用者互動、需已登入</b></td>
+                <td>較慢進入 mass exploitation</td>
+                <td>無法自動化掃描全網，攻擊價值取決於後續鏈</td>
+                <td>與 VulnCheck「僅約 1% 的 2025 年 CVE 被在野利用」一致——多數漏洞即使有 PoC 也不會被大規模利用</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <p>重要校正：有 PoC ≠ 會被利用</p>
+          <p>Mandiant 長期分析發現，「公開 exploit 是否存在」與「是否被在野利用」之間<b>沒有穩定相關性</b>：有 exploit 先行存在的漏洞，從揭露到利用中位數 43 天；exploit 在利用後才公開的，中位數 15 天就被利用（攻擊者自備 exploit）。2023 年有公開 PoC／exploit 的漏洞中，72% 未知有在野利用。PoC 公開會加速「簡單漏洞」的大規模利用，但不是所有漏洞被利用的必要條件。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3 時間軸 ================= -->
+    <section>
+      <div>
+        <div><span>03</span><h2>時間軸判讀：六個日期，新聞常只報最後一個</h2></div>
+        <p>讀任何一則「隔天被利用」的新聞前，先分清它說的是哪一個日期。這六個時間點彼此落差可達數週到數月，混為一談就會得出錯誤結論。</p>
+
+        <div>
+          <table>
+            <thead><tr><th>日期</th><th>定義</th><th>常見落差</th></tr></thead>
+            <tbody>
+              <tr><td><b>0-day 利用</b></td><td>Patch 公開可用<b>之前</b>已在野利用（GTIG 定義）</td><td>可早於 patch 數天至數月：Citrix Bleed 早約 6 週、Ivanti 早約 5 週</td></tr>
+              <tr><td><b>1-day／N-day 利用</b></td><td>Patch 已發布後，針對未修補系統的利用；N 為距揭露／patch 的天數</td><td>Mandiant 2023：n-day 中 12% 在 1 天內、29% 在 1 週內、56% 在 1 個月內被利用</td></tr>
+              <tr><td><b>揭露日（Disclosure）</b></td><td>廠商 advisory／CVE 公開日</td><td>不等於 patch 日：Ivanti 2024-01-10 揭露時<b>無 patch</b>（僅 mitigation），patch 01-31 才出</td></tr>
+              <tr><td><b>Patch 發布日</b></td><td>修補版本可下載之日</td><td>不等於「組織已修補」：Verizon 2026 DBIR 顯示 KEV 完全修補中位數 43 天</td></tr>
+              <tr><td><b>首次觀測利用（First observed）</b></td><td>任一防禦方 telemetry 首次記錄到利用的時間</td><td>是<b>觀測下限</b>，不是實際首次利用。Mandiant 明言其 TTE 為保守估計——未被發現的利用必然存在，實際幾乎肯定更早</td></tr>
+              <tr><td><b>CISA KEV 加入日</b></td><td>CISA 確認有可靠在野利用證據後列入目錄之日</td><td>常落後實際利用數天至數週；VulnCheck 指出其 KEV 在多數案例比 CISA KEV 更早記錄利用證據</td></tr>
+              <tr><td><b>媒體報導日</b></td><td>新聞刊出之日</td><td>通常是上述事件中最晚者，卻最容易被讀者誤認為「利用發生日」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>為什麼「隔天被利用」常是假象</h3>
+        <div>
+          <ul>
+            <li><b>偵測延遲：</b>patch／advisory 發布後，防禦方才開始用新 IOC／簽章回溯 log，於是「發現」了 patch 前的利用，媒體以發現日為報導日。Citrix Bleed 的利用始於 2023 年 8 月，CISA 聯合 advisory AA23-325A 直到 11-21 才發布。</li>
+            <li><b>揭露觸發觀測：</b>honeypot／掃描組織在 advisory 後才部署對應偵測，first observed 自然落在揭露後數小時——這證明的是「觀測開始」，不必然是「利用開始」。</li>
+            <li><b>CVE 公布日晚於 advisory：</b>部分漏洞先有公開 advisory、被利用後 CVE 才發布，因此「CVE 當天或之前被利用」不等於全部是 0-day（VulnCheck 口徑提醒）。</li>
+            <li><b>但真 1-day 也確實存在：</b>不能因此否認 patch 後反推——NemesIIS 與 TeamCity 都有 telemetry 時間戳證明 patch 當天／隔天開始利用，且 Microsoft 在 NemesIIS 發布時表示未偵測到利用。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4 數據 ================= -->
+    <section>
+      <div>
+        <div><span>04</span><h2>量化數據：窗口從「數週」縮到「數天」</h2></div>
+        <p>各研究機構的樣本定義與統計口徑不同，數字<b>不可直接相加或互換</b>。以下先看趨勢圖與關鍵指標，再附完整口徑對照表。</p>
+
+        <div>
+          <h4>平均 Time-to-Exploit（TTE）：從 63 天縮短到 5 天</h4>
+          <p>Mandiant／Google 2023 TTE 分析（2024-10-15 發布）｜樣本：當年揭露且被追蹤到在野利用的漏洞</p>
+          
+          <p>注意：2023 年「5 天」為<b>排除 15 個統計離群值後</b>的平均；含離群值則為 47 天，引用時必須註明。且 TTE 依賴 first reported exploitation，作者自承為保守估計，實際利用幾乎肯定更早。</p>
+        </div>
+
+        <div>
+          <div>
+            <div>70%</div>
+            <div>被利用漏洞是 patch 前的 0-day</div>
+            <div>Mandiant 2023：138 個被利用漏洞中 97 個為 zero-day、41 個（30%）為 n-day。</div>
+          </div>
+          <div>
+            <div>28.96%</div>
+            <div>新 KEV 在 CVE 公布當天或之前已有利用證據</div>
+            <div>VulnCheck 2025 年 884 個新 KEV（2024 年為 23.6%）。含 0-day 與同日 1-day，不可全數解讀為 0-day。</div>
+          </div>
+          <div>
+            <div>12% / 29% / 56%</div>
+            <div>N-day 被利用的速度</div>
+            <div>Mandiant 2023：n-day 漏洞中 12% 在 1 天內、29% 在 1 週內、56% 在 1 個月內被利用。</div>
+          </div>
+          <div>
+            <div>43 天</div>
+            <div>業界 KEV 完全修補中位數</div>
+            <div>Verizon DBIR 2026（前一年 32 天）；完全修補率僅 26%（前一年 38%）。這是防禦方速度，與攻擊方的「數天」差一個數量級。</div>
+          </div>
+        </div>
+
+        <div>
+          <p>最穩健的趨勢表述</p>
+          <p>對已被利用的漏洞而言，防禦方的安全窗口已從「數週」變成「數天」，且約三成案例根本沒有窗口（patch 前已被利用）。多來源方向一致，但各家對「縮短幅度」的數字不可拼貼成同一條趨勢線。</p>
+        </div>
+
+        <h3>完整口徑對照（引用前必讀）</h3>
+        <div>
+          <table>
+            <thead><tr><th>來源（發布）</th><th>樣本定義</th><th>關鍵數字</th><th>限制／注意事項</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>Mandiant／Google GTIG</b>，2023 TTE 分析（2024-10-15）</td>
+                <td>2023 年揭露且被追蹤到在野利用的 138 個漏洞；TTE 為首次已知利用相對 patch 發布的平均天數</td>
+                <td>平均 TTE：63 天（2018-19）→ 44 天 → 32 天 → <b>5 天</b>（2023）；70% 為 0-day</td>
+                <td>5 天為排除 15 個離群值後平均，含離群值為 47 天；依賴 first reported exploitation，作者自承保守</td>
+              </tr>
+              <tr>
+                <td><b>Mandiant M-Trends 2026</b>（2026-03，二手轉述）</td>
+                <td>Mandiant 2025 年 IR 案件推估的平均 TTE</td>
+                <td>2024 年約 −1 天、2025 年估計 −7 天（負值＝平均而言利用始於 patch 存在之前）</td>
+                <td><span>二手轉述・待官方原文核實</span> 本研究未取得 Google 官方頁面直接刊載 −7 天數字，不宜與 2023 年數字拼成同一趨勢線而不加註</td>
+              </tr>
+              <tr>
+                <td><b>VulnCheck</b> State of Exploitation 2026（2026-01-21）</td>
+                <td>2025 年首次出現利用證據的 884 個 KEV（100+ 來源）；以 CVE 公布日為防禦方可見性代理</td>
+                <td><b>28.96%</b> 在 CVE 公布當天或之前已有利用證據（2024 年 23.6%）；網路邊界設備為最常被針對技術（191 個 KEV）；2025 年僅約 1% 的 CVE 被在野利用</td>
+                <td>CVE 公布日 ≠ patch 日 ≠ advisory 日；「當天或之前」含 0-day 與同日 1-day</td>
+              </tr>
+              <tr>
+                <td><b>VulnCheck</b> 1H 2026</td>
+                <td>2026 上半年新增 495 個 VulnCheck KEV</td>
+                <td>當天或之前被利用比例降至 <b>23.43%</b>；但 CVE 公布→KEV 狀態中位數由 120 天降至 <b>80 天</b>（整體變快）</td>
+                <td>半年期數據，比例波動不可過度解讀為趨勢反轉</td>
+              </tr>
+              <tr>
+                <td><b>Rapid7</b> 2024 Attack Intelligence Report（2024-05-21）</td>
+                <td>1,500+ 漏洞／exploit 資料點、180+ 攻擊活動</td>
+                <td>自 2021 年起揭露→利用中位數維持個位數天；2023 年 mass compromise 事件 53% 源自 0-day；邊界設備漏洞 60%+ 以 0-day 被利用</td>
+                <td>樣本偏重 Rapid7 追蹤的高衝擊事件，非全 CVE 母體</td>
+              </tr>
+              <tr>
+                <td><b>Rapid7</b> Q3 2026 Quarterly Threat Landscape（2026-10-21）</td>
+                <td>當季追蹤的 43 個新被利用高／危急漏洞（CVSS 7–10）</td>
+                <td>平均 <b>3 天</b>被利用；71% 在 7 天內、80% 在 14 天內、90% 在 30 天內</td>
+                <td>樣本小（n=43）、僅高嚴重度且已被利用者；3 天為平均而非中位數，不可與 Mandiant 5 天直接比較</td>
+              </tr>
+              <tr>
+                <td><b>GTIG</b> 2024 Zero-Day Review（2025-04-29）</td>
+                <td>GTIG 追蹤的在野 0-day</td>
+                <td>2024 年 75 個（後修訂為 78）；企業產品佔比 37%（2023）→ 44%（2024）；20 個為資安／網路設備</td>
+                <td>僅計被偵測／揭露的 0-day，數字會隨鑑識發現修訂；引用須註明報告版本</td>
+              </tr>
+              <tr>
+                <td><b>Verizon DBIR 2026</b>（2026-05-20，2025 年數據）</td>
+                <td>31,000+ 事件、22,000+ 確認外洩；修補數據來自 13,000+ 組織掃描</td>
+                <td>漏洞利用為第一大初始存取向量（31%）；KEV 完全修補僅 26%；完全修補中位數 <b>43 天</b></td>
+                <td>這是<b>防禦方修補速度</b>，不是 TTE；「完全修補」指組織內所有實例都修好</td>
+              </tr>
+              <tr>
+                <td><b>Verizon DBIR 2025</b>（經 GreyNoise 摘要）</td>
+                <td>2023-11 後加入 KEV 的 17 個邊界設備漏洞、約 10,000 家公司</td>
+                <td>邊界 KEV 揭露→mass exploitation 中位數 <b>0 天</b>（全部 KEV 為 5 天）；邊界 KEV 54% 完全修補、修補中位數 32 天</td>
+                <td>邊界子集 n=17；中位數 0 天反映多數在揭露前／當天已被利用（0-day 佔比高），不可解讀為「揭露後 0 天才被反推」</td>
+              </tr>
+              <tr>
+                <td><b>Unit 42</b> Global IR Report 2026（經二手摘要）</td>
+                <td>750+ IR 案件</td>
+                <td>新 CVE 公布後 <b>15 分鐘內</b>即出現掃描；最快四分位案件初始存取→資料外洩 72 分鐘</td>
+                <td><span>二手轉述</span> 15 分鐘為「掃描」非「成功利用」；IR 樣本偏大型客戶</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5 案例 ================= -->
+    <section>
+      <div>
+        <div><span>05</span><h2>代表案例：8 案逐案對照證據</h2></div>
+        <p>證據等級——<span>已證實</span> 有官方／一手 telemetry 或鑑識時間軸證明利用與 patch 的先後；<span>高度可能</span> 時間與技術證據強烈指向某路徑，但無攻擊者一手歸因；<span>僅時間接近</span> 只有日期相鄰，不足以判定路徑。用下方按鈕依路徑篩選：</p>
+
+        <div role="group" aria-label="依利用路徑篩選案例">
+          
+          
+          
+          
+          
+        </div>
+
+        <article>
+          <div><h4>Microsoft IIS／ASP.NET「NemesIIS」</h4><span>CVE-2026-142748</span><span>邏輯型 pre-auth RCE</span></div>
+          <div>
+            <div><b>Patch／Advisory</b>2026-12-08 Patch Tuesday（12-02 報告、12-08 修補）；Microsoft 發布時表示未偵測到利用</div>
+            <div><b>首次已知利用</b>GreyNoise 最早 2026-12-08 23:24 UTC；CISA KEV 12-09 加入、修補期限 12-12</div>
+          </div>
+          <div><span>已證實 patch 後利用</span> <span>高度可能由 patch 逆向驅動</span>
+            <p>VulnCheck 明言以逆向修補程式做 root-cause 分析，並在 patch 當天發布基本 PoC——這是「patch → 反推 → 當晚利用」鏈條證據最完整的近期案例。從 patch 到利用僅約 15 小時量級。</p>
+          </div>
+          <p>來源：<a href="https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/" target="_blank" rel="noopener">BleepingComputer</a>、<a href="https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis" target="_blank" rel="noopener">Censys 技術分析</a></p>
+        </article>
+
+        <article>
+          <div><h4>JetBrains TeamCity</h4><span>CVE-2024-27198</span><span>Auth bypass</span></div>
+          <div>
+            <div><b>Patch／Advisory</b>2024-03-04 patch 與 Rapid7 技術細節同日公開</div>
+            <div><b>首次已知利用</b>2024-03-04 當天出現利用嘗試；03-05 PoC 出現；03-06 大規模利用（約 1,400 台出現 rogue admin 建立跡象）</div>
+          </div>
+          <div><span>已證實</span>
+            <p>路徑 C 的教科書案例：揭露細節同步公開直接引發利用，patch diffing 根本不是必要條件——細節本身已足夠。</p>
+          </div>
+          <p>來源：<a href="https://www.securityweek.com/critical-teamcity-vulnerability-exploitation-started-immediately-after-disclosure/" target="_blank" rel="noopener">SecurityWeek</a>、<a href="https://blog.jetbrains.com/teamcity/2024/03/preventing-exploits-jetbrains-ethical-approach-to-vulnerability-disclosure/" target="_blank" rel="noopener">JetBrains 立場聲明</a></p>
+        </article>
+
+        <article>
+          <div><h4>Fortinet FortiOS SSL VPN</h4><span>CVE-2024-21762</span><span>OOB write</span></div>
+          <div>
+            <div><b>Patch／Advisory</b>2024-02-08 advisory ＋ patch；CISA KEV 02-09 加入</div>
+            <div><b>首次已知利用</b>Fortinet advisory 註明「potentially being exploited」；02-09／10 掃描急升</div>
+          </div>
+          <div><span>研究者 diffing 路徑已證實可行</span> <span>攻擊者首波來源未證實</span>
+            <p>SLCyber 完整公開了從 patch diff 到 RCE 的流程，證明路徑 A 可行；但攻擊者的首波利用是否來自 diffing，僅有時間接近與廠商用語暗示，無一手證據。</p>
+          </div>
+          <p>來源：<a href="https://www.slcyber.io/research/two-bytes-is-plenty-fortigate-rce-with-cve-2024-21762" target="_blank" rel="noopener">SLCyber patch diffing 示範</a>、<a href="https://safeguard.sh/resources/blog/fortinet-fortios-cve-2024-21762-exploitation" target="_blank" rel="noopener">Safeguard 時間軸</a></p>
+        </article>
+
+        <article>
+          <div><h4>Citrix NetScaler「Citrix Bleed」</h4><span>CVE-2023-4966</span><span>Session token 洩漏</span></div>
+          <div>
+            <div><b>Patch／Advisory</b>2023-10-10 patch（CTX579459）；KEV 10-18 加入</div>
+            <div><b>首次已知利用</b><b>2023 年 8 月下旬</b>——早於 patch 約 6 週（Mandiant 鑑識、CISA AA23-325A）</div>
+          </div>
+          <div><span>已證實 patch 前 0-day 利用</span>
+            <p>典型路徑 B：patch 後的「新聞」其實是偵測跟上。10-23 公開 PoC 後出現第二波擴散（路徑 A／C 加速）。另注意：patch 不會失效已被竊的 session，修補後必須主動 kill 所有 session。</p>
+          </div>
+          <p>來源：<a href="https://www.defendedge.com/aa23-325a/" target="_blank" rel="noopener">CISA AA23-325A（轉載）</a>、<a href="https://safeguard.sh/resources/blog/citrix-bleed-cve-2023-4966-timeline-and-lessons" target="_blank" rel="noopener">Safeguard 時間軸</a></p>
+        </article>
+
+        <article>
+          <div><h4>Citrix Bleed 2</h4><span>CVE-2025-5777</span><span>Memory over-read</span></div>
+          <div>
+            <div><b>Patch／Advisory</b>2025-06-17 修補釋出；Citrix 06-26 稱無利用證據</div>
+            <div><b>首次已知利用</b>GreyNoise honeypot 2025-06-23 記錄利用嘗試（patch 後 6 天）；公開 PoC 07-04；KEV 07-10</div>
+          </div>
+          <div><span>已證實利用早於公開 PoC 約兩週</span> <span>Diffing 或自研：高度可能、未證實</span>
+            <p>同時示範了廠商「無證據」聲明與外部 telemetry 的落差——廠商沒看到，不等於沒有發生。</p>
+          </div>
+          <p>來源：<a href="https://www.bleepingcomputer.com/news/security/citrix-bleed-2-exploited-weeks-before-pocs-as-citrix-denied-attacks/" target="_blank" rel="noopener">BleepingComputer</a>、<a href="https://arcticwolf.com/resources/blog/follow-up-updates-on-actively-exploited-information-disclosure-vulnerability-citrix-bleed-2-in-citrix-netscaler-adc-and-gateway-cve-2025-5777/" target="_blank" rel="noopener">Arctic Wolf</a></p>
+        </article>
+
+        <article>
+          <div><h4>Ivanti Connect Secure</h4><span>CVE-2023-46805 ＋ CVE-2024-21887</span><span>Auth bypass ＋ command injection chain</span></div>
+          <div>
+            <div><b>Patch／Advisory</b>2024-01-10 揭露時<b>無 patch</b>（僅 mitigation）；patch 01-31 起分批釋出</div>
+            <div><b>首次已知利用</b><b>2023-12-03 起</b>（Volexity 觀測，UTA0178）</div>
+          </div>
+          <div><span>已證實 patch 前 0-day 利用</span>
+            <p>揭露後出現 mass exploitation 與 mitigation bypass；CISA 發布 Emergency Directive 24-01，要求聯邦機構斷線重建——因為 integrity checker 被證明不可靠，「打 patch」在此案根本不足以結案。</p>
+          </div>
+          <p>來源：<a href="https://zh-tw.tenable.com/blog/cve-2023-46805-cve-2024-21887-zero-day-vulnerabilities-exploited-in-ivanti-connect-secure-and" target="_blank" rel="noopener">Tenable</a>、<a href="https://safeguard.sh/resources/blog/ivanti-connect-secure-2024-timeline-lessons" target="_blank" rel="noopener">Safeguard 時間軸</a></p>
+        </article>
+
+        <article>
+          <div><h4>Palo Alto PAN-OS GlobalProtect</h4><span>CVE-2024-3400</span><span>Command injection・雙 bug chain</span></div>
+          <div>
+            <div><b>Patch／Advisory</b>2024-04-12 advisory；首批 hotfix 04-14</div>
+            <div><b>首次已知利用</b>最早嘗試 2024-03-26；Volexity 04-10 於客戶端偵測（UTA0218／Operation MidnightEclipse）</div>
+          </div>
+          <div><span>已證實 patch 前 0-day 利用</span>
+            <p>需兩 bug 組合（session ID 驗證不足 ＋ 檔名進 shell command），原利用者為高階團體。04-16 後公開分析與 exploit 擴大第二波。初期 workaround（關閉 telemetry）後來被證無效——緩解措施必須驗證。</p>
+          </div>
+          <p>來源：<a href="https://www.tenable.com/blog/cve-2024-3400-zero-day-vulnerability-in-palo-alto-networks-pan-os-globalprotect-gateway" target="_blank" rel="noopener">Tenable</a>、<a href="https://www.osec.one/articles/pan-os-globalprotect-2024-cve-2024-3400-cookie-file-command" target="_blank" rel="noopener">OSEC 分析</a></p>
+        </article>
+
+        <article>
+          <div><h4>Progress MOVEit ＋ SharePoint ToolShell</h4><span>CVE-2023-34362／CVE-2025-53770</span><span>SQL injection／Patch bypass</span></div>
+          <div>
+            <div><b>MOVEit</b>2023-05-31 揭露 ＋ patch，KEV 06-02；Cl0p 大規模利用始於 <b>05-27</b>，早於揭露 4 天（Kroll 另報 2021-22 年疑似測試活動，屬較弱證據）</div>
+            <div><b>ToolShell</b>2025-07-08 原 patch；07-17 起出現繞過已修補系統的利用；07-19／20 bypass CVE 緊急修補</div>
+          </div>
+          <div><span>MOVEit：已證實 patch 前利用</span> <span>ToolShell：已證實 patch bypass</span>
+            <p>MOVEit 是「預先武器化」的 mass exploitation；ToolShell 則示範路徑 D——且攻擊者竊取 ASP.NET machine key 後，patch 無法逐出攻擊者，必須 rotate machine key 並重啟 IIS。Bypass 來自 patch 分析或 Pwn2Own chain 延伸，評為高度可能。</p>
+          </div>
+          <p>來源：<a href="https://www.cybersecuritydive.com/news/moveit-breach-timeline/687417/" target="_blank" rel="noopener">Cybersecurity Dive（MOVEit）</a>、<a href="https://www.fastly.com/blog/toolshell-remote-code-execution-sharepoint-cve-2025-53771" target="_blank" rel="noopener">Fastly（ToolShell）</a></p>
+        </article>
+
+        <div>
+          <p>案例層次的結論</p>
+          <p>8 案中，首波利用在 patch 前的佔多數（Citrix Bleed、Ivanti、PAN-OS、MOVEit）；patch 後數小時至數天內開始利用、且與公開細節／PoC 有直接時間連結的為 NemesIIS、TeamCity；Fortinet 與 Citrix Bleed 2 介於其間。結論：<b>patch diffing 是第二波擴散與 1-day 競速的核心機制，但頭條「邊界設備隔天被打」的第一波，常是 0-day 的延遲曝光。</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 加速因素 ================= -->
+    <section>
+      <div>
+        <div><span>06</span><h2>其他加速因素：為什麼整條鏈越來越快</h2></div>
+        <div>
+          <ul>
+            <li><b>可預測的發布節奏（Patch Tuesday）：</b>固定節奏讓攻擊者與研究人員預先排程人力，patch 一出即啟動 diffing 競速。NemesIIS 正是 2026-12-08 Patch Tuesday 當天 PoC、當晚利用。節奏本身不是漏洞，但它把「競速起點」變成全行業同步事件——未預先排程修補窗口的組織必然落後。（推論）</li>
+            <li><b>Advisory 揭露的細節量：</b>CVE 描述、CWE、受影響元件／函式、CVSS 向量都會縮小攻擊者的搜尋空間；root-cause 文章更直接給出觸發條件。TeamCity 案顯示「細節與 patch 同日」可把利用提前到當天。</li>
+            <li><b>研究人員的 PoC 競速：</b>公開 PoC 既是防禦工具（驗證修補、寫偵測）也是攻擊加速器，效果依漏洞簡單程度而異：簡單漏洞 PoC 後數日 mass exploitation，複雜 heap 漏洞 PoC 後數月仍僅 targeted。不可一概而論「PoC 公開 ＝ 立刻被打」。</li>
+            <li><b>Exploit broker／預先持有：</b>GTIG 指出 commercial surveillance vendors（CSV）仍是 0-day 生態的重要來源，2024 年 75 個 0-day 中相當比例可歸因於國家級與 CSV 相關活動。這解釋了另一種「patch 一出、利用立刻跟上」：exploit 早已存在，patch 只是讓持有者決定現在大規模使用。</li>
+            <li><b>自動化掃描基礎設施：</b>Shodan／Censys／GreyNoise 的暴露面數據 ＋ Nuclei 等 scanner template，讓 exploit 一旦公開，數小時內掃遍全網。Unit 42 記錄新 CVE 公布後 15 分鐘內出現掃描（二手摘要）；TeamCity 案 2 天內約 1,400 台出現入侵跡象。</li>
+            <li><b>開源專案 commit 在 release 前可見：</b>學術研究（Ramsauer et al., CCSW 2020）以資料探勘證明，Linux kernel 私下整合的安全修補可從公開 repo 的「異常缺席公開討論」中被識別，對 12 個漏洞取得 2–179 天的提前量。也就是說，在開源生態，競速起點可能早於正式 release——commit 落地本身就是訊號。</li>
+          </ul>
+        </div>
+
+        <h3>AI 輔助：已證實的部分，與被誇大的部分</h3>
+        <div>
+          <article>
+            <div><span>✓</span><span>已證實</span></div>
+            <h4>AI 能加速「找漏洞」</h4>
+            <p>NemesIIS 由 Searchlight 研究人員以 OpenAI Daybreak 模型輔助審計約一個月發現，是 AI 輔助漏洞發現的實例。但該案的攻擊方是否用 AI diffing，沒有證據。</p>
+          </article>
+          <article>
+            <div><span>✓</span><span>已證實（GTIG 2026）</span></div>
+            <h4>AI 開發的 exploit 已出現</h4>
+            <p>GTIG 2026-05 報告首次識別到一個「相信由 AI 開發的 0-day exploit」，原計劃用於 mass exploitation，因 GTIG 主動發現而可能被阻止。2026-11 GTIG AI Threat Tracker 另報導名為 exploit_agent 的框架可自動比對 patch 前後程式碼並產出、執行 exploit（此點經二手報導，官方原文待核實）。</p>
+          </article>
+          <article>
+            <div><span>≠</span><span>校正：目前屬誇大</span></div>
+            <h4>「AI 讓一切隔天被反推」尚無證據</h4>
+            <p>VulnCheck 1H 2026 統計：1,061 個被歸因 AI 輔助發現的漏洞中僅 14 個（1.3%）被確認在野利用，約等於整體利用率。Rapid7 Q3 2026 稱 AI 僅出現在 8% 的追蹤事件、主要驅動者仍是人類操作員。多數快速利用，用既有的人類 diffing ＋ PoC 競速 ＋ 自動化掃描就能解釋。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7 防禦 ================= -->
+    <section>
+      <div>
+        <div><span>07</span><h2>防禦結論：窗口不在我們這邊，只能這樣打</h2></div>
+        <p>給管理者的三個決策：<b>(1)</b> 授權資安團隊對 internet-facing KEV 執行 24 小時緊急修補／下線；<b>(2)</b> 預算支持暴露面盤點與邊界設備汰換（EOL 設備無 patch 可打）；<b>(3)</b> 接受「patch 後仍要獵捕」的事件處理成本。風險不在「會不會被掃到」，而在「暴露窗口多長」。</p>
+
+        <h3>修補 SLA 與因應標準</h3>
+        <div>
+          <table>
+            <thead><tr><th>措施</th><th>建議標準</th><th>依據</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>Internet-facing ＋ KEV／pre-auth RCE 的 patch SLA</b></td>
+                <td><b>24 小時內完成修補</b>；無法修補者 24 小時內下線／隔離／套用 virtual patch；<b>3 天內完成 compromise 獵捕</b>。其餘 KEV 以 3–14 天為上限</td>
+                <td>N-day 12% 在 1 天內被利用（Mandiant）；Rapid7 追蹤集 71% 在 7 天內；CISA BOD 26-04（2026-06-10）對最高風險 KEV 給聯邦機構 3 天並要求 forensic triage，一般 KEV 14 天；CISA AA23-325A 建議 internet-facing KEV 於 24–48 小時內修補。<b>24 小時為本報告綜合上述數據的實務建議，非單一官方強制值</b></td>
+              </tr>
+              <tr>
+                <td><b>Virtual patching／WAF／IPS 簽章</b></td>
+                <td>Patch 視窗內先上 WAF 規則、關閉受影響功能、限制來源 IP；workaround 必須驗證有效性</td>
+                <td>PAN-OS 案初期 workaround（關 telemetry）後證無效；NemesIIS 案 Cloudflare／Akamai 以研究人員提供的緩解做 edge rule</td>
+              </tr>
+              <tr>
+                <td><b>Exposure 盤點（先於事件）</b></td>
+                <td>維護 internet-facing 資產清單（含影子 IT、EOL 設備）；EOL 邊界設備視同不可修補，直接規劃汰換</td>
+                <td>Citrix Bleed 中 NetScaler 12.1 為 EOL 無修補；Verizon 顯示組織 KEV 負擔中位數由 11 增至 16 個（DBIR 2026）</td>
+              </tr>
+              <tr>
+                <td><b>修補流程預置</b></td>
+                <td>對 Patch Tuesday 等固定節奏預排緊急變更窗口與回滾方案；對邊界設備預備「下線」決策授權</td>
+                <td>NemesIIS 從 patch 到利用僅約 15 小時量級；無預置流程的組織在時間上不可能勝出</td>
+              </tr>
+              <tr>
+                <td><b>衡量指標</b></td>
+                <td>追蹤「KEV 完全修補率」與「暴露面修補中位數」，而非僅「已派工單率」</td>
+                <td>Verizon 2026：完全修補率 26%、中位數 43 天——多數組織的現況與攻擊速度差一個數量級</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Assume-compromise：出現任一情況，「只打 patch」不算結案</h3>
+        <ul>
+          <li><b>漏洞在 KEV，且系統曾暴露於利用窗口</b>一律假設可能已入侵：回溯 log 至 patch 日之前，查 webshell、異常 admin 帳號、異常 session。</li>
+          <li><b>漏洞可竊 session／憑證／machine key</b>Patch 不撤銷已竊之物：Citrix Bleed 須主動 kill 所有 session；ToolShell 須 rotate ASP.NET machine key 並重啟 IIS。</li>
+          <li><b>設備型產品</b>無法安裝 EDR、log 不足——如 Ivanti 案，CISA 要求斷線、重建、重發憑證，因為 integrity checker 已被證明不可靠。</li>
+          <li><b>出現 patch bypass 通報</b>第一版修補被繞過時，視同新事件重新評估暴露與入侵跡象。</li>
+        </ul>
+
+        <h3>廠商面：揭露模式沒有完美解，只有窗口留給誰</h3>
+        <div>
+          <table>
+            <thead><tr><th>對策</th><th>利</th><th>弊／風險</th><th>證據</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>延後公開技術細節</b>（patch 先行、細節數週後）</td>
+                <td>給客戶修補窗口，延緩 1-day 競速</td>
+                <td>防禦方不知嚴重性可能低估優先級；細節仍可由 patch diffing 取得，延後只買到時間、買不到保密</td>
+                <td>JetBrains 主張此模式並批評同日全揭露；Rapid7 則認為該做法近乎 silent patching 並公開反對</td>
+              </tr>
+              <tr>
+                <td><b>Silent fix</b>（不公告安全修補）</td>
+                <td>短期不驚動攻擊者</td>
+                <td>客戶不知需緊急升級；diffing 者照樣發現，形成「攻擊者知道、客戶不知道」的不對稱；開源生態中 silent fix 的 commit 本身即訊號</td>
+                <td>TeamCity 爭議即源於此（Rapid7 指控 silent patching）；arXiv 研究證明私下整合的修補可被資料探勘識別</td>
+              </tr>
+              <tr>
+                <td><b>Coordinated disclosure</b>（協調揭露）</td>
+                <td>平衡修補窗口與透明度；可同步釋出偵測指引</td>
+                <td>協調破裂時效果最差；embargo 期間有洩漏風險</td>
+                <td>TeamCity 案即協調破裂的實例——雙方溝通失敗，導致細節與 patch 同日倉促公開</td>
+              </tr>
+              <tr>
+                <td><b>同步釋出偵測／獵捕指引與 IOC</b></td>
+                <td>防禦方在 patch 的同時就能獵捕既有入侵</td>
+                <td>IOC 釋出也可能提示攻擊者調整手法</td>
+                <td>CISA 聯合 advisory 模式（如 AA23-325A）為正面範例；Citrix Bleed 2 案廠商遲至 KEV 後才承認利用，被批評延誤防禦</td>
+              </tr>
+              <tr>
+                <td><b>分段釋出修補</b>（關鍵基礎設施／雲端先修）</td>
+                <td>縮小整體暴露</td>
+                <td>資訊不對稱與信任問題；雲端先修的 diff 同樣可被分析</td>
+                <td><span>不確定</span> 本研究未取得量化證據</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <p><b>廠商面結論（推論）：</b>證據支持「patch 與可武器化細節錯開數天至數週、但同時給足嚴重性與偵測資訊」的協調模式；完全 silent fix 在 diffing 普及的時代無法保密，只會傷害不知情的客戶；同日全揭露則已被 TeamCity 案證明可引發當日大規模利用。沒有任何模式能消除競速——差別只在把窗口留給誰。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8 不確定性 ================= -->
+    <section>
+      <div>
+        <div><span>08</span><h2>查不到與不確定的部分</h2></div>
+        <div>
+          <ul>
+            <li><b>「多少比例的在野利用源自 patch diffing」查不到可靠來源。</b>無公開數據集能歸因 exploit 來源；本報告僅能以案例層級證據分級，不提供比例數字。</li>
+            <li><b>Mandiant M-Trends 2026 的 −7 天平均 TTE</b>僅取得第三方轉述，未定位到 Google 官方頁面原文刊載該數字；正式引用前應向 Google 原文核實。</li>
+            <li><b>Unit 42「CVE 公布後 15 分鐘掃描」與 GTIG 2026-11 exploit_agent 細節</b>經二手摘要取得，官方原文未逐字核實，引用時已註明。</li>
+            <li><b>個別案例的攻擊者 exploit 來源</b>（Fortinet CVE-2024-21762 首波、Citrix Bleed 2 的 6 月 23 日活動、ToolShell bypass 的發現路徑）無攻擊者一手證據，僅能評為高度可能或僅時間接近。</li>
+            <li><b>MOVEit 2021–2022 年疑似測試活動</b>（Kroll 報導）屬單一來源回溯證據，強度低於 2023-05-27 mass exploitation 的多來源證實。</li>
+            <li><b>24 小時 SLA</b> 為本報告綜合 CISA BOD 26-04（3 天）、AA23-325A（24–48 小時建議）與 TTE 數據的實務推論，非任何單一官方強制標準；組織應依資產暴露與業務容忍度調整，但不應慢於 BOD 26-04 的 3 天上限（對最高風險 KEV）。</li>
+            <li>本研究以 web index 檢索與公開頁面讀取為主（2026-12-11），未進行即時 telemetry 驗證；2026-12-08 NemesIIS 案仍在發展中，相關數字以各來源當時報導為準。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 來源 ================= -->
+    <section>
+      <div>
+        <div><span>09</span><h2>來源清單</h2></div>
+        <p>每項主張的來源已就近附於內文；以下為主要來源（讀取日期 2026-12-11）。</p>
+        <div>
+          <ol>
+            <li><b>Mandiant／Google</b>，How Low Can You Go? An Analysis of 2023 Time-to-Exploit Trends — <a href="https://cloud.google.com/blog/topics/threat-intelligence/time-to-exploit-trends-2023" target="_blank" rel="noopener">cloud.google.com</a></li>
+            <li><b>Google GTIG</b>，Hello 0-Days, My Old Friend: A 2024 Zero-Day Exploitation Analysis（2025-04-29）— <a href="https://cloud.google.com/blog/topics/threat-intelligence/2024-zero-day-trends" target="_blank" rel="noopener">cloud.google.com</a></li>
+            <li><b>VulnCheck</b>，State of Exploitation 2026（2026-01-21）— <a href="https://wwv.vulncheck.com/hubfs/Research/2026-StateofExploitation.pdf?hsLang=en" target="_blank" rel="noopener">vulncheck.com（PDF）</a></li>
+            <li><b>VulnCheck</b>，State of Exploitation 1H 2026 — <a href="https://wwv.vulncheck.com/hubfs/Research/State-of-Exploitation-1H-2026.pdf" target="_blank" rel="noopener">vulncheck.com（PDF）</a></li>
+            <li><b>VulnCheck</b>，Exploit Intelligence Report 2026 — <a href="https://wwv.vulncheck.com/hubfs/Research/2026-VulnCheck-Exploit-Intelligence-Report.pdf" target="_blank" rel="noopener">vulncheck.com（PDF）</a></li>
+            <li><b>Verizon</b>，2026 DBIR Executive Summary — <a href="https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf" target="_blank" rel="noopener">verizon.com（PDF）</a></li>
+            <li><b>Rapid7</b>，2024 Attack Intelligence Report 新聞稿（2024-05-21）— <a href="https://www.rapid7.com/about/press-releases/rapid7-releases-2024-attack-intelligence-report/?utm_campaign=sm-news&utm_source=twitter&utm_medium=organic-social" target="_blank" rel="noopener">rapid7.com</a></li>
+            <li><b>Rapid7</b>，Q3 2026 Quarterly Threat Landscape 新聞稿（2026-10-21）— <a href="https://www.rapid7.com/about/press-releases/rapid7-report-human-operators-still-drive-most-of-tracked-cyberattacks-but-exploitation-windows-are-narrow/" target="_blank" rel="noopener">rapid7.com</a></li>
+            <li><b>SLCyber／Assetnote</b>，Two Bytes is Plenty: FortiGate RCE with CVE-2024-21762（patch diffing 示範）— <a href="https://www.slcyber.io/research/two-bytes-is-plenty-fortigate-rce-with-cve-2024-21762" target="_blank" rel="noopener">slcyber.io</a></li>
+            <li><b>SecurityWeek</b>，Critical TeamCity Vulnerability Exploitation Started Immediately After Disclosure（2024-03-07）— <a href="https://www.securityweek.com/critical-teamcity-vulnerability-exploitation-started-immediately-after-disclosure/" target="_blank" rel="noopener">securityweek.com</a></li>
+            <li><b>JetBrains</b>，Preventing Exploits: JetBrains' Ethical Approach to Vulnerability Disclosure（2024-03）— <a href="https://blog.jetbrains.com/teamcity/2024/03/preventing-exploits-jetbrains-ethical-approach-to-vulnerability-disclosure/" target="_blank" rel="noopener">blog.jetbrains.com</a></li>
+            <li><b>BleepingComputer</b>，NemesIIS flaw exposes Microsoft IIS servers（2026-12-09）— <a href="https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/" target="_blank" rel="noopener">bleepingcomputer.com</a></li>
+            <li><b>Censys</b>，NemesIIS (CVE-2026-142748): Technical Analysis — <a href="https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis" target="_blank" rel="noopener">censys.com</a></li>
+            <li><b>CISA／FBI／MS-ISAC／ACSC</b>，AA23-325A Citrix Bleed（2023-11-21，轉載）— <a href="https://www.defendedge.com/aa23-325a/" target="_blank" rel="noopener">defendedge.com</a></li>
+            <li><b>BleepingComputer</b>，Citrix Bleed 2 exploited weeks before PoCs（2025-07）— <a href="https://www.bleepingcomputer.com/news/security/citrix-bleed-2-exploited-weeks-before-pocs-as-citrix-denied-attacks/" target="_blank" rel="noopener">bleepingcomputer.com</a></li>
+            <li><b>Tenable</b>，Ivanti CVE-2023-46805／CVE-2024-21887（2024-01-10）— <a href="https://zh-tw.tenable.com/blog/cve-2023-46805-cve-2024-21887-zero-day-vulnerabilities-exploited-in-ivanti-connect-secure-and" target="_blank" rel="noopener">tenable.com</a></li>
+            <li><b>Tenable</b>，PAN-OS CVE-2024-3400（2024-04-12）— <a href="https://www.tenable.com/blog/cve-2024-3400-zero-day-vulnerability-in-palo-alto-networks-pan-os-globalprotect-gateway" target="_blank" rel="noopener">tenable.com</a></li>
+            <li><b>Cybersecurity Dive</b>，MOVEit timeline（2023-07-14）— <a href="https://www.cybersecuritydive.com/news/moveit-breach-timeline/687417/" target="_blank" rel="noopener">cybersecuritydive.com</a></li>
+            <li><b>Fastly</b>，ToolShell CVE-2025-53770／53771（2025-07）— <a href="https://www.fastly.com/blog/toolshell-remote-code-execution-sharepoint-cve-2025-53771" target="_blank" rel="noopener">fastly.com</a></li>
+            <li><b>CISA BOD 26-04 摘要</b>（2026-06-10 發布）— <a href="https://pyramidsystems.com/insights/blog/cisa-known-exploited-vulnerabilities-catalog-explained" target="_blank" rel="noopener">pyramidsystems.com</a></li>
+            <li><b>Ramsauer et al.</b>，The Sound of Silence（CCSW 2020，開源 silent fix 探勘）— <a href="https://arxiv.org/pdf/2009.01694" target="_blank" rel="noopener">arxiv.org（PDF）</a></li>
+            <li><b>GTIG</b>，AI vulnerability exploitation（2026-05-11，轉載存檔）— <a href="https://archive.orkl.eu/b2386bef6e70b932af44e6bb3f3d3f1cc3cc69ec.pdf" target="_blank" rel="noopener">archive.orkl.eu（PDF）</a></li>
+            <li><b>GreyNoise</b>，Verizon DBIR 2025 edge KEV 摘要 — <a href="https://www.greynoise.io/blog/verizon-dbir-2025-edge-kevs-increasingly-left-unpatched-exploited" target="_blank" rel="noopener">greynoise.io</a></li>
+            <li><b>Infosecurity Magazine</b>，VulnCheck 2026 報導 — <a href="https://www.infosecurity-magazine.com/news/zeroday-exploits-surge-vulncheck/" target="_blank" rel="noopener">infosecurity-magazine.com</a></li>
+            <li><b>Security Boulevard</b>，M-Trends 2026 −7 天轉述（二手，待核實）— <a href="https://securityboulevard.com/2026/05/the-remediation-paradox-verizons-2026-dbir-shows-exploitation-winning-while-defenders-patch-slower/" target="_blank" rel="noopener">securityboulevard.com</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
