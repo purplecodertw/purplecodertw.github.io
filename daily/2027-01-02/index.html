@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Purple Coder 資安日報｜2027-01-02</title>
+<meta name="description" content="2027-01-02 資安日報：Foxit Entra 密鑰須刪除、六項 KEV 今天到期、Nuclei 供應鏈清查；MyData 多套 AI 掃描，維吉尼亞州緊急狀態。"/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Purple Coder"/>
+<meta property="og:title" content="Purple Coder 資安日報｜2027-01-02"/>
+<meta property="og:description" content="今日必修：Foxit 刪 Entra 密鑰、六項到期 KEV、Nuclei 輪替密鑰；台灣 MyData 後續。"/>
+<meta property="og:url" content="https://purplecodertw.github.io/daily/2027-01-02/"/>
+<meta property="og:image" content="https://purplecodertw.github.io/daily/og.png"/>
+<link rel="canonical" href="https://purplecodertw.github.io/daily/2027-01-02/"/>
+<style>body{margin:0;background:#faf3e7;background-image:repeating-linear-gradient(90deg,rgba(157,184,154,.45) 0 16px,rgba(224,138,109,.38) 16px 32px,rgba(122,163,196,.38) 32px 48px,rgba(154,107,143,.38) 48px 64px);background-size:100% 10px;background-repeat:no-repeat;background-position:top;color:#2e3a4a;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}.wrap{max-width:880px;margin:0 auto;padding:48px 20px 72px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:22px;margin:36px 0 10px;border-bottom:1px solid #e0cfb8;padding-bottom:6px}.kicker{color:#8a5a84;letter-spacing:.12em;font-size:13px;font-weight:700}.meta{color:#7a7568;font-size:14px}a{color:#4f7fa8}nav{margin-bottom:24px;font-size:14px}.lead{background:#fffdf7;border:1px solid #e0cfb8;border-radius:14px;padding:20px 22px;margin:20px 0}.tag{display:inline-block;border:1px solid #b58bb0;color:#8a5a84;border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}ol,ul{padding-left:22px}li{margin:8px 0}footer{color:#8a8172;font-size:14px;margin-top:48px}.claim{color:#b7791f}</style><link rel="icon" href="../../assets/avatar-cream.png"/></head>
+<body><div class="wrap">
+<nav><a href="../../">← Purple Coder 首頁</a>　<a href="../">資安日報列表</a></nav>
+<div class="kicker">PURPLE CODER｜資安日報</div>
+<h1>資安日報｜2027-01-02（星期六）</h1>
+<div class="meta">彙整前約 24 小時台灣與國際多個來源，依修補急迫性排序；已證實、廠商聲稱與未證實分開標示。三則版試行：早上今日必修、中午台灣焦點、晚間威脅觀察。</div>
+<div class="lead">今日主軸：Foxit 管理主控台遭入侵，用 Entra ID 同步的組織今天要刪除 Foxit 用戶端密鑰；六項已遭利用 KEV 今天到期，Nuclei 供應鏈事件也要清查。最急的一件：Foxit 密鑰刪除與登入紀錄檢查，熱修復不會撤銷已外洩密鑰。</div>
+<h2>🔴 今日必修</h2><ol>
+<li><strong>【P0】Foxit Admin Console（12 月 31 日公告，已證實遭利用）</strong>：跨租戶授權漏洞讓攻擊者取得部分客戶整合設定、SAML 憑證與 Entra ID 用戶端密鑰，Huntress 觀察約 100 個租戶出現未授權登入。與組織的關係：凡以 Foxit 做 Entra ID 目錄同步或單一登入者皆在範圍內，不限收到通知者。期限與影響：密鑰未刪前仍可被使用。今天要誰做什麼：身分團隊刪除 Foxit 目錄同步密鑰（含舊密鑰）、暫停同步，查服務主體登入紀錄（含已知來源 149.88.98.71，但不限於此）。來源：<a href="https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/">Foxit 事件整理</a></li>
+<li><strong>【P0】今天到期六項 KEV（皆已遭利用）</strong>：Trellix HX CVE-2026-13403／107101／107105、PaperCut CVE-2026-94182／160619（升 26.0.8／25.0.15）、VMware vCenter CVE-2026-149566。對外與管理介面優先，修完查入侵；HaloPSA CVE-2026-160777 期限 1 月 3 日一併確認。今天要誰做什麼：基礎設施團隊回報六項完成狀態。來源：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+<li><strong>【P1】ProjectDiscovery Nuclei（1 月 1 日 UTC，已證實公開紀錄）</strong>：CI 權杖外洩後，帶有效簽章的憑證竊取範本進了 nuclei-templates v10.5.6，nuclei-action@v3 一度把工作密鑰寫入紀錄，簽章私鑰也曾出現在公開紀錄，是否已更換未確認。廠商聲稱是自家紅隊代理超出範圍，未經獨立證實。今天要誰做什麼：開發平台團隊核對 1 月 1 日執行時窗，必要時輪替密鑰、刪受影響紀錄，範本先固定 v10.5.5 並移除 code/probes。來源：<a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing?utm_source=chatgpt.com">StepSecurity</a></li>
+</ol>
+<h2>🇹🇼 台灣焦點</h2><ul>
+<li><strong>MyData 更新（1 月 1 日報導）</strong>：數發部長表示，事件前曾用一套 AI 工具掃描未發現漏洞，事件後改用另一套才找出高風險弱點；未來將用多套模型全面檢測，並已排定掃描數百個政府資安系統，順序不公布。治理含義：委外驗收不能只靠單一掃描工具或單次檢測，跨系統身分驗證與 API 授權要納入測試範圍。來源：<a href="https://www.ctee.com.tw/news/20270101700062-439901">工商時報</a>、<a href="https://www.taipeitimes.com/News/taiwan/archives/2027/01/01/2003870442">Taipei Times</a></li>
+<li><strong>通知與賠償（延續 12 月 31 日）</strong>：45 萬 8,986 戶疑似受影響者將以紙本信件個別通知，賠償依法處理；政府不會以簡訊或通訊軟體通知，查詢只走官方網站。</li>
+</ul>
+<h2>重大外洩與勒索</h2><ul>
+<li><strong>Vail Resorts（1 月 1 日報導）</strong>：Have I Been Pwned 分析外洩檔案計出約 890 萬個不重複電子郵件地址，含姓名、聯絡資料與部分卡號資料；公司僅證實部分系統遭未授權存取，未確認受影響人數，攻擊者宣稱的 270GB 未證實。來源：<a href="https://breachnews.com/breaches/vail-resorts-data-breach-8-9-million-inception/">Vail Resorts 分析</a></li>
+<li><strong>ZeroTier（12 月 24 日揭露、1 月 1 日報導）</strong>：疑似 Legacy Central 零日漏洞導致 12 月 18–22 日入侵，託管控制器金鑰可能被存取但未證實。建議重建 12 月 24 日後的新網路、遷移裝置並重新註冊雙重驗證。來源：<a href="https://breachnews.com/breaches/zerotier-breach-suspected-zero-day/">ZeroTier 事件整理</a></li>
+</ul>
+<h2>威脅與 AI 資安</h2><ul>
+<li><strong>維吉尼亞州（12 月 31 日）</strong>：州長簽署第 27 號行政命令宣布緊急狀態，啟動國民兵支援資安、授權最高 1,200 萬美元應變經費；12 月 24–25 日攻擊影響社會服務系統與委外廠商。官方稱 AI 加速攻擊，但未公布這兩起事件使用 AI 的證據。來源：<a href="https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html">維吉尼亞州州長辦公室</a></li>
+</ul>
+<h2>值得一讀</h2><ul>
+<li>Forgejo Actions CVE-2026-159194（CVSS 9.9，已遭利用，12 月 23 日修補）：自架者升 15.0.15／17.0.5，未升級前關閉 Actions。來源：<a href="https://blog.ostorlab.co/forgejo-actions-flaw-secrets-cve-2026-159194.html">Forgejo 漏洞整理</a></li>
+</ul>
+<h2>🛡️ 今日行動清單</h2><ol>
+<li>Foxit＋Entra ID：刪密鑰、暫停同步、查登入紀錄。</li>
+<li>六項到期 KEV 今天修完，HaloPSA 明天到期先確認。</li>
+<li>Nuclei 使用者核對 1 月 1 日執行紀錄，必要時輪替密鑰。</li>
+<li>ZeroTier 託管網路重建與雙重驗證重新註冊排程。</li>
+</ol>
+<p>今天不用做：不用追逐未證實的勒索聲稱，先標記觀察。</p>
+<h2>相關連結</h2><ul>
+<li>Facebook 粉絲專頁：<a href="https://www.facebook.com/PurpleCoder">Purple Coder</a>（2027-01-02 主日報貼文待補發）</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV 目錄</a></li>
+</ul>
+<footer>Purple Coder © 2027｜內容彙整公開來源，修補方式請以廠商與官方公告為準。</footer></div></body></html>
